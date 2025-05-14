@@ -117,11 +117,11 @@ const GalleryPage = () => {
             <p className="text-lg text-neutral-700 mb-6 max-w-2xl mx-auto">
               Our team is ready to help you design and build the perfect metal building for your needs.
             </p>
-            <Link href="/contact">
+            <a href="/contact#contact">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 Request a Free Quote
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </div>

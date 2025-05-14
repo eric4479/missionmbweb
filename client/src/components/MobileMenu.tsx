@@ -36,14 +36,14 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 </div>
               </Link>
             ))}
-            <Link href="/contact">
+            <a href="/contact#contact">
               <Button
                 className="bg-accent hover:bg-accent/90 text-white font-medium w-full mt-2"
                 onClick={onClose}
               >
                 Quote
               </Button>
-            </Link>
+            </a>
           </div>
         </motion.div>
       )}

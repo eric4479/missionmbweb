@@ -9,35 +9,35 @@ const productCategories = [
     title: "Metal Barns",
     description: "Our metal barns offer durability and versatility for agricultural, storage, or workshop needs. Customizable with various door options, windows, and interior configurations.",
     features: ["Clear span design for maximum usable space", "Multiple roof styles available", "Heavy-duty steel framing", "Engineered to withstand Florida's weather"],
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
-    imageAlt: "Metal barn with red exterior"
+    image: "/assets/images/buildings/categorized/barns/B1.webp",
+    imageAlt: "Metal barn with spacious interior"
   },
   {
     title: "Multi-Bay Garages",
     description: "Perfect for vehicle storage, workshops, or creating the ultimate man cave. Our multi-bay garages can be customized to fit your specific needs with various bay configurations.",
     features: ["Multiple bay options (2, 3, or 4+)", "Optional lean-tos or porches", "Variety of door styles and sizes", "Customizable interior layouts"],
-    image: "https://images.unsplash.com/photo-1486006920555-c77dcf18193c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
+    image: "/assets/images/buildings/categorized/garages/G3.webp",
     imageAlt: "Multi-bay metal garage"
   },
   {
     title: "Commercial Buildings",
     description: "Our commercial metal buildings are ideal for businesses that need durable, low-maintenance structures. Perfect for warehouses, retail spaces, offices, and more.",
     features: ["Clear span designs up to 100'", "Insulation options for energy efficiency", "Custom storefronts available", "Engineered to meet commercial building codes"],
-    image: "https://pixabay.com/get/ga2e21ac6eb51282fe2bcfec19dde0683dd125fe6e6dc1a05d8bef5f7b1b75bd7f4007287af91239985e63ee17e957973cf6a73bbbe7ad987c1cf66a7f96d9fa7_1280.jpg",
+    image: "/assets/images/buildings/categorized/commercial/M2.webp",
     imageAlt: "Commercial metal building"
   },
   {
     title: "Storage Buildings",
     description: "Our metal storage buildings provide secure, weather-resistant storage solutions for equipment, inventory, vehicles, or personal belongings.",
     features: ["Various size options from small to extra-large", "Roll-up or slide doors", "Optional climate control preparation", "Secure design with quality hardware"],
-    image: "https://pixabay.com/get/g577aa8962f15b99b53d3443ba8bf52b112f3777897f8c12e047efeb83ddf048f462ff482bc5dd8da553e693de8493ba52e72c528f7130c04f47610804139e00a_1280.jpg",
+    image: "/assets/images/buildings/categorized/barns/B5.webp",
     imageAlt: "Metal storage building"
   },
   {
     title: "Custom Designs",
     description: "Have a unique vision? We specialize in custom metal buildings designed to your exact specifications and requirements.",
     features: ["Completely customizable dimensions", "Mixed-use configurations", "Special features and add-ons", "Engineered drawings included"],
-    image: "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    image: "/assets/images/buildings/categorized/commercial/M3.webp",
     imageAlt: "Custom metal building"
   }
 ];
@@ -92,11 +92,11 @@ const Products = () => {
                         ))}
                       </ul>
                     </div>
-                    <Link href="/contact">
+                    <a href="/contact#contact">
                       <Button className="bg-primary hover:bg-primary/90 flex items-center">
                         Request a Quote <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
-                    </Link>
+                    </a>
                   </CardContent>
                 </div>
               </Card>

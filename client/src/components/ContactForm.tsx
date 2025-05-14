@@ -268,7 +268,7 @@ const ContactForm = () => {
                       </FormControl>
                       <div className="space-y-1 leading-none">
                         <FormLabel>
-                          I consent to Mission Metal Buildings collecting and storing my information in accordance with the <Link href="/privacy-policy"><a className="text-primary hover:underline">Privacy Policy</a></Link>. *
+                          I consent to Mission Metal Buildings collecting and storing my information in accordance with the <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>. *
                         </FormLabel>
                         <FormMessage />
                       </div>
