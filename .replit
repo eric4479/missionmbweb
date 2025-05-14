@@ -10,14 +10,12 @@ packages = ["unzip"]
 deploymentTarget = "static"
 build = ["npm", "run", "build"]
 publicDir = "dist"
-run = ["sh", "-c", ""]
 
 [[ports]]
 localPort = 5000
 externalPort = 80
 
 [workflows]
-runButton = "Project"
 
 [[workflows.workflow]]
 name = "Project"
@@ -36,3 +34,8 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"
