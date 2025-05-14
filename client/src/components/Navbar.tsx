@@ -55,11 +55,11 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
-            <Link href="/contact">
+            <a href="/contact#contact">
               <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
                 Quote
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
 

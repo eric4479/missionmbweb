@@ -59,11 +59,11 @@ const FAQPage = () => {
                 Our team is ready to answer any additional questions you may have about our metal buildings, the installation process, or anything else.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/contact">
+                <a href="/contact#contact">
                   <Button className="bg-accent hover:bg-accent/90 text-white w-full sm:w-auto">
                     Contact Us
                   </Button>
-                </Link>
+                </a>
                 <a href="mailto:info@missionmb.com">
                   <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 w-full sm:w-auto">
                     Email Us

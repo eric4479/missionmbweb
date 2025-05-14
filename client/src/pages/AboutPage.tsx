@@ -141,11 +141,11 @@ const AboutPage = () => {
                 <Instagram className="h-6 w-6" />
               </a>
             </div>
-            <Link href="/contact">
+            <a href="/contact#contact">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 Contact Our Team
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
