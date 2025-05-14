@@ -1,0 +1,55 @@
+import type { Express, Request, Response, NextFunction } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertContactRequestSchema } from "@shared/schema";
+import { z } from "zod";
+import { fromZodError } from "zod-validation-error";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // API route for submitting contact form
+  app.post("/api/contact", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      // Validate request body against schema
+      const contactData = insertContactRequestSchema.parse(req.body);
+      
+      // Store contact request
+      const savedContact = await storage.createContactRequest(contactData);
+      
+      // Return success response
+      res.status(201).json({ 
+        success: true, 
+        message: "Contact request submitted successfully",
+        data: savedContact
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        // Handle validation errors
+        const validationError = fromZodError(error);
+        res.status(400).json({ 
+          success: false, 
+          message: "Invalid form data",
+          errors: validationError.message
+        });
+      } else {
+        // Forward other errors to the error handler
+        next(error);
+      }
+    }
+  });
+
+  // API route for retrieving contact requests (would be protected in a real app)
+  app.get("/api/contact", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const contacts = await storage.getContactRequests();
+      res.status(200).json({ 
+        success: true, 
+        data: contacts
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}

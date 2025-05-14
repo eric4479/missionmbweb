@@ -1,0 +1,303 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { insertContactRequestSchema } from "@shared/schema";
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Link } from "wouter";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { buildingTypes, serviceAreas } from "@/lib/constants";
+import { Mail, Phone, Clock, MapPin } from "lucide-react";
+
+// Extend the schema to add validation rules
+const formSchema = insertContactRequestSchema.extend({
+  consent: z.boolean({
+    required_error: "You must agree to the privacy policy."
+  }).refine(val => val === true, {
+    message: "You must agree to the privacy policy."
+  })
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+const ContactForm = () => {
+  const { toast } = useToast();
+  
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      phone: "",
+      location: "",
+      buildingType: "",
+      message: "",
+      consent: false
+    }
+  });
+
+  const mutation = useMutation({
+    mutationFn: (values: Omit<FormValues, 'consent'>) => {
+      return apiRequest("POST", "/api/contact", values);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success!",
+        description: "Your inquiry has been submitted. We'll contact you shortly.",
+        variant: "default",
+      });
+      form.reset();
+    },
+    onError: (error) => {
+      toast({
+        title: "Something went wrong.",
+        description: error.message || "Please try again later.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  function onSubmit(values: FormValues) {
+    // Extract consent field before sending to API
+    const { consent, ...contactData } = values;
+    mutation.mutate(contactData);
+  }
+
+  return (
+    <section id="contact" className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-4">
+            Contact Us
+          </h2>
+          <p className="text-lg text-neutral-700 max-w-3xl mx-auto">
+            Reach out to us for a free quote or to discuss your metal building project. We're here to help bring your vision to life.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Contact Form */}
+          <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Full Name *</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email Address *</FormLabel>
+                        <FormControl>
+                          <Input type="email" placeholder="you@example.com" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Phone Number *</FormLabel>
+                        <FormControl>
+                          <Input type="tel" placeholder="(123) 456-7890" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="location"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Location (City, County) *</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Orlando, Orange County" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                
+                <FormField
+                  control={form.control}
+                  name="buildingType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Building Type *</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a Building Type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {buildingTypes.map((type) => (
+                            <SelectItem key={type.value} value={type.value}>
+                              {type.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Your Project Details</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Tell us about your project, including desired dimensions, features, and timeline." 
+                          className="min-h-[120px]" 
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="consent"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>
+                          I consent to Mission Metal Buildings collecting and storing my information in accordance with the <Link href="/privacy-policy"><a className="text-primary hover:underline">Privacy Policy</a></Link>. *
+                        </FormLabel>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+                
+                <Button 
+                  type="submit" 
+                  className="w-full bg-accent hover:bg-accent/90 text-white"
+                  disabled={mutation.isPending}
+                >
+                  {mutation.isPending ? "Submitting..." : "Submit Request"}
+                </Button>
+              </form>
+            </Form>
+          </div>
+          
+          {/* Contact Information */}
+          <div>
+            <div className="bg-primary text-white p-8 rounded-lg shadow-md mb-8">
+              <h3 className="font-heading font-bold text-2xl mb-4">Get In Touch</h3>
+              
+              <div className="space-y-4">
+                <div className="flex items-start space-x-4">
+                  <div className="text-accent mt-1">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-medium">Email Us</p>
+                    <a href="mailto:info@missionmb.com" className="text-neutral-200 hover:text-white">
+                      info@missionmb.com
+                    </a>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="text-accent mt-1">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-medium">Call Us</p>
+                    <a href="tel:+1234567890" className="text-neutral-200 hover:text-white">
+                      (123) 456-7890
+                    </a>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="text-accent mt-1">
+                    <Clock className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-medium">Business Hours</p>
+                    <p className="text-neutral-200">Monday - Friday: 8AM - 5PM</p>
+                    <p className="text-neutral-200">Saturday: 9AM - 2PM</p>
+                    <p className="text-neutral-200">Sunday: Closed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
+              <h3 className="font-heading font-bold text-xl text-primary mb-4">Service Areas</h3>
+              <p className="text-neutral-700 mb-4">We proudly serve customers throughout Florida, including:</p>
+              
+              <div className="grid grid-cols-2 gap-2">
+                {serviceAreas.map((area, index) => (
+                  <div key={index} className="flex items-center space-x-2">
+                    <MapPin className="h-4 w-4 text-primary" />
+                    <span>{area}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <p className="text-neutral-700 mt-4">Don't see your area? Contact us - we likely serve your location!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactForm;
