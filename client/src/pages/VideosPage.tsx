@@ -78,18 +78,7 @@ const VideosPage = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-4">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-2">
-            Metal Building Videos
-          </h1>
-          <p className="text-lg max-w-3xl mx-auto">
-            Watch our collection of videos showcasing metal building installations, construction processes, and finished projects.
-          </p>
-        </div>
-      </div>
-      
-      <div className="py-8 bg-white">
+      <div className="py-6 bg-white">
         <div className="container mx-auto px-4">
           {/* Filter buttons */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">
