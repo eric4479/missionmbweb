@@ -88,8 +88,8 @@ const ContactForm = () => {
   }
 
   return (
-    <section id="contact" className="py-16 bg-white">
-      <div className="container mx-auto px-4">
+    <section className="py-16 bg-white">
+      <div id="contact" className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-4">
             Contact Us
@@ -281,7 +281,7 @@ const ContactForm = () => {
                   className="w-full bg-accent hover:bg-accent/90 text-white"
                   disabled={mutation.isPending}
                 >
-                  {mutation.isPending ? "Submitting..." : "Submit Request"}
+                  {mutation.isPending ? "Submitting..." : "Submit"}
                 </Button>
               </form>
             </Form>
