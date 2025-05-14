@@ -217,21 +217,21 @@ export const buildingOptions = [
   {
     title: "Metal Barns",
     description: "Durable metal barns built to your specifications with clear spans and custom layouts for livestock, equipment, or storage.",
-    image: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-11-copy-3-1.jpg",
+    image: "/assets/images/buildings/categorized/barns/B1.webp",
     imageAlt: "Metal barn structure",
     code: "B1"
   },
   {
     title: "Multi-Bay Garages",
     description: "Spacious multi-bay garages perfect for vehicle storage, workshops, or creating the ultimate man cave with custom options.",
-    image: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-20-copy-1-1.jpg",
+    image: "/assets/images/buildings/categorized/garages/G4.webp",
     imageAlt: "Multi-bay metal garage",
     code: "G4"
   },
   {
     title: "Commercial Buildings",
     description: "Customizable commercial metal buildings for workshops, retail spaces, warehouses, and other business applications.",
-    image: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-28-copy.jpg",
+    image: "/assets/images/buildings/categorized/commercial/M5.webp",
     imageAlt: "Commercial metal building",
     code: "M5"
   }
