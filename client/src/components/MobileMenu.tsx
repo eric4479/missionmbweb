@@ -41,7 +41,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 className="bg-accent hover:bg-accent/90 text-white font-medium w-full mt-2"
                 onClick={onClose}
               >
-                Get a Quote
+                Quote
               </Button>
             </Link>
           </div>

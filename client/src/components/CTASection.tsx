@@ -29,11 +29,11 @@ const CTASection = () => {
                     Get Your Free Quote
                   </Button>
                 </Link>
-                <a href="tel:+1234567890">
+                <Link href="/contact">
                   <Button variant="outline" className="bg-white hover:bg-neutral-200 text-primary border-white w-full sm:w-auto">
-                    Call Us Now
+                    Email Us
                   </Button>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

@@ -258,9 +258,9 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className="font-medium">Call Us</p>
-                    <a href="tel:+1234567890" className="text-neutral-200 hover:text-white">
-                      (123) 456-7890
-                    </a>
+                    <span className="text-neutral-200">
+                      Contact via email
+                    </span>
                   </div>
                 </div>
                 
