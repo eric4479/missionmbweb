@@ -20,11 +20,16 @@ const FeaturedBuildings = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {buildingOptions.map((building, index) => (
             <Card key={index} className="overflow-hidden transition-transform hover:translate-y-[-5px] bg-white shadow-lg">
-              <img 
-                src={building.image} 
-                alt={building.imageAlt}
-                className="w-full h-56 object-cover" 
-              />
+              <div className="relative">
+                <img 
+                  src={building.image} 
+                  alt={building.imageAlt}
+                  className="w-full h-56 object-cover" 
+                />
+                <div className="absolute top-0 left-0 bg-primary text-white px-3 py-1 font-bold">
+                  {building.code}
+                </div>
+              </div>
               <CardContent className="p-6">
                 <h3 className="font-heading font-bold text-xl text-primary mb-2">
                   {building.title}
@@ -32,10 +37,10 @@ const FeaturedBuildings = () => {
                 <p className="text-neutral-700 mb-4">
                   {building.description}
                 </p>
-                <Link href="/contact">
-                  <a className="inline-flex items-center text-accent font-medium hover:text-accent/80">
+                <Link href="/products">
+                  <Button variant="link" className="p-0 h-auto text-accent font-medium hover:text-accent/80 flex items-center">
                     Learn More <ArrowRight className="ml-1 h-4 w-4" />
-                  </a>
+                  </Button>
                 </Link>
               </CardContent>
             </Card>
