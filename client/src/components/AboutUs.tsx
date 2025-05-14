@@ -25,7 +25,7 @@ const AboutUs = () => {
             
             <div className="flex items-center space-x-4">
               <a 
-                href="https://www.facebook.com/profile.php?id=61573634519988" 
+                href="https://www.facebook.com/MissionMB" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-white hover:text-accent transition-colors"
@@ -34,8 +34,10 @@ const AboutUs = () => {
                 <Facebook className="h-6 w-6" />
               </a>
               <a 
-                href="#" 
+                href="https://www.instagram.com/MissionMB" 
                 className="text-white hover:text-accent transition-colors"
+                target="_blank" 
+                rel="noopener noreferrer"
                 aria-label="Instagram"
               >
                 <Instagram className="h-6 w-6" />

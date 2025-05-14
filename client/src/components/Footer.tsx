@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import Logo from "./Logo";
-import { Facebook, Instagram, Linkedin, Mail, Phone, Clock } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Clock } from "lucide-react";
 import { navLinks, buildingTypes } from "@/lib/constants";
 
 const Footer = () => {
@@ -18,7 +18,7 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a 
-                href="https://www.facebook.com/profile.php?id=61573634519988" 
+                href="https://www.facebook.com/MissionMB" 
                 className="text-white hover:text-accent transition-colors" 
                 target="_blank" 
                 rel="noopener noreferrer"
@@ -27,15 +27,19 @@ const Footer = () => {
                 <Facebook className="h-5 w-5" />
               </a>
               <a 
-                href="#" 
+                href="https://www.instagram.com/MissionMB" 
                 className="text-white hover:text-accent transition-colors"
+                target="_blank" 
+                rel="noopener noreferrer"
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a 
-                href="#" 
+                href="https://www.linkedin.com/company/MissionMB" 
                 className="text-white hover:text-accent transition-colors"
+                target="_blank" 
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
@@ -79,21 +83,7 @@ const Footer = () => {
           <div>
             <h3 className="font-heading font-bold text-xl mb-4">Contact Us</h3>
             <ul className="space-y-2">
-              <li className="flex items-start space-x-2">
-                <Mail className="h-5 w-5 text-accent mt-1" />
-                <a 
-                  href="mailto:info@missionmb.com" 
-                  className="text-neutral-300 hover:text-white transition-colors"
-                >
-                  info@missionmb.com
-                </a>
-              </li>
-              <li className="flex items-start space-x-2">
-                <Phone className="h-5 w-5 text-accent mt-1" />
-                <span className="text-neutral-300">
-                  Contact via email
-                </span>
-              </li>
+
               <li className="flex items-start space-x-2">
                 <Clock className="h-5 w-5 text-accent mt-1" />
                 <div>
