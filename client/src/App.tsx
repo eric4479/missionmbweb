@@ -2,6 +2,7 @@ import { Switch, Route } from "wouter";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import GalleryPage from "@/pages/GalleryPage";
+import VideosPage from "@/pages/VideosPage";
 import FAQPage from "@/pages/FAQPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
@@ -20,6 +21,7 @@ function App() {
           <Route path="/" component={Home} />
           <Route path="/products" component={Products} />
           <Route path="/gallery" component={GalleryPage} />
+          <Route path="/videos" component={VideosPage} />
           <Route path="/faq" component={FAQPage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/contact" component={ContactPage} />
