@@ -24,8 +24,8 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <a
-                  className={`font-medium py-2 px-3 rounded ${
+                <div
+                  className={`font-medium py-2 px-3 rounded cursor-pointer ${
                     location === link.href
                       ? "bg-primary-700 text-accent"
                       : "text-white hover:bg-primary-700"
@@ -33,7 +33,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                   onClick={onClose}
                 >
                   {link.label}
-                </a>
+                </div>
               </Link>
             ))}
             <Link href="/contact">

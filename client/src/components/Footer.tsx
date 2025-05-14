@@ -50,9 +50,9 @@ const Footer = () => {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
-                    <a className="text-neutral-300 hover:text-white transition-colors">
+                    <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
                       {link.label}
-                    </a>
+                    </div>
                   </Link>
                 </li>
               ))}
@@ -66,9 +66,9 @@ const Footer = () => {
               {buildingTypes.map((type) => (
                 <li key={type.value}>
                   <Link href="/products">
-                    <a className="text-neutral-300 hover:text-white transition-colors">
+                    <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
                       {type.label}
-                    </a>
+                    </div>
                   </Link>
                 </li>
               ))}
@@ -115,19 +115,19 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4 text-sm">
               <Link href="/privacy-policy">
-                <a className="text-neutral-400 hover:text-white transition-colors">
+                <div className="text-neutral-400 hover:text-white transition-colors cursor-pointer">
                   Privacy Policy
-                </a>
+                </div>
               </Link>
               <Link href="/privacy-policy">
-                <a className="text-neutral-400 hover:text-white transition-colors">
+                <div className="text-neutral-400 hover:text-white transition-colors cursor-pointer">
                   Terms of Service
-                </a>
+                </div>
               </Link>
               <Link href="/accessibility">
-                <a className="text-neutral-400 hover:text-white transition-colors">
+                <div className="text-neutral-400 hover:text-white transition-colors cursor-pointer">
                   Accessibility
-                </a>
+                </div>
               </Link>
             </div>
           </div>

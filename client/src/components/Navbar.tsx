@@ -40,15 +40,15 @@ const Navbar = () => {
           <nav className="hidden md:flex space-x-8">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <a
-                  className={`font-medium py-2 transition-colors ${
+                <div
+                  className={`font-medium py-2 transition-colors cursor-pointer ${
                     location === link.href
                       ? "text-accent"
                       : "text-white hover:text-accent-foreground"
                   }`}
                 >
                   {link.label}
-                </a>
+                </div>
               </Link>
             ))}
           </nav>
