@@ -10,7 +10,7 @@ const CTASection = () => {
             {/* CTA Image */}
             <div 
               className="h-64 lg:h-auto bg-cover bg-center" 
-              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1518733057094-95b53143d2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600')" }}
+              style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M2.webp')" }}
               aria-hidden="true"
             ></div>
             
@@ -23,15 +23,10 @@ const CTASection = () => {
                 Contact us today for a free consultation and quote. We're ready to help you create the perfect metal building solution for your needs.
               </p>
               
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+              <div className="flex justify-center">
                 <Link href="/contact">
                   <Button className="bg-accent hover:bg-accent/90 text-white">
                     Get Your Free Quote
-                  </Button>
-                </Link>
-                <Link href="/contact">
-                  <Button variant="outline" className="bg-white hover:bg-neutral-200 text-primary border-white w-full sm:w-auto">
-                    Email Us
                   </Button>
                 </Link>
               </div>

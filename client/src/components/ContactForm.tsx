@@ -26,7 +26,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
-import { Mail, Clock, MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 
 // Extend the schema to add validation rules
 const formSchema = insertContactRequestSchema.extend({
@@ -293,17 +293,7 @@ const ContactForm = () => {
               <h3 className="font-heading font-bold text-2xl mb-4">Get In Touch</h3>
               
               <div className="space-y-4">
-                <div className="flex items-start space-x-4">
-                  <div className="text-accent mt-1">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Email Us</p>
-                    <a href="mailto:info@missionmb.com" className="text-neutral-200 hover:text-white">
-                      info@missionmb.com
-                    </a>
-                  </div>
-                </div>
+
                 
 
                 
