@@ -4,6 +4,7 @@ import FeaturedBuildings from "@/components/FeaturedBuildings";
 import Benefits from "@/components/Benefits";
 import ProcessSteps from "@/components/ProcessSteps";
 import Gallery from "@/components/Gallery";
+import VideoGallery from "@/components/VideoGallery";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import AboutUs from "@/components/AboutUs";
@@ -30,6 +31,7 @@ const Home = () => {
       <Benefits />
       <ProcessSteps />
       <Gallery />
+      <VideoGallery />
       <Testimonials />
       <FAQ />
       <AboutUs />
