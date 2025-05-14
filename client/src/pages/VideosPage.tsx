@@ -78,9 +78,9 @@ const VideosPage = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-16">
+      <div className="bg-primary-900 text-white py-8">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
             Metal Building Videos
           </h1>
           <p className="text-lg max-w-3xl mx-auto">
@@ -89,7 +89,7 @@ const VideosPage = () => {
         </div>
       </div>
       
-      <div className="py-16 bg-white">
+      <div className="py-8 bg-white">
         <div className="container mx-auto px-4">
           {/* Filter buttons */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">
