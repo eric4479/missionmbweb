@@ -26,10 +26,12 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
-import { Mail, Phone, Clock, MapPin } from "lucide-react";
+import { Mail, Clock, MapPin } from "lucide-react";
 
 // Extend the schema to add validation rules
 const formSchema = insertContactRequestSchema.extend({
+  estimatedInstallDate: z.string().optional().transform(val => val === null ? '' : val),
+  etaTimeframe: z.string().optional().transform(val => val === null ? '' : val),
   message: z.string().optional().transform(val => val === null ? '' : val),
   consent: z.boolean({
     required_error: "You must agree to the privacy policy."
@@ -197,7 +199,11 @@ const ContactForm = () => {
                         <FormControl>
                           <Input 
                             placeholder="MM/YYYY or season (e.g., Spring 2025)" 
-                            {...field} 
+                            value={field.value || ''}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            name={field.name}
+                            ref={field.ref}
                           />
                         </FormControl>
                         <FormMessage />
@@ -214,7 +220,11 @@ const ContactForm = () => {
                         <FormControl>
                           <Input 
                             placeholder="How soon do you need it? (e.g., 3-6 months)" 
-                            {...field} 
+                            value={field.value || ''}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            name={field.name}
+                            ref={field.ref}
                           />
                         </FormControl>
                         <FormMessage />
@@ -295,17 +305,7 @@ const ContactForm = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-start space-x-4">
-                  <div className="text-accent mt-1">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Call Us</p>
-                    <span className="text-neutral-200">
-                      Contact via email
-                    </span>
-                  </div>
-                </div>
+
                 
                 <div className="flex items-start space-x-4">
                   <div className="text-accent mt-1">

@@ -28,8 +28,8 @@ export const faqItems = [
     answer: "Our wind ratings range from 150 MPH to 170 MPH, depending on the size and local building requirements."
   },
   {
-    question: "Who handles the concrete?",
-    answer: "The customer and their chosen concrete contractor are responsible for the foundation. Concrete plans are included with our blueprints, but you should always check with your local zoning and planning office for specific regulations."
+    question: "Do I need permits for my building?",
+    answer: "Permit requirements vary by location. We recommend checking with your local building department about specific requirements in your area before installation."
   },
   {
     question: "How much is the deposit?",
@@ -274,7 +274,7 @@ export const processSteps = [
   {
     number: 3,
     title: "Site Preparation",
-    description: "Prepare your site with a proper foundation using our included concrete plans."
+    description: "Prepare your site according to the project requirements before installation."
   },
   {
     number: 4,
