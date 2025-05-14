@@ -14,17 +14,6 @@ const AboutPage = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
-            About Mission Metal Buildings
-          </h1>
-          <p className="text-lg max-w-3xl mx-auto">
-            Learn about our company, our mission, and our commitment to quality metal buildings in Florida.
-          </p>
-        </div>
-      </div>
-      
       <div className="py-8 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">

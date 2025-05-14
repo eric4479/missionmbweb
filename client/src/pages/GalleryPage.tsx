@@ -30,17 +30,6 @@ const GalleryPage = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
-            Our Project Gallery
-          </h1>
-          <p className="text-lg max-w-3xl mx-auto">
-            Browse through our completed projects across Florida to get inspired for your own metal building solution.
-          </p>
-        </div>
-      </div>
-      
       <div className="py-8 bg-white">
         <div className="container mx-auto px-4">
           {/* Filter buttons */}

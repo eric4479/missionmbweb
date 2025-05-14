@@ -12,17 +12,6 @@ const ContactPage = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
-            Contact Us
-          </h1>
-          <p className="text-lg max-w-3xl mx-auto">
-            Reach out to us for a free quote or to discuss your metal building project. We're here to help bring your vision to life.
-          </p>
-        </div>
-      </div>
-      
       <ContactForm />
     </>
   );
