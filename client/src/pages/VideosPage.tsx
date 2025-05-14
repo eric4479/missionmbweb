@@ -7,10 +7,10 @@ import { Play } from "lucide-react";
 const buildingVideos = [
   {
     id: "0XZ9YuMONsg",
-    title: "Metal Building Installation Process",
-    thumbnail: "https://img.youtube.com/vi/0XZ9YuMONsg/maxresdefault.jpg",
+    title: "Metal Building Construction",
+    thumbnail: "/assets/images/buildings/categorized/barns/B3.webp",
     category: "Installation",
-    description: "Watch our professional team install a complete metal building from start to finish."
+    description: "See our professional team construct a complete metal building from start to finish."
   },
   {
     id: "Eq4l8jIiRuI",
