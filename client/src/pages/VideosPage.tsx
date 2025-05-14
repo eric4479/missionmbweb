@@ -6,44 +6,44 @@ import { Play } from "lucide-react";
 // Comprehensive video collection
 const buildingVideos = [
   {
-    id: "0XZ9YuMONsg",
+    id: "dFg4M3hVWDc",
     title: "Metal Building Construction",
     thumbnail: "/assets/images/buildings/categorized/barns/B3.webp",
     category: "Installation",
     description: "See our professional team construct a complete metal building from start to finish."
   },
   {
-    id: "Eq4l8jIiRuI",
+    id: "r35UAlRAfWE",
     title: "Customizable Metal Building Options",
-    thumbnail: "https://img.youtube.com/vi/Eq4l8jIiRuI/maxresdefault.jpg",
+    thumbnail: "/assets/images/buildings/categorized/commercial/M4.webp",
     category: "Commercial",
     description: "See the many customization options available for commercial metal buildings."
   },
   {
-    id: "nJIggw-GHb4",
+    id: "3VY9X52bE-Q",
     title: "Metal Building Garage Construction",
-    thumbnail: "https://img.youtube.com/vi/nJIggw-GHb4/maxresdefault.jpg",
+    thumbnail: "/assets/images/buildings/categorized/garages/G2.webp",
     category: "Garages",
     description: "Follow the construction process of a multi-bay metal garage from foundation to final touches."
   },
   {
-    id: "Vq9v2NH-JZ8",
+    id: "MlRuLsn8KxU",
     title: "Metal Barn Construction Timelapse",
-    thumbnail: "https://img.youtube.com/vi/Vq9v2NH-JZ8/maxresdefault.jpg",
+    thumbnail: "/assets/images/buildings/categorized/barns/B4.webp",
     category: "Barns",
     description: "See how quickly a metal barn can be constructed with our professional installation team."
   },
   {
-    id: "gX1UB9iiT4o",
+    id: "lsTZJ3e8Vm4",
     title: "Florida Metal Buildings: Hurricane Resistant Design",
-    thumbnail: "https://img.youtube.com/vi/gX1UB9iiT4o/maxresdefault.jpg",
+    thumbnail: "/assets/images/buildings/categorized/commercial/M5.webp",
     category: "Educational",
     description: "Learn about the special features that make our metal buildings resistant to Florida's severe weather."
   },
   {
-    id: "6RgMQ92TzhE",
+    id: "Eqt3V5eQO0U",
     title: "Metal Carport Installation Process",
-    thumbnail: "https://img.youtube.com/vi/6RgMQ92TzhE/maxresdefault.jpg",
+    thumbnail: "/assets/images/buildings/categorized/carports/C2.webp",
     category: "Carports",
     description: "Watch our team install a durable metal carport to protect vehicles from Florida's harsh sun."
   }

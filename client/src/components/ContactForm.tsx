@@ -291,12 +291,7 @@ const ContactForm = () => {
           <div>
             <div className="bg-primary text-white p-8 rounded-lg shadow-md mb-8">
               <h3 className="font-heading font-bold text-2xl mb-4">Get In Touch</h3>
-              
               <div className="space-y-4">
-
-                
-
-                
                 <div className="flex items-start space-x-4">
                   <div className="text-accent mt-1">
                     <Clock className="h-5 w-5" />
