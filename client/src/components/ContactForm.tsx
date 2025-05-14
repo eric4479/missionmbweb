@@ -30,6 +30,7 @@ import { Mail, Phone, Clock, MapPin } from "lucide-react";
 
 // Extend the schema to add validation rules
 const formSchema = insertContactRequestSchema.extend({
+  message: z.string().optional().transform(val => val === null ? '' : val),
   consent: z.boolean({
     required_error: "You must agree to the privacy policy."
   }).refine(val => val === true, {
@@ -193,8 +194,12 @@ const ContactForm = () => {
                       <FormControl>
                         <Textarea 
                           placeholder="Tell us about your project, including desired dimensions, features, and timeline." 
-                          className="min-h-[120px]" 
-                          {...field} 
+                          className="min-h-[120px]"
+                          value={field.value || ''}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          name={field.name}
+                          ref={field.ref}
                         />
                       </FormControl>
                       <FormMessage />
