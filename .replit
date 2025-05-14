@@ -7,9 +7,10 @@ channel = "stable-24_05"
 packages = ["unzip"]
 
 [deployment]
-deploymentTarget = "autoscale"
+deploymentTarget = "static"
 build = ["npm", "run", "build"]
-run = ["npm", "run", "start"]
+publicDir = "dist"
+run = ["sh", "-c", ""]
 
 [[ports]]
 localPort = 5000
