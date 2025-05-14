@@ -53,9 +53,9 @@ const Products = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-8">
+      <div className="bg-primary-900 text-white py-4">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-2">
             Our Metal Building Solutions
           </h1>
           <p className="text-lg max-w-3xl mx-auto">
@@ -110,11 +110,11 @@ const Products = () => {
             <p className="text-lg text-neutral-700 max-w-3xl mx-auto mb-8">
               We specialize in custom metal building solutions. Contact us to discuss your unique requirements and get a personalized quote.
             </p>
-            <Link href="/contact">
+            <a href="/contact#contact">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 Contact Us For A Custom Quote
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
