@@ -12,7 +12,9 @@ const ContactPage = () => {
         />
       </Helmet>
       
-      <ContactForm />
+      <div className="pt-3">
+        <ContactForm />
+      </div>
     </>
   );
 };

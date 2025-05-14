@@ -14,7 +14,7 @@ const AboutPage = () => {
         />
       </Helmet>
       
-      <div className="py-6 bg-white">
+      <div className="pt-3 pb-6 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>

@@ -20,7 +20,7 @@ const FAQPage = () => {
         />
       </Helmet>
       
-      <div className="py-6 bg-white">
+      <div className="pt-3 pb-6 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <Accordion type="single" collapsible className="w-full space-y-6">

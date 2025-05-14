@@ -30,7 +30,7 @@ const GalleryPage = () => {
         />
       </Helmet>
       
-      <div className="py-6 bg-white">
+      <div className="pt-3 pb-6 bg-white">
         <div className="container mx-auto px-4">
           {/* Filter buttons */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">

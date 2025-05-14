@@ -53,7 +53,7 @@ const Products = () => {
         />
       </Helmet>
       
-      <div className="py-6">
+      <div className="pt-3 pb-6">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 gap-16">
             {productCategories.map((category, index) => (
