@@ -36,3 +36,8 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"
