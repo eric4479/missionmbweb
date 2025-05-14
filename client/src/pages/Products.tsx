@@ -53,7 +53,18 @@ const Products = () => {
         />
       </Helmet>
       
-      <div className="pt-3 pb-6">
+      <div className="bg-primary-900 text-white py-8">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
+            Our Metal Building Solutions
+          </h1>
+          <p className="text-lg max-w-3xl mx-auto">
+            Discover our range of customizable metal buildings designed specifically for Florida's unique climate and built to withstand hurricane-force winds.
+          </p>
+        </div>
+      </div>
+      
+      <div className="py-8">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 gap-16">
             {productCategories.map((category, index) => (
@@ -99,11 +110,11 @@ const Products = () => {
             <p className="text-lg text-neutral-700 max-w-3xl mx-auto mb-8">
               We specialize in custom metal building solutions. Contact us to discuss your unique requirements and get a personalized quote.
             </p>
-            <a href="/contact#contact">
+            <Link href="/contact">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 Contact Us For A Custom Quote
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

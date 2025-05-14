@@ -84,13 +84,3 @@
 .font-body {
   font-family: 'Open Sans', sans-serif;
 }
-
-/* Remove white space from pages */
-main > div:first-child {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-
-.bg-primary-900 {
-  margin-top: 0 !important;
-}
