@@ -57,7 +57,7 @@ const Navbar = () => {
           <div className="hidden md:block">
             <Link href="/contact">
               <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
-                Get a Quote
+                Quote
               </Button>
             </Link>
           </div>

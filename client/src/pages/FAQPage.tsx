@@ -64,9 +64,9 @@ const FAQPage = () => {
                     Contact Us
                   </Button>
                 </Link>
-                <a href="tel:+1234567890">
+                <a href="mailto:info@missionmb.com">
                   <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 w-full sm:w-auto">
-                    Call (123) 456-7890
+                    Email Us
                   </Button>
                 </a>
               </div>
