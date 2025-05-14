@@ -15,6 +15,8 @@ export const contactRequests = pgTable("contact_requests", {
   phone: text("phone").notNull(),
   location: text("location").notNull(),
   buildingType: text("building_type").notNull(),
+  estimatedInstallDate: text("estimated_install_date"),
+  etaTimeframe: text("eta_timeframe"),
   message: text("message"),
   createdAt: timestamp("created_at").defaultNow(),
 });
