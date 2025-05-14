@@ -10,7 +10,7 @@ const HeroBanner = () => {
       {/* Background Image */}
       <div 
         className="h-[600px] bg-cover bg-center" 
-        style={{ backgroundImage: "url('https://pixabay.com/get/g14cde9ccff601195dfb7ca4544ee12ec1164b0e1b53166eb642923bed616ba97660b013d51fdb3dad67e1a045af030324b6dc166d7deb04447b22d3f79a32c2e_1280.jpg')" }}
+        style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M3.webp')" }}
         aria-hidden="true"
       ></div>
       

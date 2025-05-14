@@ -16,7 +16,7 @@ const AboutUs = () => {
             </p>
             
             <p className="text-lg mb-6">
-              We partner with Angels Metal Installations to ensure the highest quality materials and craftsmanship for every project. Our focus is on creating durable, customized metal buildings that meet the unique needs of Florida residents and businesses.
+              Our focus is on creating durable, customized metal buildings that meet the unique needs of Florida residents and businesses. We use only the highest quality materials and craftsmanship for every project.
             </p>
             
             <p className="text-lg mb-6">
@@ -50,8 +50,8 @@ const AboutUs = () => {
           
           <div>
             <img 
-              src="https://pixabay.com/get/g1f46b8773e95f47745fdce13f78fd23862a3d8a311279a8ec8ef3b7a6651e85be1df7e599d7360a412a115f48a243c62652c2de3d84a5ad464d51e3671b3c0ab_1280.jpg" 
-              alt="Mission Metal Buildings team at work" 
+              src="/assets/images/buildings/categorized/commercial/M1.webp" 
+              alt="Metal building constructed by Mission Metal Buildings" 
               className="w-full h-auto rounded-lg shadow-lg"
             />
           </div>

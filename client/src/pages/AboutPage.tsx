@@ -39,13 +39,13 @@ const AboutPage = () => {
                 Led by owner Christian Hale, our team brings years of experience in the metal building industry. We understand the importance of quality construction, attention to detail, and outstanding customer service.
               </p>
               <p className="text-lg text-neutral-700">
-                We partner with Angels Metal Installations to ensure the highest quality materials and craftsmanship for every project. This partnership allows us to deliver exceptional buildings that stand the test of time.
+                We use only the highest quality materials and craftsmanship for every project. Our commitment to excellence allows us to deliver exceptional buildings that stand the test of time.
               </p>
             </div>
             <div>
               <img 
-                src="https://pixabay.com/get/g1f46b8773e95f47745fdce13f78fd23862a3d8a311279a8ec8ef3b7a6651e85be1df7e599d7360a412a115f48a243c62652c2de3d84a5ad464d51e3671b3c0ab_1280.jpg" 
-                alt="Mission Metal Buildings team" 
+                src="/assets/images/buildings/categorized/garages/G1.webp" 
+                alt="Metal building constructed by Mission Metal Buildings" 
                 className="rounded-lg shadow-lg w-full h-auto"
               />
             </div>
@@ -54,8 +54,8 @@ const AboutPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="order-2 lg:order-1">
               <img 
-                src="https://pixabay.com/get/gfc52ccc48dc0e63a6e71a9bb1a7bbbde5661e36f0ccf6e0a9fd74c7e24ab0a6b2b73c53f6b8ec7d02ffad0daf1eab8f9_1280.jpg" 
-                alt="Metal building installation process" 
+                src="/assets/images/buildings/categorized/barns/B2.webp" 
+                alt="Metal building installation by Mission Metal Buildings" 
                 className="rounded-lg shadow-lg w-full h-auto"
               />
             </div>
