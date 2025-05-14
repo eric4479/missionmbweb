@@ -53,9 +53,9 @@ const Products = () => {
         />
       </Helmet>
       
-      <div className="bg-primary-900 text-white py-16">
+      <div className="bg-primary-900 text-white py-8">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-3">
             Our Metal Building Solutions
           </h1>
           <p className="text-lg max-w-3xl mx-auto">
@@ -64,7 +64,7 @@ const Products = () => {
         </div>
       </div>
       
-      <div className="py-16">
+      <div className="py-8">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 gap-16">
             {productCategories.map((category, index) => (
