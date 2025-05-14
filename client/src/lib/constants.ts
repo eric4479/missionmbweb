@@ -68,132 +68,132 @@ export const buildingTypes = [
   { value: "Other", label: "Other (Please specify)" }
 ];
 
-// Real metal building images from Angels Metal Installations
+// Real metal building images categorized with codes
 export const metalBuildingImages = [
   // Commercial Buildings (M1-M5)
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-18-copy.jpg",
-    alt: "Commercial metal building with green roof",
+    src: "/assets/images/buildings/categorized/commercial/M1.webp",
+    alt: "Commercial metal building",
     code: "M1",
     category: "Commercial"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-25-copy-2-copy.jpg",
-    alt: "Large commercial workshop structure",
+    src: "/assets/images/buildings/categorized/commercial/M2.webp",
+    alt: "Commercial metal building",
     code: "M2",
     category: "Commercial"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-19-copy-1-1.jpg",
-    alt: "Industrial metal building facility",
+    src: "/assets/images/buildings/categorized/commercial/M3.webp",
+    alt: "Commercial metal building",
     code: "M3",
     category: "Commercial"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-15-copy-2-1.jpg",
-    alt: "Commercial metal storage facility",
+    src: "/assets/images/buildings/categorized/commercial/M4.webp",
+    alt: "Commercial workshop",
     code: "M4",
     category: "Commercial"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-28-copy.jpg",
-    alt: "Multi-unit commercial metal building",
+    src: "/assets/images/buildings/categorized/commercial/M5.webp",
+    alt: "Commercial warehouse",
     code: "M5",
     category: "Commercial"
   },
   
   // Garages (G1-G5)
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-3-copy-2.jpg",
-    alt: "Single car metal garage with side entrance",
+    src: "/assets/images/buildings/categorized/garages/G1.webp",
+    alt: "Metal garage",
     code: "G1",
     category: "Garages"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-23-copy-2.jpg",
-    alt: "Two-car metal garage with overhead doors",
+    src: "/assets/images/buildings/categorized/garages/G2.webp",
+    alt: "Metal garage",
     code: "G2",
     category: "Garages"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Vertical-roof-garage-2.jpg",
-    alt: "Vertical roof metal garage with green panels",
+    src: "/assets/images/buildings/categorized/garages/G3.webp",
+    alt: "Metal garage",
     code: "G3",
     category: "Garages"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-20-copy-1-1.jpg",
-    alt: "Large multi-bay garage with walk door",
+    src: "/assets/images/buildings/categorized/garages/G4.webp",
+    alt: "Metal garage",
     code: "G4",
     category: "Garages"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-10-copy-1-2-1.jpg",
-    alt: "Custom metal garage with white trim",
+    src: "/assets/images/buildings/categorized/garages/G5.webp",
+    alt: "Metal garage",
     code: "G5",
     category: "Garages"
   },
   
   // Barns (B1-B5)
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-11-copy-3-1.jpg",
-    alt: "Classic metal barn with red panels and white trim",
+    src: "/assets/images/buildings/categorized/barns/B1.webp",
+    alt: "Metal barn",
     code: "B1",
     category: "Barns"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-5-copy-1-2.jpg",
-    alt: "Horse barn with multiple stalls and metal roof",
+    src: "/assets/images/buildings/categorized/barns/B2.webp",
+    alt: "Metal barn",
     code: "B2",
     category: "Barns"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-7-copy-1-2.jpg",
-    alt: "Agricultural metal barn with large entrances",
+    src: "/assets/images/buildings/categorized/barns/B3.webp",
+    alt: "Metal barn",
     code: "B3",
     category: "Barns"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-33-copy-1-2-1.jpg",
-    alt: "Multi-purpose metal barn structure",
+    src: "/assets/images/buildings/categorized/barns/B4.webp",
+    alt: "Metal barn",
     code: "B4",
     category: "Barns"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-19-copy-1-1.jpg",
-    alt: "Large metal hay barn with open sides",
+    src: "/assets/images/buildings/categorized/barns/B5.webp",
+    alt: "Metal barn",
     code: "B5",
     category: "Barns"
   },
   
   // Carports (C1-C5)
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-21-copy-1.jpg",
-    alt: "Single car metal carport with vertical side panels",
+    src: "/assets/images/buildings/categorized/carports/C1.webp",
+    alt: "Metal carport",
     code: "C1",
     category: "Carports"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-10-copy-3.jpg",
-    alt: "Two-car metal carport with boxed eave roof",
+    src: "/assets/images/buildings/categorized/carports/C2.webp",
+    alt: "Metal carport",
     code: "C2",
     category: "Carports"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/09/Artboard-13-copy-1-1.jpg",
-    alt: "RV carport with extra height and length",
+    src: "/assets/images/buildings/categorized/carports/C3.webp",
+    alt: "Metal carport",
     code: "C3",
     category: "Carports"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-20-copy-1-3.jpg",
-    alt: "Multi-vehicle metal carport with partial walls",
+    src: "/assets/images/buildings/categorized/carports/C4.webp",
+    alt: "Metal carport",
     code: "C4",
     category: "Carports"
   },
   {
-    src: "https://angelsmetalinstallations.com/wp-content/uploads/2023/10/Artboard-15-copy-1-3.jpg",
-    alt: "Custom metal carport with enclosed storage section",
+    src: "/assets/images/buildings/categorized/carports/C5.webp",
+    alt: "Metal carport",
     code: "C5",
     category: "Carports"
   }
