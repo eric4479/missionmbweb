@@ -51,6 +51,8 @@ const ContactForm = () => {
       phone: "",
       location: "",
       buildingType: "",
+      estimatedInstallDate: "",
+      etaTimeframe: "",
       message: "",
       consent: false
     }
@@ -185,6 +187,42 @@ const ContactForm = () => {
                   )}
                 />
                 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <FormField
+                    control={form.control}
+                    name="estimatedInstallDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Estimated Install Date</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="MM/YYYY or season (e.g., Spring 2025)" 
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="etaTimeframe"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>ETA Timeframe</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="How soon do you need it? (e.g., 3-6 months)" 
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                
                 <FormField
                   control={form.control}
                   name="message"
@@ -193,7 +231,7 @@ const ContactForm = () => {
                       <FormLabel>Your Project Details</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="Tell us about your project, including desired dimensions, features, and timeline." 
+                          placeholder="Tell us about your project, including desired dimensions and features." 
                           className="min-h-[120px]"
                           value={field.value || ''}
                           onChange={field.onChange}
