@@ -216,7 +216,7 @@ const ContactForm = () => {
                     name="etaTimeframe"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>ETA Timeframe</FormLabel>
+                        <FormLabel>Time Frame</FormLabel>
                         <FormControl>
                           <Input 
                             placeholder="How soon do you need it? (e.g., 3-6 months)" 
