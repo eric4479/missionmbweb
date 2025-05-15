@@ -307,7 +307,7 @@ const ContactForm = () => {
             
             <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
               <h3 className="font-heading font-bold text-xl text-primary mb-4">Service Areas</h3>
-              <p className="text-neutral-700 mb-4">We proudly serve customers throughout Florida, including:</p>
+              <p className="text-neutral-800 mb-4 font-medium">We proudly serve customers throughout Florida, including:</p>
               
               <div className="grid grid-cols-2 gap-2">
                 {serviceAreas.map((area, index) => (

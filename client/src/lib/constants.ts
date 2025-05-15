@@ -25,7 +25,7 @@ export const faqItems = [
   },
   {
     question: "What wind certifications do these buildings have?",
-    answer: "Our wind ratings range from 150 MPH to 170 MPH, depending on the size and local building requirements."
+    answer: "Our buildings are designed and certified to meet all local Florida building code requirements."
   },
   {
     question: "Do I need permits for my building?",
@@ -240,7 +240,7 @@ export const benefits = [
   {
     icon: "Wind",
     title: "Hurricane Resistant",
-    description: "Wind ratings from 150-170 MPH to withstand Florida's severe weather conditions."
+    description: "Designed to withstand Florida's severe weather conditions with hurricane-resistant construction."
   },
   {
     icon: "PencilRuler",
