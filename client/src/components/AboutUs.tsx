@@ -12,7 +12,7 @@ const AboutUs = () => {
               About Mission Metal Buildings
             </h2>
             <p className="text-lg mb-6">
-              Mission Metal Buildings is a premier provider of high-quality metal structures throughout Florida. Led by owner Christian Hale, our team is committed to delivering exceptional buildings that stand the test of time.
+              Mission Metal Buildings is a premier provider of high-quality metal structures throughout Florida. Our team is committed to delivering exceptional buildings that stand the test of time.
             </p>
             
             <p className="text-lg mb-6">

@@ -10,7 +10,7 @@ const AboutPage = () => {
         <title>About Us | Mission Metal Buildings</title>
         <meta 
           name="description" 
-          content="Learn about Mission Metal Buildings, a premier provider of high-quality metal structures throughout Florida, led by owner Christian Hale."
+          content="Learn about Mission Metal Buildings, a premier provider of high-quality metal structures throughout Florida."
         />
       </Helmet>
       
@@ -25,7 +25,7 @@ const AboutPage = () => {
                 Mission Metal Buildings was founded with a clear vision: to provide Florida residents and businesses with premium-quality metal structures that can withstand the state's unique climate challenges while meeting each customer's specific needs.
               </p>
               <p className="text-lg text-neutral-700 mb-4">
-                Led by owner Christian Hale, our team brings years of experience in the metal building industry. We understand the importance of quality construction, attention to detail, and outstanding customer service.
+                Our team brings years of experience in the metal building industry. We understand the importance of quality construction, attention to detail, and outstanding customer service.
               </p>
               <p className="text-lg text-neutral-700">
                 We use only the highest quality materials and craftsmanship for every project. Our commitment to excellence allows us to deliver exceptional buildings that stand the test of time.
@@ -59,7 +59,7 @@ const AboutPage = () => {
                 Understanding the unique challenges of Florida's climate, we design and build structures specifically engineered to withstand hurricane-force winds, heavy rain, and the intense Florida sun.
               </p>
               <p className="text-lg text-neutral-700">
-                All of our buildings are built to code and designed to pass local building inspections. We take care of the entire process, making it hassle-free for our customers.
+                All of our buildings are built to code and designed to pass local building inspections. We focus on delivering high-quality structures that meet your exact specifications.
               </p>
             </div>
           </div>
