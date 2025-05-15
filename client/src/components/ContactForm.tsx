@@ -313,12 +313,12 @@ const ContactForm = () => {
                 {serviceAreas.map((area, index) => (
                   <div key={index} className="flex items-center space-x-2">
                     <MapPin className="h-4 w-4 text-primary" />
-                    <span>{area}</span>
+                    <span className="font-medium">{area}</span>
                   </div>
                 ))}
               </div>
               
-              <p className="text-neutral-700 mt-4">Don't see your area? Contact us - we likely serve your location!</p>
+              <p className="text-neutral-800 mt-4 font-medium">Don't see your area? Contact us - we likely serve your location!</p>
             </div>
           </div>
         </div>
