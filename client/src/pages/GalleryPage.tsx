@@ -103,7 +103,7 @@ const GalleryPage = () => {
             <h2 className="font-heading font-bold text-2xl text-primary mb-4">
               Ready to Start Your Own Project?
             </h2>
-            <p className="text-lg text-neutral-700 mb-6 max-w-2xl mx-auto">
+            <p className="text-lg text-neutral-800 mb-6 max-w-2xl mx-auto">
               Our team is ready to help you design and build the perfect metal building for your needs.
             </p>
             <a href="/contact#contact">

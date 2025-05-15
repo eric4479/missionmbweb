@@ -13,7 +13,7 @@ const Footer = () => {
           {/* Column 1: About */}
           <div>
             <h3 className="font-heading font-bold text-xl mb-4">Mission Metal Buildings</h3>
-            <p className="text-neutral-300 mb-4">
+            <p className="text-neutral-200 mb-4">
               Premium metal buildings designed and built for Florida's unique climate and requirements.
             </p>
             <div className="flex space-x-4">
@@ -54,7 +54,7 @@ const Footer = () => {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
-                    <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
+                    <div className="text-neutral-200 hover:text-white transition-colors cursor-pointer">
                       {link.label}
                     </div>
                   </Link>
@@ -70,7 +70,7 @@ const Footer = () => {
               {buildingTypes.map((type) => (
                 <li key={type.value}>
                   <Link href="/products">
-                    <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
+                    <div className="text-neutral-200 hover:text-white transition-colors cursor-pointer">
                       {type.label}
                     </div>
                   </Link>
