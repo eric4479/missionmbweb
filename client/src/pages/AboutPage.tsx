@@ -56,7 +56,7 @@ const AboutPage = () => {
                 We take a customer-centric approach to every project. From the initial consultation to the final installation, we work closely with our clients to ensure their vision becomes reality.
               </p>
               <p className="text-lg text-neutral-700 mb-4">
-                Understanding the unique challenges of Florida's climate, we design and build structures specifically engineered to withstand hurricane-force winds, heavy rain, and the intense Florida sun.
+                Understanding the unique challenges of Florida's climate, we design and build metal structures that meet customer needs while complying with all local building requirements.
               </p>
               <p className="text-lg text-neutral-700">
                 All of our buildings are built to code and designed to pass local building inspections. We focus on delivering high-quality structures that meet your exact specifications.

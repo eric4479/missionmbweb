@@ -20,7 +20,7 @@ const AboutUs = () => {
             </p>
             
             <p className="text-lg mb-6">
-              With years of experience in the industry, we understand the specific challenges of Florida's climate and build structures designed to withstand hurricanes, heavy rain, and other severe weather conditions.
+              With years of experience in the industry, we understand the specific challenges of Florida's climate and build quality metal structures designed to meet local building codes.
             </p>
             
             <div className="flex items-center space-x-4">

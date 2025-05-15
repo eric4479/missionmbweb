@@ -239,8 +239,8 @@ export const buildingOptions = [
 export const benefits = [
   {
     icon: "Wind",
-    title: "Hurricane Resistant",
-    description: "Designed to withstand Florida's severe weather conditions with hurricane-resistant construction."
+    title: "Quality Construction",
+    description: "Quality construction built for Florida's climate and meeting local code requirements."
   },
   {
     icon: "PencilRuler",

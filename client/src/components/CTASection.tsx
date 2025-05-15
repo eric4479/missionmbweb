@@ -15,11 +15,11 @@ const CTASection = () => {
             ></div>
             
             {/* CTA Content */}
-            <div className="p-8 lg:p-12 text-white">
-              <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4">
+            <div className="p-8 lg:p-12 bg-white">
+              <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4 text-primary-900">
                 Ready to Start Your Project?
               </h2>
-              <p className="text-lg mb-6 text-white font-medium">
+              <p className="text-lg mb-6 text-black font-medium">
                 Contact us today for a free consultation and quote. We're ready to help you create the perfect metal building solution for your needs.
               </p>
               
