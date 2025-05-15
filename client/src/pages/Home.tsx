@@ -18,7 +18,7 @@ const Home = () => {
         <title>Mission Metal Buildings | Premium Metal Structures in Florida</title>
         <meta 
           name="description" 
-          content="Mission Metal Buildings offers high-quality metal structures, barns, garages, and custom buildings throughout Florida. Built to withstand Florida weather with wind ratings up to 170 MPH."
+          content="Mission Metal Buildings offers high-quality metal structures, barns, garages, and custom buildings throughout Florida."
         />
         <meta 
           name="keywords" 

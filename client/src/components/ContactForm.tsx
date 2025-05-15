@@ -299,8 +299,7 @@ const ContactForm = () => {
                   <div>
                     <p className="font-medium">Business Hours</p>
                     <p className="text-neutral-200">Monday - Friday: 8AM - 5PM</p>
-                    <p className="text-neutral-200">Saturday: 9AM - 2PM</p>
-                    <p className="text-neutral-200">Sunday: Closed</p>
+                    <p className="text-neutral-200">Saturday & Sunday: Closed</p>
                   </div>
                 </div>
               </div>
