@@ -87,8 +87,7 @@ const Footer = () => {
               <li className="flex items-start space-x-2">
                 <Clock className="h-5 w-5 text-accent mt-1" />
                 <div>
-                  <p className="text-neutral-300">Mon-Fri: 8AM-5PM</p>
-                  <p className="text-neutral-300">Sat: 9AM-2PM</p>
+                  <p className="text-neutral-200">Mon-Fri: 8AM-5PM</p>
                 </div>
               </li>
             </ul>
@@ -97,22 +96,22 @@ const Footer = () => {
         
         <div className="border-t border-primary-700 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-neutral-400 text-sm mb-4 md:mb-0">
-              &copy; {currentYear} Mission Metal Buildings. All rights reserved. Owner: Christian Hale
+            <p className="text-neutral-300 text-sm mb-4 md:mb-0">
+              &copy; {currentYear} Mission Metal Buildings. All rights reserved.
             </p>
             <div className="flex space-x-4 text-sm">
               <Link href="/privacy-policy">
-                <div className="text-neutral-400 hover:text-white transition-colors cursor-pointer">
+                <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
                   Privacy Policy
                 </div>
               </Link>
               <Link href="/privacy-policy">
-                <div className="text-neutral-400 hover:text-white transition-colors cursor-pointer">
+                <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
                   Terms of Service
                 </div>
               </Link>
               <Link href="/accessibility">
-                <div className="text-neutral-400 hover:text-white transition-colors cursor-pointer">
+                <div className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
                   Accessibility
                 </div>
               </Link>
