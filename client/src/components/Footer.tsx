@@ -94,7 +94,7 @@ const Footer = () => {
           </div>
         </div>
         
-        <div className="border-t border-primary-700 pt-6">
+        <div className="border-t border-gray-300 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-black text-sm mb-4 md:mb-0 font-medium">
               &copy; {currentYear} Mission Metal Buildings. All rights reserved.
