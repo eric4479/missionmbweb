@@ -21,7 +21,6 @@ const HeroBanner = () => {
             Premium Metal Buildings Throughout Florida
           </h1>
           <p className="text-lg md:text-xl mb-8">
-            Built to withstand Florida's weather with wind ratings up to 170 MPH. 
             Experience quality, durability, and professional installation.
           </p>
           
