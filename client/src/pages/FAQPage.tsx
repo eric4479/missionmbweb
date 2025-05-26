@@ -53,9 +53,9 @@ const FAQPage = () => {
                     Contact Us
                   </Button>
                 </a>
-                <a href="mailto:info@missionmb.com">
+                <a href="/contact#contact">
                   <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 w-full sm:w-auto">
-                    Email Us
+                    Contact Us
                   </Button>
                 </a>
               </div>
