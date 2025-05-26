@@ -63,22 +63,7 @@ const Footer = () => {
             </ul>
           </div>
           
-          {/* Column 3: Building Types */}
-          <div>
-            <h3 className="font-heading font-bold text-xl mb-4">Building Types</h3>
-            <ul className="space-y-2">
-              {buildingTypes.map((type) => (
-                <li key={type.value}>
-                  <Link href="/products">
-                    <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
-                      {type.label}
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
+
           {/* Column 4: Contact */}
           <div>
             <h3 className="font-heading font-bold text-xl mb-4">Contact Us</h3>
