@@ -81,10 +81,13 @@ const Accessibility = () => {
             <p>
               We welcome your feedback on the accessibility of our website. Please let us know if you encounter accessibility barriers:
             </p>
-            <p>
-              Email: info@missionmb.com<br />
-              Phone: (123) 456-7890
-            </p>
+            <div className="mt-4">
+              <a href="/contact#contact">
+                <button className="bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                  Contact Us for Accessibility Feedback
+                </button>
+              </a>
+            </div>
             
             <h2>Evaluation Process</h2>
             <p>
