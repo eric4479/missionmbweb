@@ -2,6 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
+import { sendContactFormEmail } from "./emailService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -14,6 +15,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Store contact request
       const savedContact = await storage.createContactRequest(contactData);
+      
+      // Send email notification
+      const emailSent = await sendContactFormEmail({
+        fullName: contactData.fullName,
+        email: contactData.email,
+        phone: contactData.phone,
+        location: contactData.location,
+        buildingType: contactData.buildingType,
+        estimatedInstallDate: contactData.estimatedInstallDate,
+        etaTimeframe: contactData.etaTimeframe,
+        message: contactData.message,
+      });
+      
+      if (!emailSent) {
+        console.error("Failed to send email notification");
+        // Still return success since the form was stored, but log the email failure
+      }
       
       // Return success response
       res.status(201).json({ 
