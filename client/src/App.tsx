@@ -20,6 +20,7 @@ function App() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/products" component={Products} />
+          <Route path="/configurator" component={ConfiguratorPage} />
           <Route path="/gallery" component={GalleryPage} />
           <Route path="/faq" component={FAQPage} />
           <Route path="/about" component={AboutPage} />
