@@ -94,7 +94,7 @@ export class HubSpotService {
     return location.split(',')[0]?.trim() || location;
   }
 
-  async createContact(formData: ContactFormData): Promise<any> {
+  async createOrUpdateContact(formData: ContactFormData): Promise<any> {
     const { firstname, lastname } = this.parseFullName(formData.fullName);
     const city = this.parseCityFromLocation(formData.location);
 
@@ -114,7 +114,26 @@ export class HubSpotService {
       },
     };
 
-    return this.makeRequest('/crm/v3/objects/contacts', 'POST', contactData);
+    try {
+      // Try to create new contact
+      return await this.makeRequest('/crm/v3/objects/contacts', 'POST', contactData);
+    } catch (error: any) {
+      // If contact already exists, get the existing contact ID and update it
+      if (error.message.includes('Contact already exists') && error.message.includes('Existing ID:')) {
+        const existingIdMatch = error.message.match(/Existing ID: (\d+)/);
+        if (existingIdMatch) {
+          const existingId = existingIdMatch[1];
+          console.log(`Contact already exists, updating contact ID: ${existingId}`);
+          
+          // Update the existing contact
+          await this.makeRequest(`/crm/v3/objects/contacts/${existingId}`, 'PATCH', contactData);
+          
+          // Return the contact with the existing ID
+          return { id: existingId };
+        }
+      }
+      throw error;
+    }
   }
 
   async createDeal(formData: ContactFormData, contactId: string): Promise<any> {
@@ -149,9 +168,9 @@ export class HubSpotService {
 
   async createContactAndDeal(formData: ContactFormData): Promise<{ contact: any; deal: any }> {
     try {
-      // First, create the contact
-      const contact = await this.createContact(formData);
-      console.log('Created HubSpot contact:', contact.id);
+      // First, create or update the contact
+      const contact = await this.createOrUpdateContact(formData);
+      console.log('Created/Updated HubSpot contact:', contact.id);
 
       // Then, create a deal associated with the contact
       const deal = await this.createDeal(formData, contact.id);
