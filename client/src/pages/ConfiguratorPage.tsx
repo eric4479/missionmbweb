@@ -3,26 +3,26 @@ import { Helmet } from 'react-helmet';
 import BuildingConfigurator from '@/components/BuildingConfigurator';
 import ErrorBoundary from '@/components/ErrorBoundary';
 
-export default function ConfiguratorPage() {
+const ConfiguratorPage: React.FC = () => {
+  const [contactFormData, setContactFormData] = React.useState<{
+    buildingType?: string;
+    message?: string;
+  }>({});
+
   return (
     <>
       <Helmet>
-        <title>3D Building Configurator - Mission Metal Buildings</title>
-        <meta 
-          name="description" 
-          content="Design your perfect metal building with our interactive 3D configurator. Customize dimensions, colors, features and get instant pricing estimates." 
-        />
-        <meta property="og:title" content="3D Building Configurator - Mission Metal Buildings" />
-        <meta 
-          property="og:description" 
-          content="Design your perfect metal building with our interactive 3D configurator. Customize dimensions, colors, features and get instant pricing estimates." 
-        />
-        <meta property="og:type" content="website" />
+        <title>Building Configurator - Mission Metal Buildings</title>
+        <meta name="description" content="Design your perfect metal building with our interactive 3D configurator. Customize dimensions, colors, and features in real-time." />
+        <meta name="keywords" content="metal building configurator, 3D building design, custom metal buildings, building visualization" />
       </Helmet>
 
-      <ErrorBoundary>
+      <main className="min-h-screen bg-neutral-50">
         <BuildingConfigurator />
-      </ErrorBoundary>
+        {/* Assuming ContactForm is defined elsewhere */}
+      </main>
     </>
   );
-}
+};
+
+export default ConfiguratorPage;

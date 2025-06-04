@@ -22,6 +22,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Send lead to HubSpot CRM
       try {
+        console.log("Attempting to send lead to HubSpot with data:", {
+          fullName: contactData.fullName,
+          email: contactData.email,
+          phone: contactData.phone,
+          location: contactData.location,
+          buildingType: contactData.buildingType,
+          estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+          etaTimeframe: contactData.etaTimeframe ?? undefined,
+          message: contactData.message ?? undefined,
+        });
+        
         hubspotSuccess = await sendLeadToHubSpot({
           fullName: contactData.fullName,
           email: contactData.email,
@@ -54,11 +65,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Email notification error:", emailError);
       }
       
-      // Return success response
+      // Return success response with integration status
       res.status(201).json({ 
         success: true, 
         message: "Contact request submitted successfully",
-        data: savedContact
+        data: savedContact,
+        integrations: {
+          hubspot: hubspotSuccess,
+          email: emailSent
+        }
       });
     } catch (error) {
       if (error instanceof z.ZodError) {

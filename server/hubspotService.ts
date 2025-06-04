@@ -206,11 +206,17 @@ export async function sendLeadToHubSpot(formData: ContactFormData): Promise<bool
   }
 
   try {
+    console.log('Initializing HubSpot service...');
     const hubspot = new HubSpotService(process.env.HUBSPOT_API_KEY);
-    await hubspot.createContactAndDeal(formData);
+    
+    console.log('Sending data to HubSpot:', JSON.stringify(formData, null, 2));
+    const result = await hubspot.createContactAndDeal(formData);
+    
+    console.log('HubSpot operation completed successfully:', result);
     return true;
   } catch (error) {
     console.error('Failed to send lead to HubSpot:', error);
+    console.error('Error details:', error instanceof Error ? error.message : error);
     return false;
   }
 }

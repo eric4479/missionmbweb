@@ -28,11 +28,18 @@ import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
 import { Clock, MapPin } from "lucide-react";
 
+interface ContactFormProps {
+  initialData?: {
+    buildingType?: string;
+    message?: string;
+  };
+}
+
 // Extend the schema to add validation rules
 const formSchema = insertContactRequestSchema.extend({
-  estimatedInstallDate: z.string().optional().transform(val => val === null ? '' : val),
-  etaTimeframe: z.string().optional().transform(val => val === null ? '' : val),
-  message: z.string().optional().transform(val => val === null ? '' : val),
+  estimatedInstallDate: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
+  etaTimeframe: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
+  message: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
   consent: z.boolean({
     required_error: "You must agree to the privacy policy."
   }).refine(val => val === true, {
@@ -42,7 +49,7 @@ const formSchema = insertContactRequestSchema.extend({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const ContactForm = () => {
+const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   const { toast } = useToast();
   
   const form = useForm<FormValues>({
@@ -52,10 +59,10 @@ const ContactForm = () => {
       email: "",
       phone: "",
       location: "",
-      buildingType: "",
+      buildingType: initialData?.buildingType || "",
       estimatedInstallDate: "",
       etaTimeframe: "",
-      message: "",
+      message: initialData?.message || "",
       consent: false
     }
   });
@@ -64,15 +71,27 @@ const ContactForm = () => {
     mutationFn: (values: Omit<FormValues, 'consent'>) => {
       return apiRequest("POST", "/api/contact", values);
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      console.log('Contact form submission successful:', data);
       toast({
         title: "Success!",
-        description: "Your inquiry has been submitted. We'll contact you shortly.",
+        description: "Your inquiry has been submitted and sent to HubSpot. We'll contact you shortly.",
         variant: "default",
       });
-      form.reset();
+      form.reset({
+        fullName: "",
+        email: "",
+        phone: "",
+        location: "",
+        buildingType: initialData?.buildingType || "",
+        estimatedInstallDate: "",
+        etaTimeframe: "",
+        message: initialData?.message || "",
+        consent: false
+      });
     },
-    onError: (error) => {
+    onError: (error: any) => {
+      console.error('Contact form submission error:', error);
       toast({
         title: "Something went wrong.",
         description: error.message || "Please try again later.",

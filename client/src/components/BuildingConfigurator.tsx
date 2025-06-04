@@ -15,7 +15,8 @@ import {
   Home,
   Warehouse,
   Car,
-  Building
+  Building,
+  MessageSquare
 } from 'lucide-react';
 
 interface BuildingConfig {
@@ -112,6 +113,7 @@ const BuildingConfigurator: React.FC = () => {
 
   const [viewAngle, setViewAngle] = useState(0);
   const [estimatedPrice, setEstimatedPrice] = useState(0);
+  const [showContactForm, setShowContactForm] = useState(false);
 
   // Calculate estimated price based on configuration
   useEffect(() => {
@@ -377,6 +379,35 @@ const BuildingConfigurator: React.FC = () => {
       windows: 4,
       features: [],
     });
+  };
+
+  const generateQuoteMessage = () => {
+    const features = config.features.length > 0 ? config.features.join(', ') : 'None selected';
+    return `Building Configuration Request:
+
+Building Type: ${config.type}
+Dimensions: ${config.width}' × ${config.length}' × ${config.height}'
+Roof Style: ${config.roofStyle}
+Siding: ${config.siding}
+Colors: Roof (${config.color.roof}), Walls (${config.color.walls}), Trim (${config.color.trim})
+Doors: ${config.doors}
+Windows: ${config.windows}
+Additional Features: ${features}
+
+Estimated Price: $${estimatedPrice.toLocaleString()}
+
+Please provide a detailed quote for this building configuration.`;
+  };
+
+  const handleRequestQuote = () => {
+    setShowContactForm(true);
+    // Scroll to contact form if it exists on the page
+    setTimeout(() => {
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
   };
 
   return (
@@ -671,7 +702,11 @@ const BuildingConfigurator: React.FC = () => {
             <Button onClick={resetConfig} variant="outline" className="w-full">
               Reset Configuration
             </Button>
-            <Button className="w-full bg-accent hover:bg-accent/90">
+            <Button 
+              onClick={handleRequestQuote}
+              className="w-full bg-accent hover:bg-accent/90"
+            >
+              <MessageSquare className="h-4 w-4 mr-2" />
               Request Quote for This Design
             </Button>
           </div>
