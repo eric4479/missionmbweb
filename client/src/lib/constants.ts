@@ -206,6 +206,7 @@ export const serviceAreas = [
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
+  { href: "/configurator", label: "3D Configurator" },
   { href: "/gallery", label: "Gallery" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },

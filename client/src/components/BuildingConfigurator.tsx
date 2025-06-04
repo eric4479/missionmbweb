@@ -15,7 +15,7 @@ import {
   Home,
   Warehouse,
   Car,
-  Barn
+  Building
 } from 'lucide-react';
 
 interface BuildingConfig {
@@ -38,7 +38,7 @@ interface BuildingConfig {
 const buildingTypes = [
   { value: 'commercial', label: 'Commercial Building', icon: Warehouse },
   { value: 'garage', label: 'Garage', icon: Home },
-  { value: 'barn', label: 'Agricultural Barn', icon: Barn },
+  { value: 'barn', label: 'Agricultural Barn', icon: Building },
   { value: 'carport', label: 'Carport', icon: Car },
 ];
 

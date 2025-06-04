@@ -1,6 +1,7 @@
 import { Switch, Route } from "wouter";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
+import ConfiguratorPage from "@/pages/ConfiguratorPage";
 import GalleryPage from "@/pages/GalleryPage";
 import FAQPage from "@/pages/FAQPage";
 import AboutPage from "@/pages/AboutPage";
