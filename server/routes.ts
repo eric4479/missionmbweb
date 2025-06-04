@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
 import { sendContactFormEmail } from "./emailService";
+import { sendLeadToHubSpot } from "./hubspotService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -16,21 +17,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store contact request
       const savedContact = await storage.createContactRequest(contactData);
       
-      // Send email notification
+      // Send lead to HubSpot CRM
+      const hubspotSuccess = await sendLeadToHubSpot({
+        fullName: contactData.fullName,
+        email: contactData.email,
+        phone: contactData.phone,
+        location: contactData.location,
+        buildingType: contactData.buildingType,
+        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+        etaTimeframe: contactData.etaTimeframe ?? undefined,
+        message: contactData.message ?? undefined,
+      });
+      
+      // Send email notification as backup
       const emailSent = await sendContactFormEmail({
         fullName: contactData.fullName,
         email: contactData.email,
         phone: contactData.phone,
         location: contactData.location,
         buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate,
-        etaTimeframe: contactData.etaTimeframe,
-        message: contactData.message,
+        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+        etaTimeframe: contactData.etaTimeframe ?? undefined,
+        message: contactData.message ?? undefined,
       });
+      
+      if (!hubspotSuccess) {
+        console.error("Failed to send lead to HubSpot CRM");
+      }
       
       if (!emailSent) {
         console.error("Failed to send email notification");
-        // Still return success since the form was stored, but log the email failure
       }
       
       // Return success response
