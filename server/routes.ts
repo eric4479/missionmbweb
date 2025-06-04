@@ -23,9 +23,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         phone: contactData.phone,
         location: contactData.location,
         buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate,
-        etaTimeframe: contactData.etaTimeframe,
-        message: contactData.message,
+        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+        etaTimeframe: contactData.etaTimeframe ?? undefined,
+        message: contactData.message ?? undefined,
       });
       
       if (!emailSent) {
