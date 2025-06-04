@@ -118,18 +118,33 @@ export class HubSpotService {
       // Try to create new contact
       return await this.makeRequest('/crm/v3/objects/contacts', 'POST', contactData);
     } catch (error: any) {
-      // If contact already exists, get the existing contact ID and update it
-      if (error.message.includes('Contact already exists') && error.message.includes('Existing ID:')) {
-        const existingIdMatch = error.message.match(/Existing ID: (\d+)/);
-        if (existingIdMatch) {
-          const existingId = existingIdMatch[1];
-          console.log(`Contact already exists, updating contact ID: ${existingId}`);
+      console.log('Contact creation error:', error.message);
+      
+      // Handle duplicate contact error
+      if (error.message.includes('Contact already exists') || error.message.includes('DUPLICATE_VALUE')) {
+        try {
+          // Search for existing contact by email
+          const searchResponse = await this.makeRequest('/crm/v3/objects/contacts/search', 'POST', {
+            filterGroups: [{
+              filters: [{
+                propertyName: 'email',
+                operator: 'EQ',
+                value: formData.email
+              }]
+            }]
+          });
           
-          // Update the existing contact
-          await this.makeRequest(`/crm/v3/objects/contacts/${existingId}`, 'PATCH', contactData);
-          
-          // Return the contact with the existing ID
-          return { id: existingId };
+          if (searchResponse.results && searchResponse.results.length > 0) {
+            const existingId = searchResponse.results[0].id;
+            console.log(`Found existing contact, updating contact ID: ${existingId}`);
+            
+            // Update the existing contact
+            await this.makeRequest(`/crm/v3/objects/contacts/${existingId}`, 'PATCH', contactData);
+            
+            return { id: existingId };
+          }
+        } catch (searchError) {
+          console.error('Error searching for existing contact:', searchError);
         }
       }
       throw error;
