@@ -107,22 +107,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Enhanced test endpoint for HubSpot connection
   app.get("/api/hubspot/test", async (req: Request, res: Response, next: NextFunction) => {
     try {
+      console.log('🧪 HubSpot diagnostic test started');
+      console.log('Environment:', process.env.NODE_ENV);
+      console.log('Deployment context:', process.env.REPL_DEPLOYMENT ? 'Production' : 'Development');
+      
       const hasApiKey = !!process.env.HUBSPOT_API_KEY;
       const apiKey = process.env.HUBSPOT_API_KEY;
-      const apiKeyPreview = apiKey ? `${apiKey.substring(0, 8)}...` : 'Not set';
+      const apiKeyPreview = apiKey ? `${apiKey.substring(0, 12)}...` : 'Not set';
       
-      // API key format validation
+      // Enhanced API key format validation
       let apiKeyFormatValid = false;
       let apiKeyFormatMessage = 'API key not set';
+      let apiKeyLength = 0;
       
       if (apiKey) {
-        if (apiKey.startsWith('pat-') || apiKey.startsWith('eu1-') || apiKey.startsWith('app-')) {
+        apiKeyLength = apiKey.length;
+        const validPrefixes = ['pat-', 'eu1-', 'app-'];
+        const hasValidPrefix = validPrefixes.some(prefix => apiKey.startsWith(prefix));
+        
+        if (hasValidPrefix && apiKey.length >= 20) {
           apiKeyFormatValid = true;
           apiKeyFormatMessage = 'API key format appears valid';
+        } else if (!hasValidPrefix) {
+          apiKeyFormatMessage = `API key format invalid - should start with: ${validPrefixes.join(', ')}`;
         } else {
-          apiKeyFormatMessage = 'API key format invalid - should start with "pat-", "eu1-", or "app-"';
+          apiKeyFormatMessage = 'API key appears too short (minimum 20 characters expected)';
         }
       }
+      
+      console.log('API Key Status:', { hasApiKey, apiKeyFormatValid, apiKeyLength });
 
       // Test HubSpot connection if API key exists
       let connectionTest = null;
