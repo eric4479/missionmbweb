@@ -73,11 +73,22 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     },
     onSuccess: (data) => {
       console.log('Contact form submission successful:', data);
-      toast({
-        title: "Success!",
-        description: "Your inquiry has been submitted and sent to HubSpot. We'll contact you shortly.",
-        variant: "default",
-      });
+      
+      // Check if HubSpot integration was successful
+      if (data.integrations?.hubspot) {
+        toast({
+          title: "Success!",
+          description: "Your inquiry has been submitted and sent to HubSpot. We'll contact you shortly.",
+          variant: "default",
+        });
+      } else {
+        toast({
+          title: "Submitted!",
+          description: "Your inquiry has been submitted. We'll contact you shortly. (Note: HubSpot sync pending)",
+          variant: "default",
+        });
+      }
+      
       form.reset({
         fullName: "",
         email: "",

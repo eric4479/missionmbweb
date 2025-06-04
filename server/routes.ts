@@ -104,6 +104,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint for HubSpot connection
+  app.get("/api/hubspot/test", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const hasApiKey = !!process.env.HUBSPOT_API_KEY;
+      const apiKeyPreview = process.env.HUBSPOT_API_KEY ? 
+        `${process.env.HUBSPOT_API_KEY.substring(0, 8)}...` : 'Not set';
+      
+      res.status(200).json({
+        success: true,
+        hubspotConfigured: hasApiKey,
+        apiKeyPreview,
+        message: hasApiKey ? 'HubSpot API key is configured' : 'HubSpot API key is missing'
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
