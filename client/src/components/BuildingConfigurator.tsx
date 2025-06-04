@@ -134,26 +134,27 @@ const BuildingConfigurator: React.FC = () => {
     if (!ctx) return;
 
     const renderBuilding = () => {
-      const centerX = canvas.width / 2;
-      const centerY = canvas.height / 2;
-      
-      // Clear canvas
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Calculate 3D projection based on view angle
-      const angle = (viewAngle * Math.PI) / 180;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
-      
-      // Scale factors for perspective
-      const scaleX = 3;
-      const scaleY = 2;
-      const scaleZ = 1.5;
-      
-      // Building dimensions scaled to canvas
-      const buildingWidth = config.width * scaleX;
-      const buildingLength = config.length * scaleY;
-      const buildingHeight = config.height * scaleZ;
+      try {
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Calculate 3D projection based on view angle
+        const angle = (viewAngle * Math.PI) / 180;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        
+        // Scale factors for perspective - adjusted for better proportions
+        const scaleX = Math.min(canvas.width / (config.width + config.length), 4);
+        const scaleY = Math.min(canvas.height / (config.length + config.height), 3);
+        const scaleZ = Math.min(canvas.height / (config.height * 2), 2);
+        
+        // Building dimensions scaled to canvas
+        const buildingWidth = config.width * scaleX;
+        const buildingLength = config.length * scaleY;
+        const buildingHeight = config.height * scaleZ;
       
       // 3D points calculation
       const frontBottomLeft = {
@@ -238,47 +239,49 @@ const BuildingConfigurator: React.FC = () => {
       }
 
       // Draw roof
-      const roofPeakY = centerY - buildingHeight - 20;
-      ctx.fillStyle = config.color.roof;
-      
-      if (config.roofStyle === 'gable') {
-        // Gable roof
-        const roofPeakX = centerX + (sin * buildingLength) / 4;
+        const roofPeakY = Math.max(centerY - buildingHeight - 30, 50);
+        ctx.fillStyle = config.color.roof;
         
-        // Front roof section
-        ctx.beginPath();
-        ctx.moveTo(frontTopLeft.x, frontTopLeft.y);
-        ctx.lineTo(roofPeakX - (buildingWidth * cos) / 2, roofPeakY);
-        ctx.lineTo(roofPeakX + (buildingWidth * cos) / 2, roofPeakY);
-        ctx.lineTo(frontTopRight.x, frontTopRight.y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        
-        // Back roof section (if visible)
-        if (sin > 0) {
+        if (config.roofStyle === 'gable') {
+          // Gable roof - fixed peak calculation
+          const roofPeakX = centerX + (sin * buildingLength) / 6;
+          
+          // Front roof section
           ctx.beginPath();
-          ctx.moveTo(backTopLeft.x, backTopLeft.y);
-          ctx.lineTo(roofPeakX - (buildingWidth * cos) / 2 + (buildingLength * sin), roofPeakY);
-          ctx.lineTo(roofPeakX + (buildingWidth * cos) / 2 + (buildingLength * sin), roofPeakY);
-          ctx.lineTo(backTopRight.x, backTopRight.y);
+          ctx.moveTo(frontTopLeft.x, frontTopLeft.y);
+          ctx.lineTo(roofPeakX - (buildingWidth * Math.abs(cos)) / 2, roofPeakY);
+          ctx.lineTo(roofPeakX + (buildingWidth * Math.abs(cos)) / 2, roofPeakY);
+          ctx.lineTo(frontTopRight.x, frontTopRight.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          
+          // Back roof section (if visible)
+          if (sin > 0.1) {
+            ctx.beginPath();
+            ctx.moveTo(backTopLeft.x, backTopLeft.y);
+            ctx.lineTo(roofPeakX - (buildingWidth * Math.abs(cos)) / 2 + (buildingLength * sin) / 2, roofPeakY);
+            ctx.lineTo(roofPeakX + (buildingWidth * Math.abs(cos)) / 2 + (buildingLength * sin) / 2, roofPeakY);
+            ctx.lineTo(backTopRight.x, backTopRight.y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        } else {
+          // Simple hip roof
+          ctx.beginPath();
+          ctx.moveTo(frontTopLeft.x, frontTopLeft.y);
+          ctx.lineTo(centerX, roofPeakY);
+          ctx.lineTo(frontTopRight.x, frontTopRight.y);
+          if (sin > 0.1) {
+            ctx.lineTo(backTopRight.x, backTopRight.y);
+            ctx.lineTo(centerX, roofPeakY);
+            ctx.lineTo(backTopLeft.x, backTopLeft.y);
+          }
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
         }
-      } else {
-        // Simple hip roof
-        ctx.beginPath();
-        ctx.moveTo(frontTopLeft.x, frontTopLeft.y);
-        ctx.lineTo(centerX, roofPeakY);
-        ctx.lineTo(frontTopRight.x, frontTopRight.y);
-        ctx.lineTo(backTopRight.x, backTopRight.y);
-        ctx.lineTo(centerX, roofPeakY);
-        ctx.lineTo(backTopLeft.x, backTopLeft.y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
 
       // Draw doors
       const doorWidth = 20;
@@ -305,24 +308,32 @@ const BuildingConfigurator: React.FC = () => {
       }
 
       // Draw siding pattern
-      if (config.siding === 'horizontal') {
-        ctx.strokeStyle = '#333333';
-        ctx.lineWidth = 0.5;
-        for (let i = 0; i < buildingHeight; i += 10) {
-          ctx.beginPath();
-          ctx.moveTo(frontBottomLeft.x, frontBottomLeft.y - i);
-          ctx.lineTo(frontBottomRight.x, frontBottomRight.y - i);
-          ctx.stroke();
+        if (config.siding === 'horizontal') {
+          ctx.strokeStyle = '#333333';
+          ctx.lineWidth = 0.5;
+          for (let i = 0; i < buildingHeight; i += 10) {
+            ctx.beginPath();
+            ctx.moveTo(frontBottomLeft.x, frontBottomLeft.y - i);
+            ctx.lineTo(frontBottomRight.x, frontBottomRight.y - i);
+            ctx.stroke();
+          }
+        } else if (config.siding === 'vertical') {
+          ctx.strokeStyle = '#333333';
+          ctx.lineWidth = 0.5;
+          const wallWidth = Math.abs(frontBottomRight.x - frontBottomLeft.x);
+          for (let i = 0; i < wallWidth; i += 15) {
+            ctx.beginPath();
+            ctx.moveTo(frontBottomLeft.x + i, frontBottomLeft.y);
+            ctx.lineTo(frontTopLeft.x + i, frontTopLeft.y);
+            ctx.stroke();
+          }
         }
-      } else if (config.siding === 'vertical') {
-        ctx.strokeStyle = '#333333';
-        ctx.lineWidth = 0.5;
-        for (let i = 0; i < buildingWidth * cos; i += 15) {
-          ctx.beginPath();
-          ctx.moveTo(frontBottomLeft.x + i, frontBottomLeft.y);
-          ctx.lineTo(frontTopLeft.x + i, frontTopLeft.y);
-          ctx.stroke();
-        }
+      } catch (error) {
+        console.error('Error rendering building:', error);
+        // Draw error message on canvas
+        ctx.fillStyle = '#ff0000';
+        ctx.font = '16px Arial';
+        ctx.fillText('Error rendering 3D view', centerX - 80, centerY);
       }
     };
 

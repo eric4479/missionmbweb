@@ -1,5 +1,7 @@
+import React from 'react';
 import { Helmet } from 'react-helmet';
 import BuildingConfigurator from '@/components/BuildingConfigurator';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 export default function ConfiguratorPage() {
   return (
@@ -18,7 +20,9 @@ export default function ConfiguratorPage() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <BuildingConfigurator />
+      <ErrorBoundary>
+        <BuildingConfigurator />
+      </ErrorBoundary>
     </>
   );
 }
