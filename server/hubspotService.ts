@@ -72,14 +72,29 @@ export class HubSpotService {
       config.body = JSON.stringify(data);
     }
 
-    const response = await fetch(url, config);
-    
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`HubSpot API error: ${response.status} - ${errorText}`);
+    console.log(`Making ${method} request to: ${url}`);
+    console.log('Request headers:', JSON.stringify(headers, null, 2));
+    if (data) {
+      console.log('Request body:', JSON.stringify(data, null, 2));
     }
 
-    return response.json();
+    try {
+      const response = await fetch(url, config);
+      console.log(`Response status: ${response.status} ${response.statusText}`);
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('HubSpot API error response:', errorText);
+        throw new Error(`HubSpot API error: ${response.status} - ${errorText}`);
+      }
+
+      const responseData = await response.json();
+      console.log('Response data:', JSON.stringify(responseData, null, 2));
+      return responseData;
+    } catch (fetchError) {
+      console.error('Fetch error:', fetchError);
+      throw fetchError;
+    }
   }
 
   private parseFullName(fullName: string): { firstname: string; lastname: string } {
@@ -95,8 +110,14 @@ export class HubSpotService {
   }
 
   async createOrUpdateContact(formData: ContactFormData): Promise<any> {
+    console.log('=== HubSpot Contact Creation ===');
+    console.log('Input data:', JSON.stringify(formData, null, 2));
+    
     const { firstname, lastname } = this.parseFullName(formData.fullName);
     const city = this.parseCityFromLocation(formData.location);
+
+    console.log(`Parsed name: ${firstname} ${lastname}`);
+    console.log(`Parsed city: ${city}`);
 
     const contactData: HubSpotContact = {
       properties: {
@@ -114,40 +135,60 @@ export class HubSpotService {
       },
     };
 
+    console.log('HubSpot contact payload:', JSON.stringify(contactData, null, 2));
+
     try {
       // Try to create new contact
-      return await this.makeRequest('/crm/v3/objects/contacts', 'POST', contactData);
+      console.log('Attempting to create new contact...');
+      const result = await this.makeRequest('/crm/v3/objects/contacts', 'POST', contactData);
+      console.log('Contact created successfully:', result);
+      return result;
     } catch (error: any) {
-      console.log('Contact creation error:', error.message);
+      console.log('Contact creation failed:', error.message);
       
       // Handle duplicate contact error
-      if (error.message.includes('Contact already exists') || error.message.includes('DUPLICATE_VALUE')) {
+      if (error.message.includes('Contact already exists') || 
+          error.message.includes('DUPLICATE_VALUE') || 
+          error.message.includes('409')) {
+        console.log('Attempting to find and update existing contact...');
         try {
           // Search for existing contact by email
-          const searchResponse = await this.makeRequest('/crm/v3/objects/contacts/search', 'POST', {
+          const searchPayload = {
             filterGroups: [{
               filters: [{
                 propertyName: 'email',
                 operator: 'EQ',
                 value: formData.email
               }]
-            }]
-          });
+            }],
+            properties: ['id', 'email', 'firstname', 'lastname']
+          };
+          
+          console.log('Search payload:', JSON.stringify(searchPayload, null, 2));
+          const searchResponse = await this.makeRequest('/crm/v3/objects/contacts/search', 'POST', searchPayload);
+          console.log('Search response:', JSON.stringify(searchResponse, null, 2));
           
           if (searchResponse.results && searchResponse.results.length > 0) {
             const existingId = searchResponse.results[0].id;
             console.log(`Found existing contact, updating contact ID: ${existingId}`);
             
             // Update the existing contact
-            await this.makeRequest(`/crm/v3/objects/contacts/${existingId}`, 'PATCH', contactData);
+            const updateResult = await this.makeRequest(`/crm/v3/objects/contacts/${existingId}`, 'PATCH', contactData);
+            console.log('Contact updated successfully:', updateResult);
             
-            return { id: existingId };
+            return { id: existingId, updated: true };
+          } else {
+            console.log('No existing contact found despite duplicate error');
+            throw new Error('Contact creation failed and no existing contact found');
           }
         } catch (searchError) {
           console.error('Error searching for existing contact:', searchError);
+          throw searchError;
         }
+      } else {
+        console.error('Unexpected contact creation error:', error);
+        throw error;
       }
-      throw error;
     }
   }
 
@@ -200,17 +241,37 @@ export class HubSpotService {
 }
 
 export async function sendLeadToHubSpot(formData: ContactFormData): Promise<boolean> {
+  console.log('=== Starting HubSpot Integration ===');
+  
   if (!process.env.HUBSPOT_API_KEY) {
     console.error('HUBSPOT_API_KEY not found in environment variables');
+    console.log('Available env vars:', Object.keys(process.env).filter(key => key.includes('HUBSPOT')));
+    return false;
+  }
+
+  // Validate required fields
+  const requiredFields = ['fullName', 'email', 'phone', 'location', 'buildingType'];
+  const missingFields = requiredFields.filter(field => !formData[field as keyof ContactFormData]);
+  
+  if (missingFields.length > 0) {
+    console.error('Missing required fields:', missingFields);
     return false;
   }
 
   try {
+    console.log('Initializing HubSpot service...');
+    console.log('API Key preview:', `${process.env.HUBSPOT_API_KEY.substring(0, 8)}...`);
+    
     const hubspot = new HubSpotService(process.env.HUBSPOT_API_KEY);
-    await hubspot.createContactAndDeal(formData);
+    
+    console.log('Sending data to HubSpot:', JSON.stringify(formData, null, 2));
+    const result = await hubspot.createContactAndDeal(formData);
+    
+    console.log('HubSpot operation completed successfully:', result);
     return true;
   } catch (error) {
     console.error('Failed to send lead to HubSpot:', error);
+    console.error('Error stack:', error instanceof Error ? error.stack : error);
     return false;
   }
 }
