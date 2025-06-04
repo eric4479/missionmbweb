@@ -17,36 +17,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store contact request
       const savedContact = await storage.createContactRequest(contactData);
       
+      let hubspotSuccess = false;
+      let emailSent = false;
+      
       // Send lead to HubSpot CRM
-      const hubspotSuccess = await sendLeadToHubSpot({
-        fullName: contactData.fullName,
-        email: contactData.email,
-        phone: contactData.phone,
-        location: contactData.location,
-        buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
-        etaTimeframe: contactData.etaTimeframe ?? undefined,
-        message: contactData.message ?? undefined,
-      });
-      
-      // Send email notification as backup
-      const emailSent = await sendContactFormEmail({
-        fullName: contactData.fullName,
-        email: contactData.email,
-        phone: contactData.phone,
-        location: contactData.location,
-        buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
-        etaTimeframe: contactData.etaTimeframe ?? undefined,
-        message: contactData.message ?? undefined,
-      });
-      
-      if (!hubspotSuccess) {
-        console.error("Failed to send lead to HubSpot CRM");
+      try {
+        hubspotSuccess = await sendLeadToHubSpot({
+          fullName: contactData.fullName,
+          email: contactData.email,
+          phone: contactData.phone,
+          location: contactData.location,
+          buildingType: contactData.buildingType,
+          estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+          etaTimeframe: contactData.etaTimeframe ?? undefined,
+          message: contactData.message ?? undefined,
+        });
+        console.log("HubSpot integration success:", hubspotSuccess);
+      } catch (hubspotError) {
+        console.error("HubSpot integration error:", hubspotError);
       }
       
-      if (!emailSent) {
-        console.error("Failed to send email notification");
+      // Send email notification as backup
+      try {
+        emailSent = await sendContactFormEmail({
+          fullName: contactData.fullName,
+          email: contactData.email,
+          phone: contactData.phone,
+          location: contactData.location,
+          buildingType: contactData.buildingType,
+          estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+          etaTimeframe: contactData.etaTimeframe ?? undefined,
+          message: contactData.message ?? undefined,
+        });
+        console.log("Email notification success:", emailSent);
+      } catch (emailError) {
+        console.error("Email notification error:", emailError);
       }
       
       // Return success response

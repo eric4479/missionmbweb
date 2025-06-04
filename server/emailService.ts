@@ -1,11 +1,13 @@
 import { MailService } from '@sendgrid/mail';
 
-if (!process.env.SENDGRID_API_KEY) {
-  throw new Error("SENDGRID_API_KEY environment variable must be set");
-}
+let mailService: MailService | null = null;
 
-const mailService = new MailService();
-mailService.setApiKey(process.env.SENDGRID_API_KEY);
+if (process.env.SENDGRID_API_KEY) {
+  mailService = new MailService();
+  mailService.setApiKey(process.env.SENDGRID_API_KEY);
+} else {
+  console.warn("SENDGRID_API_KEY not found - email notifications will be disabled");
+}
 
 interface ContactFormData {
   fullName: string;
@@ -19,6 +21,11 @@ interface ContactFormData {
 }
 
 export async function sendContactFormEmail(formData: ContactFormData): Promise<boolean> {
+  if (!mailService) {
+    console.log("SendGrid not configured - skipping email notification");
+    return false;
+  }
+
   try {
     const emailContent = `
 New Contact Form Submission from Mission Metal Buildings Website
@@ -76,7 +83,7 @@ This email was sent from the Mission Metal Buildings website contact form.
 </div>
 `;
 
-    await mailService.send({
+    await mailService!.send({
       to: 'info@missionmb.com',
       from: 'noreply@missionmb.com', // This should be a verified sender in SendGrid
       subject: `New Lead: ${formData.buildingType} - ${formData.fullName}`,
