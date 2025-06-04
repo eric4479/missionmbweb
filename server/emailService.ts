@@ -78,7 +78,7 @@ This email was sent from the Mission Metal Buildings website contact form.
 
     await mailService.send({
       to: 'info@missionmb.com',
-      from: 'info@missionmb.com', // Use the same verified email address
+      from: 'noreply@missionmb.com', // This should be a verified sender in SendGrid
       subject: `New Lead: ${formData.buildingType} - ${formData.fullName}`,
       text: emailContent,
       html: htmlContent,
