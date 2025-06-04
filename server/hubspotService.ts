@@ -66,33 +66,77 @@ export class HubSpotService {
     const config: RequestInit = {
       method,
       headers,
+      timeout: 30000, // 30 second timeout
     };
 
     if (data && (method === 'POST' || method === 'PATCH')) {
       config.body = JSON.stringify(data);
     }
 
-    console.log(`Making ${method} request to: ${url}`);
-    console.log('Request headers:', JSON.stringify(headers, null, 2));
+    console.log(`🌐 Making ${method} request to: ${url}`);
+    console.log('📋 Request headers:', JSON.stringify({
+      'Authorization': `Bearer ${this.apiKey.substring(0, 8)}...`,
+      'Content-Type': headers['Content-Type']
+    }, null, 2));
     if (data) {
-      console.log('Request body:', JSON.stringify(data, null, 2));
+      console.log('📤 Request body:', JSON.stringify(data, null, 2));
     }
+
+    const startTime = Date.now();
 
     try {
       const response = await fetch(url, config);
-      console.log(`Response status: ${response.status} ${response.statusText}`);
+      const duration = Date.now() - startTime;
+      
+      console.log(`📨 Response received: ${response.status} ${response.statusText} (${duration}ms)`);
+      console.log('📋 Response headers:', JSON.stringify(Object.fromEntries(response.headers.entries()), null, 2));
       
       if (!response.ok) {
         const errorText = await response.text();
-        console.error('HubSpot API error response:', errorText);
-        throw new Error(`HubSpot API error: ${response.status} - ${errorText}`);
+        console.error('❌ HubSpot API error response:', errorText);
+        
+        // Parse error details if JSON
+        let errorDetails;
+        try {
+          errorDetails = JSON.parse(errorText);
+          console.error('🔍 Parsed error details:', JSON.stringify(errorDetails, null, 2));
+        } catch {
+          console.error('🔍 Raw error text:', errorText);
+        }
+        
+        // Enhanced error context
+        const errorContext = {
+          status: response.status,
+          statusText: response.statusText,
+          url,
+          method,
+          endpoint,
+          duration,
+          timestamp: new Date().toISOString()
+        };
+        
+        console.error('🔍 Error context:', JSON.stringify(errorContext, null, 2));
+        
+        throw new Error(`HubSpot API error: ${response.status} ${response.statusText} - ${errorText}`);
       }
 
       const responseData = await response.json();
-      console.log('Response data:', JSON.stringify(responseData, null, 2));
+      console.log('✅ Response data received:', JSON.stringify(responseData, null, 2));
+      console.log(`⏱️ Request completed in ${duration}ms`);
       return responseData;
-    } catch (fetchError) {
-      console.error('Fetch error:', fetchError);
+    } catch (fetchError: any) {
+      const duration = Date.now() - startTime;
+      console.error(`❌ Fetch error after ${duration}ms:`, fetchError);
+      
+      // Enhanced error classification
+      if (fetchError.name === 'AbortError') {
+        console.error('⏰ Request was aborted (likely timeout)');
+      } else if (fetchError.name === 'TypeError' && fetchError.message.includes('fetch')) {
+        console.error('🌐 Network error - check internet connection and firewall settings');
+      } else if (fetchError.code === 'ECONNREFUSED') {
+        console.error('🔌 Connection refused - HubSpot API may be unreachable');
+      }
+      
       throw fetchError;
     }
   }
@@ -242,36 +286,74 @@ export class HubSpotService {
 
 export async function sendLeadToHubSpot(formData: ContactFormData): Promise<boolean> {
   console.log('=== Starting HubSpot Integration ===');
+  console.log('Timestamp:', new Date().toISOString());
+  console.log('Environment:', process.env.NODE_ENV);
   
+  // Enhanced environment variable validation
   if (!process.env.HUBSPOT_API_KEY) {
-    console.error('HUBSPOT_API_KEY not found in environment variables');
-    console.log('Available env vars:', Object.keys(process.env).filter(key => key.includes('HUBSPOT')));
+    console.error('❌ HUBSPOT_API_KEY not found in environment variables');
+    console.log('Available env vars containing "HUBSPOT":', Object.keys(process.env).filter(key => key.includes('HUBSPOT')));
+    console.log('All environment variable keys:', Object.keys(process.env).slice(0, 20).join(', '), '...');
     return false;
   }
 
-  // Validate required fields
+  // Validate API key format
+  const apiKey = process.env.HUBSPOT_API_KEY;
+  if (!apiKey.startsWith('pat-') && !apiKey.startsWith('eu1-') && !apiKey.startsWith('app-')) {
+    console.error('❌ Invalid HubSpot API key format. Expected to start with "pat-", "eu1-", or "app-"');
+    console.log('API key preview:', `${apiKey.substring(0, 8)}... (length: ${apiKey.length})`);
+    return false;
+  }
+
+  console.log('✅ API key format appears valid:', `${apiKey.substring(0, 8)}... (length: ${apiKey.length})`);
+
+  // Validate required fields with detailed logging
   const requiredFields = ['fullName', 'email', 'phone', 'location', 'buildingType'];
   const missingFields = requiredFields.filter(field => !formData[field as keyof ContactFormData]);
   
   if (missingFields.length > 0) {
-    console.error('Missing required fields:', missingFields);
+    console.error('❌ Missing required fields:', missingFields);
+    console.log('Received form data:', JSON.stringify(formData, null, 2));
     return false;
   }
 
+  console.log('✅ All required fields present');
+
   try {
-    console.log('Initializing HubSpot service...');
-    console.log('API Key preview:', `${process.env.HUBSPOT_API_KEY.substring(0, 8)}...`);
+    console.log('🚀 Initializing HubSpot service...');
+    const hubspot = new HubSpotService(apiKey);
     
-    const hubspot = new HubSpotService(process.env.HUBSPOT_API_KEY);
-    
-    console.log('Sending data to HubSpot:', JSON.stringify(formData, null, 2));
+    console.log('📤 Sending data to HubSpot:', JSON.stringify(formData, null, 2));
     const result = await hubspot.createContactAndDeal(formData);
     
-    console.log('HubSpot operation completed successfully:', result);
+    console.log('✅ HubSpot operation completed successfully:', {
+      contactId: result.contact?.id,
+      dealId: result.deal?.id,
+      timestamp: new Date().toISOString()
+    });
     return true;
   } catch (error) {
-    console.error('Failed to send lead to HubSpot:', error);
-    console.error('Error stack:', error instanceof Error ? error.stack : error);
+    console.error('❌ Failed to send lead to HubSpot:');
+    console.error('Error message:', error instanceof Error ? error.message : String(error));
+    console.error('Error stack:', error instanceof Error ? error.stack : 'No stack trace available');
+    
+    // Enhanced error categorization
+    if (error instanceof Error) {
+      if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+        console.error('🔐 Authentication Error: Check API key permissions and validity');
+      } else if (error.message.includes('403') || error.message.includes('Forbidden')) {
+        console.error('🚫 Permission Error: API key lacks required permissions');
+      } else if (error.message.includes('404')) {
+        console.error('🔍 Not Found Error: Endpoint or resource not found');
+      } else if (error.message.includes('429')) {
+        console.error('⏰ Rate Limit Error: Too many requests');
+      } else if (error.message.includes('network') || error.message.includes('ECONNREFUSED')) {
+        console.error('🌐 Network Error: Connection failed');
+      } else if (error.message.includes('timeout')) {
+        console.error('⏱️ Timeout Error: Request took too long');
+      }
+    }
+    
     return false;
   }
 }

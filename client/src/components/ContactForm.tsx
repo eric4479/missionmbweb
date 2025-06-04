@@ -69,25 +69,45 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
 
   const mutation = useMutation({
     mutationFn: (values: Omit<FormValues, 'consent'>) => {
+      console.log('🚀 Submitting contact form:', values);
       return apiRequest("POST", "/api/contact", values);
     },
     onSuccess: (data) => {
-      console.log('Contact form submission successful:', data);
+      console.log('✅ Contact form submission successful:', data);
       
-      // Check if HubSpot integration was successful
-      if (data.integrations?.hubspot) {
+      // Enhanced success messaging based on integration status
+      if (data.integrations?.hubspot && data.integrations?.email) {
         toast({
           title: "Success!",
-          description: "Your inquiry has been submitted and sent to HubSpot. We'll contact you shortly.",
+          description: "Your inquiry has been submitted successfully. We've received it in our CRM and you'll hear from us shortly.",
+          variant: "default",
+        });
+      } else if (data.integrations?.hubspot) {
+        toast({
+          title: "Success!",
+          description: "Your inquiry has been submitted and recorded in our system. We'll contact you shortly.",
+          variant: "default",
+        });
+      } else if (data.integrations?.email) {
+        toast({
+          title: "Submitted!",
+          description: "Your inquiry has been submitted via email. We'll contact you shortly. (CRM integration pending)",
           variant: "default",
         });
       } else {
         toast({
           title: "Submitted!",
-          description: "Your inquiry has been submitted. We'll contact you shortly. (Note: HubSpot sync pending)",
+          description: "Your inquiry has been submitted and saved. We'll contact you shortly.",
           variant: "default",
         });
       }
+      
+      // Log integration status for debugging
+      console.log('📊 Integration status:', {
+        hubspot: data.integrations?.hubspot || false,
+        email: data.integrations?.email || false,
+        timestamp: new Date().toISOString()
+      });
       
       form.reset({
         fullName: "",
@@ -102,11 +122,39 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
       });
     },
     onError: (error: any) => {
-      console.error('Contact form submission error:', error);
+      console.error('❌ Contact form submission error:', error);
+      
+      // Enhanced error messaging
+      let errorTitle = "Something went wrong.";
+      let errorDescription = "Please try again later.";
+      
+      if (error?.message) {
+        if (error.message.includes('validation') || error.message.includes('Invalid')) {
+          errorTitle = "Invalid Form Data";
+          errorDescription = "Please check your form data and try again.";
+        } else if (error.message.includes('network') || error.message.includes('fetch')) {
+          errorTitle = "Connection Error";
+          errorDescription = "Please check your internet connection and try again.";
+        } else if (error.message.includes('timeout')) {
+          errorTitle = "Request Timeout";
+          errorDescription = "The request took too long. Please try again.";
+        } else {
+          errorDescription = error.message;
+        }
+      }
+      
       toast({
-        title: "Something went wrong.",
-        description: error.message || "Please try again later.",
+        title: errorTitle,
+        description: errorDescription,
         variant: "destructive",
+      });
+      
+      // Log detailed error for debugging
+      console.error('🔍 Error details:', {
+        message: error?.message,
+        status: error?.status,
+        timestamp: new Date().toISOString(),
+        formData: form.getValues()
       });
     }
   });
