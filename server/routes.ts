@@ -236,6 +236,135 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Comprehensive HubSpot diagnostic endpoint
+  app.get("/api/hubspot/diagnose", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      console.log('🧪 Running comprehensive HubSpot diagnostic...');
+      
+      const diagnostics: any = {
+        timestamp: new Date().toISOString(),
+        environment: process.env.NODE_ENV,
+        deployment: process.env.REPL_DEPLOYMENT ? 'Production' : 'Development',
+        tests: {}
+      };
+
+      // Test 1: Environment Variables
+      diagnostics.tests.environmentVariables = {
+        hasApiKey: !!process.env.HUBSPOT_API_KEY,
+        apiKeyLength: process.env.HUBSPOT_API_KEY?.length || 0,
+        apiKeyPrefix: process.env.HUBSPOT_API_KEY?.substring(0, 4) || 'none',
+        allHubSpotEnvVars: Object.keys(process.env).filter(key => key.includes('HUBSPOT'))
+      };
+
+      if (process.env.HUBSPOT_API_KEY) {
+        const { HubSpotService } = await import('./hubspotService');
+        const hubspot = new HubSpotService(process.env.HUBSPOT_API_KEY);
+
+        // Test 2: Basic Connection
+        try {
+          await hubspot.makeRequest('/account-info/v3/api-usage/daily', 'GET');
+          diagnostics.tests.connection = { success: true, message: 'Connected successfully' };
+        } catch (connError: any) {
+          diagnostics.tests.connection = { success: false, error: connError.message };
+        }
+
+        // Test 3: Contact Properties
+        try {
+          const contactProps = await hubspot.makeRequest('/crm/v3/properties/contacts', 'GET');
+          const requiredProps = ['building_type', 'estimated_install_date', 'time_frame', 'message', 'lead_source'];
+          const existingProps = contactProps.results?.map((p: any) => p.name) || [];
+          const missingProps = requiredProps.filter(prop => !existingProps.includes(prop));
+          
+          diagnostics.tests.contactProperties = {
+            success: missingProps.length === 0,
+            totalProperties: existingProps.length,
+            requiredProperties: requiredProps,
+            missingProperties: missingProps,
+            someExistingProps: existingProps.slice(0, 10)
+          };
+        } catch (propError: any) {
+          diagnostics.tests.contactProperties = { success: false, error: propError.message };
+        }
+
+        // Test 4: Deal Properties and Pipelines
+        try {
+          const [dealProps, pipelines] = await Promise.all([
+            hubspot.makeRequest('/crm/v3/properties/deals', 'GET'),
+            hubspot.makeRequest('/crm/v3/pipelines/deals', 'GET')
+          ]);
+          
+          diagnostics.tests.dealConfiguration = {
+            success: true,
+            totalDealProperties: dealProps.results?.length || 0,
+            totalPipelines: pipelines.results?.length || 0,
+            pipelines: pipelines.results?.map((p: any) => ({
+              id: p.id,
+              label: p.label,
+              stages: p.stages?.length || 0
+            })) || []
+          };
+        } catch (dealError: any) {
+          diagnostics.tests.dealConfiguration = { success: false, error: dealError.message };
+        }
+
+        // Test 5: Permissions Test (try to create a test contact)
+        try {
+          const testContact = {
+            properties: {
+              firstname: 'Diagnostic',
+              lastname: 'Test',
+              email: `diagnostic.test.${Date.now()}@example.com`,
+              lifecyclestage: 'lead'
+            }
+          };
+          
+          const createResult = await hubspot.makeRequest('/crm/v3/objects/contacts', 'POST', testContact);
+          
+          // Clean up - delete the test contact
+          if (createResult.id) {
+            await hubspot.makeRequest(`/crm/v3/objects/contacts/${createResult.id}`, 'DELETE');
+          }
+          
+          diagnostics.tests.permissions = { 
+            success: true, 
+            message: 'Can create and delete contacts successfully',
+            testContactId: createResult.id 
+          };
+        } catch (permError: any) {
+          diagnostics.tests.permissions = { success: false, error: permError.message };
+        }
+      }
+
+      // Generate recommendations
+      diagnostics.recommendations = [];
+      
+      if (!diagnostics.tests.environmentVariables?.hasApiKey) {
+        diagnostics.recommendations.push('Set HUBSPOT_API_KEY environment variable');
+      }
+      
+      if (diagnostics.tests.connection && !diagnostics.tests.connection.success) {
+        diagnostics.recommendations.push('Check API key validity and network connectivity');
+      }
+      
+      if (diagnostics.tests.contactProperties && !diagnostics.tests.contactProperties.success) {
+        diagnostics.recommendations.push('Create missing custom contact properties in HubSpot');
+      }
+      
+      if (diagnostics.tests.permissions && !diagnostics.tests.permissions.success) {
+        diagnostics.recommendations.push('Check HubSpot app permissions for contact creation');
+      }
+
+      res.json(diagnostics);
+    } catch (error) {
+      console.error('Diagnostic error:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: error instanceof Error ? error.message : 'Unknown error',
+        timestamp: new Date().toISOString()
+      });
+    }
+  });
+
   // Enhanced debug endpoint for testing contact form submission
   app.post("/api/contact/test", async (req: Request, res: Response, next: NextFunction) => {
     try {
