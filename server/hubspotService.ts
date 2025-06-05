@@ -16,12 +16,15 @@ interface HubSpotContact {
     email: string;
     phone: string;
     city: string;
-    building_type: string;
+    lifecyclestage: string;
+    building_type?: string;
     estimated_install_date?: string;
     time_frame?: string;
     message?: string;
-    lifecyclestage: string;
-    lead_source: string;
+    lead_source?: string;
+    hs_content_membership_notes?: string;
+    hs_lead_status?: string;
+    [key: string]: string | undefined; // Allow additional properties
   };
 }
 
@@ -32,10 +35,11 @@ interface HubSpotDeal {
     pipeline: string;
     amount?: string;
     closedate?: string;
-    building_type: string;
+    building_type?: string;
     estimated_install_date?: string;
     time_frame?: string;
     hubspot_owner_id?: string;
+    [key: string]: string | undefined; // Allow additional properties
   };
   associations?: Array<{
     to: {
@@ -66,8 +70,12 @@ export class HubSpotService {
     const config: RequestInit = {
       method,
       headers,
-      timeout: 30000, // 30 second timeout
     };
+
+    // Create AbortController for timeout handling
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
+    config.signal = controller.signal;
 
     if (data && (method === 'POST' || method === 'PATCH')) {
       config.body = JSON.stringify(data);
@@ -86,6 +94,7 @@ export class HubSpotService {
 
     try {
       const response = await fetch(url, config);
+      clearTimeout(timeoutId);
       const duration = Date.now() - startTime;
       
       console.log(`📨 Response received: ${response.status} ${response.statusText} (${duration}ms)`);
@@ -163,6 +172,7 @@ export class HubSpotService {
     console.log(`Parsed name: ${firstname} ${lastname}`);
     console.log(`Parsed city: ${city}`);
 
+    // Check if custom properties exist, fallback to standard properties
     const contactData: HubSpotContact = {
       properties: {
         firstname,
@@ -170,14 +180,62 @@ export class HubSpotService {
         email: formData.email,
         phone: formData.phone,
         city,
-        building_type: formData.buildingType,
-        estimated_install_date: formData.estimatedInstallDate || '',
-        time_frame: formData.etaTimeframe || '',
-        message: formData.message || '',
         lifecyclestage: 'lead',
-        lead_source: 'Website Contact Form',
       },
     };
+
+    // Try to add custom properties, but don't fail if they don't exist
+    try {
+      console.log('🔍 Checking for custom properties...');
+      const propertiesResponse = await this.makeRequest('/crm/v3/properties/contacts', 'GET');
+      const existingProps = propertiesResponse.results?.map((p: any) => p.name) || [];
+      
+      console.log('📋 Available properties:', existingProps.slice(0, 10));
+      
+      // Only add custom properties if they exist
+      if (existingProps.includes('building_type')) {
+        contactData.properties.building_type = formData.buildingType;
+      } else {
+        console.log('⚠️ building_type property not found, using hs_content_membership_notes instead');
+        contactData.properties.hs_content_membership_notes = `Building Type: ${formData.buildingType}`;
+      }
+      
+      if (existingProps.includes('estimated_install_date')) {
+        contactData.properties.estimated_install_date = formData.estimatedInstallDate || '';
+      }
+      
+      if (existingProps.includes('time_frame')) {
+        contactData.properties.time_frame = formData.etaTimeframe || '';
+      }
+      
+      if (existingProps.includes('message')) {
+        contactData.properties.message = formData.message || '';
+      } else {
+        console.log('⚠️ message property not found, using hs_content_membership_notes');
+        if (formData.message) {
+          contactData.properties.hs_content_membership_notes = 
+            (contactData.properties.hs_content_membership_notes || '') + 
+            `\nMessage: ${formData.message}`;
+        }
+      }
+      
+      if (existingProps.includes('lead_source')) {
+        contactData.properties.lead_source = 'Website Contact Form';
+      } else {
+        console.log('⚠️ lead_source property not found, using hs_lead_status');
+        contactData.properties.hs_lead_status = 'NEW';
+      }
+      
+    } catch (propError) {
+      console.log('⚠️ Could not check properties, using fallback approach:', propError);
+      // Use standard properties as fallback
+      contactData.properties.hs_content_membership_notes = 
+        `Building Type: ${formData.buildingType}\n` +
+        `Install Date: ${formData.estimatedInstallDate || 'Not specified'}\n` +
+        `Time Frame: ${formData.etaTimeframe || 'Not specified'}\n` +
+        `Message: ${formData.message || 'None'}`;
+      contactData.properties.hs_lead_status = 'NEW';
+    }
 
     console.log('HubSpot contact payload:', JSON.stringify(contactData, null, 2));
 
@@ -237,16 +295,38 @@ export class HubSpotService {
   }
 
   async createDeal(formData: ContactFormData, contactId: string): Promise<any> {
+    console.log('=== HubSpot Deal Creation ===');
     const dealName = `${formData.buildingType} - ${formData.fullName} - ${this.parseCityFromLocation(formData.location)}`;
+    
+    // Get available pipelines and stages
+    let dealstage = 'appointmentscheduled';
+    let pipeline = 'default';
+    
+    try {
+      console.log('🔍 Checking available pipelines...');
+      const pipelinesResponse = await this.makeRequest('/crm/v3/pipelines/deals', 'GET');
+      
+      if (pipelinesResponse.results && pipelinesResponse.results.length > 0) {
+        const firstPipeline = pipelinesResponse.results[0];
+        pipeline = firstPipeline.id || firstPipeline.label || 'default';
+        
+        // Use the first stage of the first pipeline
+        if (firstPipeline.stages && firstPipeline.stages.length > 0) {
+          dealstage = firstPipeline.stages[0].id || firstPipeline.stages[0].label || 'appointmentscheduled';
+        }
+        
+        console.log(`✅ Using pipeline: ${pipeline}, stage: ${dealstage}`);
+      }
+    } catch (pipelineError) {
+      console.log('⚠️ Could not fetch pipelines, using defaults:', pipelineError);
+    }
     
     const dealData: HubSpotDeal = {
       properties: {
         dealname: dealName,
-        dealstage: 'appointmentscheduled', // Default HubSpot stage, adjust as needed
-        pipeline: 'default', // Default pipeline
-        building_type: formData.buildingType,
-        estimated_install_date: formData.estimatedInstallDate || '',
-        time_frame: formData.etaTimeframe || '',
+        dealstage,
+        pipeline,
+        amount: '0', // Add default amount
       },
       associations: [
         {
@@ -263,6 +343,28 @@ export class HubSpotService {
       ],
     };
 
+    // Try to add custom properties for deals if they exist
+    try {
+      const dealPropsResponse = await this.makeRequest('/crm/v3/properties/deals', 'GET');
+      const existingDealProps = dealPropsResponse.results?.map((p: any) => p.name) || [];
+      
+      if (existingDealProps.includes('building_type')) {
+        dealData.properties.building_type = formData.buildingType;
+      }
+      
+      if (existingDealProps.includes('estimated_install_date')) {
+        dealData.properties.estimated_install_date = formData.estimatedInstallDate || '';
+      }
+      
+      if (existingDealProps.includes('time_frame')) {
+        dealData.properties.time_frame = formData.etaTimeframe || '';
+      }
+      
+    } catch (dealPropError) {
+      console.log('⚠️ Could not check deal properties:', dealPropError);
+    }
+
+    console.log('📤 Deal payload:', JSON.stringify(dealData, null, 2));
     return this.makeRequest('/crm/v3/objects/deals', 'POST', dealData);
   }
 
