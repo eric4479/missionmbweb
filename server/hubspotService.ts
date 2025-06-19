@@ -163,16 +163,9 @@ export class HubSpotService {
   }
 
   async createOrUpdateContact(formData: ContactFormData): Promise<any> {
-    console.log('=== HubSpot Contact Creation ===');
-    console.log('Input data:', JSON.stringify(formData, null, 2));
-    
     const { firstname, lastname } = this.parseFullName(formData.fullName);
     const city = this.parseCityFromLocation(formData.location);
 
-    console.log(`Parsed name: ${firstname} ${lastname}`);
-    console.log(`Parsed city: ${city}`);
-
-    // Check if custom properties exist, fallback to standard properties
     const contactData: HubSpotContact = {
       properties: {
         firstname,
@@ -181,6 +174,7 @@ export class HubSpotService {
         phone: formData.phone,
         city,
         lifecyclestage: 'lead',
+        hs_content_membership_notes: `Building Type: ${formData.buildingType}${formData.estimatedInstallDate ? `, Install Date: ${formData.estimatedInstallDate}` : ''}${formData.etaTimeframe ? `, Time Frame: ${formData.etaTimeframe}` : ''}${formData.message ? `, Message: ${formData.message}` : ''}`,
       },
     };
 
