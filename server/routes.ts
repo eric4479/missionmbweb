@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
 import { sendContactFormEmail } from "./emailService";
-import { sendLeadToHubSpot, HubSpotOAuth } from "./hubspotService";
+import { logContactSubmission, getServiceStatus } from "./hubspotService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -19,6 +19,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store contact request locally
       const savedContact = await storage.createContactRequest(contactData);
       console.log("Contact saved successfully:", savedContact.id);
+
+      // Log contact submission to console
+      const logged = await logContactSubmission({
+        fullName: contactData.fullName,
+        email: contactData.email,
+        phone: contactData.phone,
+        location: contactData.location,
+        buildingType: contactData.buildingType,
+        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+        etaTimeframe: contactData.etaTimeframe ?? undefined,
+        message: contactData.message ?? undefined,
+      });
 
       // Send email notification
       const emailSent = await sendContactFormEmail({
@@ -87,84 +99,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // HubSpot OAuth2 authorization endpoint
-  app.get("/api/hubspot/auth", (req: Request, res: Response) => {
-    const clientId = process.env.HUBSPOT_CLIENT_ID;
-    const clientSecret = process.env.HUBSPOT_CLIENT_SECRET;
-    const redirectUri = process.env.HUBSPOT_REDIRECT_URI || `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co/api/hubspot/callback`;
-
-    if (!clientId || !clientSecret) {
-      return res.status(500).json({
-        success: false,
-        message: "HubSpot OAuth credentials not configured"
-      });
-    }
-
-    const oauth = new HubSpotOAuth(clientId, clientSecret, redirectUri);
-    const authUrl = oauth.getAuthUrl();
-    
-    res.redirect(authUrl);
-  });
-
-  // HubSpot OAuth2 callback endpoint
-  app.get("/api/hubspot/callback", async (req: Request, res: Response) => {
-    const { code, error } = req.query;
-
-    if (error) {
-      return res.status(400).json({
-        success: false,
-        message: `OAuth error: ${error}`
-      });
-    }
-
-    if (!code) {
-      return res.status(400).json({
-        success: false,
-        message: "No authorization code received"
-      });
-    }
-
-    try {
-      const clientId = process.env.HUBSPOT_CLIENT_ID!;
-      const clientSecret = process.env.HUBSPOT_CLIENT_SECRET!;
-      const redirectUri = process.env.HUBSPOT_REDIRECT_URI || `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co/api/hubspot/callback`;
-
-      const oauth = new HubSpotOAuth(clientId, clientSecret, redirectUri);
-      const tokens = await oauth.exchangeCodeForTokens(code as string);
-
-      // Store tokens (in production, save to database)
-      // For now, we'll just log success
-      console.log('HubSpot OAuth successful! Tokens received.');
-      
-      res.json({
-        success: true,
-        message: "HubSpot authorization successful! You can now use the contact form.",
-        data: {
-          authorized: true,
-          timestamp: new Date().toISOString()
-        }
-      });
-    } catch (error) {
-      console.error('OAuth callback error:', error);
-      res.status(500).json({
-        success: false,
-        message: "Failed to exchange authorization code for tokens"
-      });
-    }
-  });
-
-  // HubSpot OAuth status check
-  app.get("/api/hubspot/status", (req: Request, res: Response) => {
-    const clientId = process.env.HUBSPOT_CLIENT_ID;
-    const clientSecret = process.env.HUBSPOT_CLIENT_SECRET;
-    
+  // Simple service status endpoint
+  app.get("/api/service/status", (req: Request, res: Response) => {
+    const status = getServiceStatus();
     res.json({
       success: true,
-      data: {
-        configured: !!(clientId && clientSecret),
-        clientId: clientId ? clientId.substring(0, 8) + '...' : 'Not set',
-        authUrl: clientId && clientSecret ? '/api/hubspot/auth' : null
-      }
+      data: status
     });
   });
 
