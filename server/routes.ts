@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
 import { sendContactFormEmail } from "./emailService";
-import { sendLeadToHubSpot } from "./hubspotService";
+import { sendLeadToHubSpot, HubSpotOAuth } from "./hubspotService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -102,6 +102,87 @@ export async function registerRoutes(app: Express): Promise<Server> {
       success: true,
       message: "Server is running",
       timestamp: new Date().toISOString()
+    });
+  });
+
+  // HubSpot OAuth2 authorization endpoint
+  app.get("/api/hubspot/auth", (req: Request, res: Response) => {
+    const clientId = process.env.HUBSPOT_CLIENT_ID;
+    const clientSecret = process.env.HUBSPOT_CLIENT_SECRET;
+    const redirectUri = process.env.HUBSPOT_REDIRECT_URI || `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co/api/hubspot/callback`;
+
+    if (!clientId || !clientSecret) {
+      return res.status(500).json({
+        success: false,
+        message: "HubSpot OAuth credentials not configured"
+      });
+    }
+
+    const oauth = new HubSpotOAuth(clientId, clientSecret, redirectUri);
+    const authUrl = oauth.getAuthUrl();
+    
+    res.redirect(authUrl);
+  });
+
+  // HubSpot OAuth2 callback endpoint
+  app.get("/api/hubspot/callback", async (req: Request, res: Response) => {
+    const { code, error } = req.query;
+
+    if (error) {
+      return res.status(400).json({
+        success: false,
+        message: `OAuth error: ${error}`
+      });
+    }
+
+    if (!code) {
+      return res.status(400).json({
+        success: false,
+        message: "No authorization code received"
+      });
+    }
+
+    try {
+      const clientId = process.env.HUBSPOT_CLIENT_ID!;
+      const clientSecret = process.env.HUBSPOT_CLIENT_SECRET!;
+      const redirectUri = process.env.HUBSPOT_REDIRECT_URI || `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co/api/hubspot/callback`;
+
+      const oauth = new HubSpotOAuth(clientId, clientSecret, redirectUri);
+      const tokens = await oauth.exchangeCodeForTokens(code as string);
+
+      // Store tokens (in production, save to database)
+      // For now, we'll just log success
+      console.log('HubSpot OAuth successful! Tokens received.');
+      
+      res.json({
+        success: true,
+        message: "HubSpot authorization successful! You can now use the contact form.",
+        data: {
+          authorized: true,
+          timestamp: new Date().toISOString()
+        }
+      });
+    } catch (error) {
+      console.error('OAuth callback error:', error);
+      res.status(500).json({
+        success: false,
+        message: "Failed to exchange authorization code for tokens"
+      });
+    }
+  });
+
+  // HubSpot OAuth status check
+  app.get("/api/hubspot/status", (req: Request, res: Response) => {
+    const clientId = process.env.HUBSPOT_CLIENT_ID;
+    const clientSecret = process.env.HUBSPOT_CLIENT_SECRET;
+    
+    res.json({
+      success: true,
+      data: {
+        configured: !!(clientId && clientSecret),
+        clientId: clientId ? clientId.substring(0, 8) + '...' : 'Not set',
+        authUrl: clientId && clientSecret ? '/api/hubspot/auth' : null
+      }
     });
   });
 
