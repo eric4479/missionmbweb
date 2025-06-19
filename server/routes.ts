@@ -2,6 +2,8 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
+import { sendContactFormEmail } from "./emailService";
+import { sendLeadToHubSpot } from "./hubspotService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -17,6 +19,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store contact request locally
       const savedContact = await storage.createContactRequest(contactData);
       console.log("Contact saved successfully:", savedContact.id);
+
+      // Send lead to HubSpot CRM
+      const hubspotSuccess = await sendLeadToHubSpot({
+        fullName: contactData.fullName,
+        email: contactData.email,
+        phone: contactData.phone,
+        location: contactData.location,
+        buildingType: contactData.buildingType,
+        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+        etaTimeframe: contactData.etaTimeframe ?? undefined,
+        message: contactData.message ?? undefined,
+      });
+
+      // Send email notification
+      const emailSent = await sendContactFormEmail({
+        fullName: contactData.fullName,
+        email: contactData.email,
+        phone: contactData.phone,
+        location: contactData.location,
+        buildingType: contactData.buildingType,
+        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
+        etaTimeframe: contactData.etaTimeframe ?? undefined,
+        message: contactData.message ?? undefined,
+      });
+
+      if (!hubspotSuccess) {
+        console.error("Failed to send lead to HubSpot CRM");
+      } else {
+        console.log("Successfully sent lead to HubSpot CRM");
+      }
+
+      if (!emailSent) {
+        console.error("Failed to send email notification");
+      } else {
+        console.log("Successfully sent email notification");
+      }
 
       // Return success response
       res.status(201).json({ 
