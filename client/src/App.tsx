@@ -6,6 +6,7 @@ import GalleryPage from "@/pages/GalleryPage";
 import FAQPage from "@/pages/FAQPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
+import AdminContactsPage from "@/pages/AdminContactsPage";
 import NotFound from "@/pages/not-found";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
