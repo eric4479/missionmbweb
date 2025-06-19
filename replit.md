@@ -35,10 +35,11 @@ Mission Metal Buildings is a full-stack web application for a Florida-based meta
 
 ### HubSpot CRM Integration
 - **Service Layer**: Dedicated HubSpot service for API interactions
-- **Contact Management**: Creates or updates contacts with custom properties
+- **Contact Management**: Creates or updates contacts with project details
 - **Deal Creation**: Automatically creates deals associated with new contacts
 - **Error Handling**: Fallback email notifications when HubSpot is unavailable
-- **Custom Properties**: Support for building-specific fields (building_type, estimated_install_date, time_frame)
+- **Data Storage**: Uses hs_content_membership_notes for project details when custom properties are unavailable
+- **Status**: Requires valid HubSpot API key with CRM permissions
 
 ### Product Showcase
 - **Building Configurator**: Interactive 3D building design tool (in development)
