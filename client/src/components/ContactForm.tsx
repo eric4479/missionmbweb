@@ -53,8 +53,6 @@ type FormValues = z.infer<typeof formSchema>;
 const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [hubspotStatus, setHubspotStatus] = useState<{configured: boolean, authUrl: string | null} | null>(null);
-
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -80,7 +78,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
 
       toast({
         title: "Success!",
-        description: data.message || "Your inquiry has been submitted successfully. We'll contact you within 24 hours.",
+        description: "Your inquiry has been submitted successfully! We've emailed your details and will contact you within 24 hours.",
         variant: "default",
       });
 
@@ -129,23 +127,6 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     mutation.mutate(contactData);
   }
 
-    // Check HubSpot OAuth status
-    useEffect(() => {
-      const checkHubSpotStatus = async () => {
-        try {
-          const response = await fetch('/api/hubspot/status');
-          const data = await response.json();
-          if (data.success) {
-            setHubspotStatus(data.data);
-          }
-        } catch (error) {
-          console.error('Failed to check HubSpot status:', error);
-        }
-      };
-  
-      checkHubSpotStatus();
-    }, []);
-
   return (
     <section className="py-16 bg-white">
       <div id="contact" className="container mx-auto px-4">
@@ -161,26 +142,11 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
-          {hubspotStatus && !hubspotStatus.configured && (
-            <div className="flex items-center mb-6 p-4 bg-orange-50 border border-orange-200 rounded-lg">
+          <div className="flex items-center mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+              <CheckCircle2 className="h-5 w-5 text-green-600 mr-3" />
               <div>
-                <p className="text-orange-800 font-medium">HubSpot Authorization Needed</p>
-                <p className="text-orange-700 text-sm">To save your information, please authorize HubSpot access.</p>
-                {hubspotStatus.authUrl && (
-                  <Button variant="outline" size="sm" className="mt-2 border-orange-300 text-orange-700 hover:bg-orange-100"
-                    onClick={() => window.open(hubspotStatus.authUrl!, '_blank')}>
-                    Authorize HubSpot
-                  </Button>
-                )}
-              </div>
-            </div>
-          )}
-
-            <div className="flex items-center mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-              <CheckCircle2 className="h-5 w-5 text-blue-600 mr-3" />
-              <div>
-                <p className="text-blue-800 font-medium">Simplified Contact Process</p>
-                <p className="text-blue-700 text-sm">Your message will be saved and we'll respond within 24 hours</p>
+                <p className="text-green-800 font-medium">Simple & Reliable Contact Process</p>
+                <p className="text-green-700 text-sm">Your message will be saved and emailed to us. We'll respond within 24 hours!</p>
               </div>
             </div>
 

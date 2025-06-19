@@ -20,18 +20,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const savedContact = await storage.createContactRequest(contactData);
       console.log("Contact saved successfully:", savedContact.id);
 
-      // Send lead to HubSpot CRM
-      const hubspotSuccess = await sendLeadToHubSpot({
-        fullName: contactData.fullName,
-        email: contactData.email,
-        phone: contactData.phone,
-        location: contactData.location,
-        buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
-        etaTimeframe: contactData.etaTimeframe ?? undefined,
-        message: contactData.message ?? undefined,
-      });
-
       // Send email notification
       const emailSent = await sendContactFormEmail({
         fullName: contactData.fullName,
@@ -44,14 +32,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: contactData.message ?? undefined,
       });
 
-      if (!hubspotSuccess) {
-        console.error("Failed to send lead to HubSpot CRM");
-      } else {
-        console.log("Successfully sent lead to HubSpot CRM");
-      }
-
       if (!emailSent) {
-        console.error("Failed to send email notification");
+        console.warn("Email notification failed, but contact saved locally");
       } else {
         console.log("Successfully sent email notification");
       }
