@@ -112,7 +112,11 @@ Mission Metal Buildings is a full-stack web application for a Florida-based meta
 
 ```
 Changelog:
-- June 19, 2025. Initial setup
+- June 19, 2025: Initial setup
+- June 19, 2025: Integrated HubSpot CRM for lead management
+- June 19, 2025: Added interactive 3D building configurator
+- June 19, 2025: Created admin dashboard for contact management
+- June 19, 2025: Enhanced email notifications with SendGrid
 ```
 
 ## User Preferences
