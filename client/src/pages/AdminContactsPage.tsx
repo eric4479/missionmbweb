@@ -39,7 +39,8 @@ export default function AdminContactsPage() {
     refetch();
   };
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString: string | Date | null) => {
+    if (!dateString) return 'No date';
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
@@ -191,7 +192,11 @@ export default function AdminContactsPage() {
           <div className="space-y-6">
             {contacts && contacts.length > 0 ? (
               contacts
-                .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+                .sort((a, b) => {
+                  const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+                  const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+                  return dateB - dateA;
+                })
                 .map((contact) => (
                   <Card key={contact.id} className="hover:shadow-lg transition-shadow">
                     <CardHeader>

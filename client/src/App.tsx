@@ -26,6 +26,7 @@ function App() {
           <Route path="/faq" component={FAQPage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/contact" component={ContactPage} />
+          <Route path="/admin/contacts" component={AdminContactsPage} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/accessibility" component={Accessibility} />
           <Route component={NotFound} />
