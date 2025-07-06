@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -27,7 +28,6 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
 import { Clock, MapPin, CheckCircle2 } from "lucide-react";
-import React, { useState, useEffect } from "react";
 
 interface ContactFormProps {
   initialData?: {
@@ -52,7 +52,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -75,13 +75,13 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     },
     onSuccess: (data) => {
       console.log('✅ Contact form submission successful:', data);
-
+      
       toast({
         title: "Success!",
-        description: "Your inquiry has been submitted successfully! We've emailed your details and will contact you within 24 hours.",
+        description: data.message || "Your inquiry has been submitted successfully. We'll contact you within 24 hours.",
         variant: "default",
       });
-
+      
       // Reset form
       form.reset({
         fullName: "",
@@ -97,10 +97,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     },
     onError: (error: any) => {
       console.error('❌ Contact form submission error:', error);
-
+      
       let errorTitle = "Something went wrong.";
       let errorDescription = "Please try again later or call us directly.";
-
+      
       if (error?.message) {
         if (error.message.includes('validation') || error.message.includes('Invalid')) {
           errorTitle = "Invalid Form Data";
@@ -112,7 +112,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
           errorDescription = error.message;
         }
       }
-
+      
       toast({
         title: errorTitle,
         description: errorDescription,
@@ -138,18 +138,18 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
             Reach out to us for a free quote or to discuss your metal building project. We're here to help bring your vision to life.
           </p>
         </div>
-
+        
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
-          <div className="flex items-center mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <CheckCircle2 className="h-5 w-5 text-green-600 mr-3" />
+            <div className="flex items-center mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <CheckCircle2 className="h-5 w-5 text-blue-600 mr-3" />
               <div>
-                <p className="text-green-800 font-medium">Simple & Reliable Contact Process</p>
-                <p className="text-green-700 text-sm">Your message will be saved and emailed to us. We'll respond within 24 hours!</p>
+                <p className="text-blue-800 font-medium">Simplified Contact Process</p>
+                <p className="text-blue-700 text-sm">Your message will be saved and we'll respond within 24 hours</p>
               </div>
             </div>
-
+            
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -166,7 +166,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                       </FormItem>
                     )}
                   />
-
+                  
                   <FormField
                     control={form.control}
                     name="email"
@@ -181,7 +181,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     )}
                   />
                 </div>
-
+                
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
@@ -196,7 +196,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                       </FormItem>
                     )}
                   />
-
+                  
                   <FormField
                     control={form.control}
                     name="location"
@@ -211,7 +211,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     )}
                   />
                 </div>
-
+                
                 <FormField
                   control={form.control}
                   name="buildingType"
@@ -236,7 +236,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     </FormItem>
                   )}
                 />
-
+                
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <FormField
                     control={form.control}
@@ -258,7 +258,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                       </FormItem>
                     )}
                   />
-
+                  
                   <FormField
                     control={form.control}
                     name="etaTimeframe"
@@ -280,7 +280,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     )}
                   />
                 </div>
-
+                
                 <FormField
                   control={form.control}
                   name="message"
@@ -302,7 +302,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     </FormItem>
                   )}
                 />
-
+                
                 <FormField
                   control={form.control}
                   name="consent"
@@ -323,7 +323,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     </FormItem>
                   )}
                 />
-
+                
                 <Button 
                   type="submit" 
                   className="w-full bg-accent hover:bg-accent/90 text-white"
@@ -334,7 +334,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
               </form>
             </Form>
           </div>
-
+          
           {/* Contact Information */}
           <div>
             <div className="bg-primary text-white p-8 rounded-lg shadow-md mb-8">
@@ -352,11 +352,11 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 </div>
               </div>
             </div>
-
+            
             <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
               <h3 className="font-heading font-bold text-xl text-primary mb-4">Service Areas</h3>
               <p className="text-neutral-800 mb-4 font-medium">We proudly serve customers throughout Florida, including:</p>
-
+              
               <div className="grid grid-cols-2 gap-2">
                 {serviceAreas.map((area, index) => (
                   <div key={index} className="flex items-center space-x-2">
@@ -365,7 +365,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                   </div>
                 ))}
               </div>
-
+              
               <p className="text-neutral-800 mt-4 font-medium">Don't see your area? Contact us - we likely serve your location!</p>
             </div>
           </div>

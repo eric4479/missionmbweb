@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
 import { sendContactFormEmail } from "./emailService";
-import { logContactSubmission, getServiceStatus } from "./hubspotService";
+import { sendLeadToHubSpot } from "./hubspotService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -20,8 +20,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const savedContact = await storage.createContactRequest(contactData);
       console.log("Contact saved successfully:", savedContact.id);
 
-      // Log contact submission to console
-      const logged = await logContactSubmission({
+      // Send lead to HubSpot CRM
+      const hubspotSuccess = await sendLeadToHubSpot({
         fullName: contactData.fullName,
         email: contactData.email,
         phone: contactData.phone,
@@ -44,8 +44,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: contactData.message ?? undefined,
       });
 
+      if (!hubspotSuccess) {
+        console.error("Failed to send lead to HubSpot CRM");
+      } else {
+        console.log("Successfully sent lead to HubSpot CRM");
+      }
+
       if (!emailSent) {
-        console.warn("Email notification failed, but contact saved locally");
+        console.error("Failed to send email notification");
       } else {
         console.log("Successfully sent email notification");
       }
@@ -96,15 +102,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       success: true,
       message: "Server is running",
       timestamp: new Date().toISOString()
-    });
-  });
-
-  // Simple service status endpoint
-  app.get("/api/service/status", (req: Request, res: Response) => {
-    const status = getServiceStatus();
-    res.json({
-      success: true,
-      data: status
     });
   });
 
