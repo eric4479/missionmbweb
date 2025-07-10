@@ -28,7 +28,7 @@ const Navbar = () => {
   return (
     <header className="bg-primary sticky top-0 z-50 shadow-md">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-4">
+        <div className="flex justify-between items-center py-4 min-h-[64px]">
           {/* Logo area */}
           <div className="flex items-center space-x-2">
             <Link href="/">
@@ -40,9 +40,10 @@ const Navbar = () => {
 
           {/* Animated Mobile hamburger menu button */}
           <button
-            className="md:hidden text-white focus:outline-none z-50 relative w-8 h-8 flex flex-col justify-center items-center"
+            className="md:hidden text-white focus:outline-none z-50 relative w-10 h-10 flex flex-col justify-center items-center touch-manipulation"
             onClick={toggleMobileMenu}
             aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
           >
             <motion.div
               className="w-6 h-0.5 bg-white rounded-full"
