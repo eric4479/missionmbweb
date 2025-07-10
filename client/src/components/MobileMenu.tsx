@@ -14,25 +14,65 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const { scrollToSection } = useSmoothScroll();
   const isHomePage = location === "/";
 
+  const menuVariants = {
+    closed: {
+      height: 0,
+      opacity: 0,
+      transition: {
+        duration: 0.3,
+        staggerChildren: 0.05,
+        staggerDirection: -1
+      }
+    },
+    open: {
+      height: "auto",
+      opacity: 1,
+      transition: {
+        duration: 0.3,
+        staggerChildren: 0.1,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    closed: {
+      x: -20,
+      opacity: 0
+    },
+    open: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.3
+      }
+    }
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden overflow-hidden pb-4"
+          initial="closed"
+          animate="open"
+          exit="closed"
+          variants={menuVariants}
+          className="md:hidden overflow-hidden pb-4 bg-primary border-t border-primary-darker/30"
         >
-          <div className="flex flex-col space-y-3">
+          <motion.div className="flex flex-col space-y-1 pt-4">
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <motion.div
+                key={link.href}
+                variants={itemVariants}
+                whileHover={{ x: 4 }}
+                whileTap={{ scale: 0.98 }}
+              >
                 <Link href={link.href}>
                   <div
-                    className={`block px-3 py-2 rounded-md text-base font-medium transition-colors cursor-pointer ${
+                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 cursor-pointer ${
                       location === link.href
-                        ? "text-accent bg-primary-darker"
-                        : "text-white hover:text-accent-foreground hover:bg-primary-darker"
+                        ? "text-accent bg-primary-darker/50 border-l-4 border-accent"
+                        : "text-white hover:text-accent-foreground hover:bg-primary-darker/30"
                     }`}
                     onClick={() => {
                       onClose();
@@ -44,56 +84,74 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                     {link.label}
                   </div>
                 </Link>
-              </li>
+              </motion.div>
             ))}
             
             {/* Smooth scroll sections for homepage */}
             {isHomePage && (
-              <div className="border-t border-primary-darker pt-3 mt-3">
-                <p className="text-white text-sm font-medium mb-2 px-3">Page Sections</p>
+              <motion.div 
+                variants={itemVariants}
+                className="border-t border-primary-darker/30 pt-4 mt-4"
+              >
+                <p className="text-white text-sm font-medium mb-3 px-4 opacity-80">Page Sections</p>
                 {homeNavLinks.map((link) => (
-                  <button
+                  <motion.button
                     key={link.href}
-                    className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent-foreground hover:bg-primary-darker transition-colors"
+                    variants={itemVariants}
+                    whileHover={{ x: 4 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-white hover:text-accent-foreground hover:bg-primary-darker/30 transition-all duration-300"
                     onClick={() => {
                       scrollToSection(link.href.substring(1));
                       onClose();
                     }}
                   >
                     {link.label}
-                  </button>
+                  </motion.button>
                 ))}
-              </div>
+              </motion.div>
             )}
             
-            <div className="space-y-2">
-              <a 
+            <motion.div 
+              variants={itemVariants}
+              className="space-y-3 pt-4 border-t border-primary-darker/30 mt-4"
+            >
+              <motion.a 
                 href="https://design.missionmb.com/" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <Button
-                  className="w-full bg-accent hover:bg-accent/90 text-white"
+                  className="w-full bg-accent hover:bg-accent/90 text-white py-3 font-medium"
                   onClick={onClose}
                 >
                   Try 3D Designer
                 </Button>
-              </a>
-              <a href="/contact#contact">
+              </motion.a>
+              <motion.a 
+                href="/contact#contact"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
                 <Button
                   variant="outline"
-                  className="w-full border-accent text-accent hover:bg-accent hover:text-white"
+                  className="w-full border-accent text-accent hover:bg-accent hover:text-white py-3 font-medium"
                   onClick={onClose}
                 >
                   Get Quote
                 </Button>
-              </a>
-              <div className="text-center text-white text-sm pt-2">
-                <p>(321) 977-5059</p>
-                <p>info@missionmb.com</p>
-              </div>
-            </div>
-          </div>
+              </motion.a>
+              <motion.div 
+                variants={itemVariants}
+                className="text-center text-white text-sm pt-3 space-y-1"
+              >
+                <p className="font-medium">(321) 977-5059</p>
+                <p className="opacity-80">info@missionmb.com</p>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

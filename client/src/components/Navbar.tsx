@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import MobileMenu from "./MobileMenu";
 import { navLinks, homeNavLinks } from "@/lib/constants";
 import { useSmoothScroll, handleSmoothScrollClick } from "@/hooks/use-smooth-scroll";
-import { Menu, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,13 +38,35 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Animated Mobile hamburger menu button */}
           <button
-            className="md:hidden text-white focus:outline-none"
+            className="md:hidden text-white focus:outline-none z-50 relative w-8 h-8 flex flex-col justify-center items-center"
             onClick={toggleMobileMenu}
             aria-label="Toggle mobile menu"
           >
-            <Menu size={24} />
+            <motion.div
+              className="w-6 h-0.5 bg-white rounded-full"
+              animate={{
+                rotate: isMobileMenuOpen ? 45 : 0,
+                y: isMobileMenuOpen ? 6 : 0,
+              }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.div
+              className="w-6 h-0.5 bg-white rounded-full my-1"
+              animate={{
+                opacity: isMobileMenuOpen ? 0 : 1,
+              }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.div
+              className="w-6 h-0.5 bg-white rounded-full"
+              animate={{
+                rotate: isMobileMenuOpen ? -45 : 0,
+                y: isMobileMenuOpen ? -6 : 0,
+              }}
+              transition={{ duration: 0.3 }}
+            />
           </button>
 
           {/* Desktop navigation */}
