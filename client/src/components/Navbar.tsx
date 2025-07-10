@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import MobileMenu from "./MobileMenu";
 import { navLinks, homeNavLinks } from "@/lib/constants";
 import { useSmoothScroll, handleSmoothScrollClick } from "@/hooks/use-smooth-scroll";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   DropdownMenu,
@@ -90,7 +90,7 @@ const Navbar = () => {
               </Link>
             ))}
 
-            
+
           </nav>
 
           {/* Desktop CTA */}

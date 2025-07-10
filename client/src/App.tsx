@@ -20,7 +20,7 @@ import AdminContactsPage from "@/pages/AdminContactsPage";
 import NotFound from "@/pages/not-found";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Accessibility from "@/pages/Accessibility";
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 
 function App() {
   return (
@@ -33,14 +33,34 @@ function App() {
           <Route path="/about" component={AboutPage} />
           <Route path="/gallery" component={GalleryPage} />
           <Route path="/faq" component={FAQPage} />
-          <Route path="/commercial-buildings" component={lazy(() => import("@/pages/CommercialBuildingsPage"))} />
-          <Route path="/metal-garages" component={lazy(() => import("@/pages/MetalGaragesPage"))} />
-          <Route path="/agricultural-barns" component={lazy(() => import("@/pages/AgriculturalBarnsPage"))} />
-          <Route path="/carports" component={lazy(() => import("@/pages/CarportsPage"))} />
+          <Route path="/commercial-buildings">
+            <Suspense fallback={<div className="flex justify-center items-center h-64">Loading...</div>}>
+              {React.createElement(lazy(() => import("@/pages/CommercialBuildingsPage")))}
+            </Suspense>
+          </Route>
+          <Route path="/metal-garages">
+            <Suspense fallback={<div className="flex justify-center items-center h-64">Loading...</div>}>
+              {React.createElement(lazy(() => import("@/pages/MetalGaragesPage")))}
+            </Suspense>
+          </Route>
+          <Route path="/agricultural-barns">
+            <Suspense fallback={<div className="flex justify-center items-center h-64">Loading...</div>}>
+              {React.createElement(lazy(() => import("@/pages/AgriculturalBarnsPage")))}
+            </Suspense>
+          </Route>
+          <Route path="/carports">
+            <Suspense fallback={<div className="flex justify-center items-center h-64">Loading...</div>}>
+              {React.createElement(lazy(() => import("@/pages/CarportsPage")))}
+            </Suspense>
+          </Route>
           <Route path="/contact" component={ContactPage} />
           <Route path="/privacy" component={PrivacyPolicy} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
-          <Route path="/terms-of-service" component={lazy(() => import("@/pages/TermsOfService"))} />
+          <Route path="/terms-of-service">
+            <Suspense fallback={<div className="flex justify-center items-center h-64">Loading...</div>}>
+              {React.createElement(lazy(() => import("@/pages/TermsOfService")))}
+            </Suspense>
+          </Route>
           <Route path="/accessibility" component={Accessibility} />
           <Route path="/configurator" component={ConfiguratorPage} />
           <Route path="/admin/contacts" component={AdminContactsPage} />
