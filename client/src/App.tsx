@@ -39,6 +39,8 @@ function App() {
           <Route path="/carports" component={lazy(() => import("@/pages/CarportsPage"))} />
           <Route path="/contact" component={ContactPage} />
           <Route path="/privacy" component={PrivacyPolicy} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/terms-of-service" component={lazy(() => import("@/pages/TermsOfService"))} />
           <Route path="/accessibility" component={Accessibility} />
           <Route path="/configurator" component={ConfiguratorPage} />
           <Route path="/admin/contacts" component={AdminContactsPage} />

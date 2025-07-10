@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { metalBuildingImages } from "@/lib/constants";
+import LazyImage from "@/components/LazyImage";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 // Categories for filtering
 const categories = ["All", "Commercial", "Garages", "Barns", "Carports"];
@@ -65,7 +67,7 @@ const GalleryPage = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {groupedImages[category].map((image, index) => (
                       <div key={index} className="group relative overflow-hidden rounded-lg shadow-md h-64">
-                        <img 
+                        <LazyImage 
                           src={image.src} 
                           alt={image.alt}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 

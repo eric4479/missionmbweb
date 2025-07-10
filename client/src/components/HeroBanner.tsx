@@ -1,10 +1,12 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { useAnalytics } from "@/hooks/use-analytics";
 import { ChevronDown } from "lucide-react";
 
 const HeroBanner = () => {
   const { scrollToSection } = useSmoothScroll();
+  const { trackCustomEvent } = useAnalytics();
 
   return (
     <section id="hero" className="relative bg-primary-900 text-white">
@@ -33,6 +35,7 @@ const HeroBanner = () => {
               href="https://design.missionmb.com/" 
               target="_blank" 
               rel="noopener noreferrer"
+              onClick={() => trackCustomEvent('click', 'CTA', '3D Designer - Hero')}
             >
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg">
                 Try 3D Designer

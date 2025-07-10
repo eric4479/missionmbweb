@@ -129,7 +129,7 @@ const Footer = () => {
                   Privacy Policy
                 </div>
               </Link>
-              <Link href="/privacy-policy">
+              <Link href="/terms-of-service">
                 <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                   Terms of Service
                 </div>

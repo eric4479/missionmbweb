@@ -87,30 +87,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
               </motion.div>
             ))}
 
-            {/* Smooth scroll sections for homepage */}
-            {isHomePage && (
-              <motion.div 
-                variants={itemVariants}
-                className="border-t border-primary-darker/30 pt-4 mt-4"
-              >
-                <p className="text-white text-sm font-medium mb-3 px-4 opacity-80">Page Sections</p>
-                {homeNavLinks.map((link) => (
-                  <motion.button
-                    key={link.href}
-                    variants={itemVariants}
-                    whileHover={{ x: 4 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-white hover:text-accent-foreground hover:bg-primary-darker/30 transition-all duration-300"
-                    onClick={() => {
-                      scrollToSection(link.href.substring(1));
-                      onClose();
-                    }}
-                  >
-                    {link.label}
-                  </motion.button>
-                ))}
-              </motion.div>
-            )}
+            
 
             <motion.div 
               variants={itemVariants}
@@ -130,19 +107,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                   Try 3D Designer
                 </Button>
               </motion.a>
-              <motion.a 
-                href="/contact#contact"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Button
-                  variant="outline"
-                  className="w-full border-accent text-accent hover:bg-accent hover:text-white py-3 font-medium"
-                  onClick={onClose}
-                >
-                  Get Quote
-                </Button>
-              </motion.a>
+              
               <motion.div 
                 variants={itemVariants}
                 className="text-center text-white text-sm pt-3 space-y-1"

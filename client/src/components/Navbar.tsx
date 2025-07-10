@@ -90,25 +90,7 @@ const Navbar = () => {
               </Link>
             ))}
 
-            {/* Smooth scroll dropdown for homepage sections */}
-            {isHomePage && (
-              <DropdownMenu>
-                <DropdownMenuTrigger className="font-medium py-2 text-white hover:text-accent-foreground transition-colors cursor-pointer flex items-center">
-                  Sections <ChevronDown className="ml-1 h-4 w-4" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-white border shadow-lg">
-                  {homeNavLinks.map((link) => (
-                    <DropdownMenuItem
-                      key={link.href}
-                      className="cursor-pointer hover:bg-neutral-100"
-                      onClick={() => scrollToSection(link.href.substring(1))}
-                    >
-                      {link.label}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
+            
           </nav>
 
           {/* Desktop CTA */}
@@ -125,9 +107,13 @@ const Navbar = () => {
                 3D Designer
               </a>
             </div>
-            <a href="/contact#contact">
+            <a 
+              href="https://design.missionmb.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
               <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
-                Quote
+                3D Designer
               </Button>
             </a>
           </div>
