@@ -3,7 +3,7 @@ import React from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { insertContactRequestSchema } from "@shared/schema";
+// Using simplified form schema
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -24,8 +24,7 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+// Simplified - no backend integration needed
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
 import { Clock, MapPin, CheckCircle2, Phone, Mail } from "lucide-react";
@@ -37,11 +36,16 @@ interface ContactFormProps {
   };
 }
 
-// Extend the schema to add validation rules
-const formSchema = insertContactRequestSchema.extend({
-  estimatedInstallDate: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
-  etaTimeframe: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
-  message: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
+// Simplified form schema for static website
+const formSchema = z.object({
+  fullName: z.string().min(2, "Full name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z.string().min(10, "Please enter a valid phone number"),
+  location: z.string().min(2, "Please enter your location"),
+  buildingType: z.string().min(1, "Please select a building type"),
+  estimatedInstallDate: z.string().optional(),
+  etaTimeframe: z.string().optional(),
+  message: z.string().optional(),
   consent: z.boolean({
     required_error: "You must agree to the privacy policy."
   }).refine(val => val === true, {
@@ -70,17 +74,14 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   });
 
   function onSubmit(values: FormValues) {
-    // Extract consent field
-    const { consent, ...contactData } = values;
-    
-    // Show success message
+    // Simple static response - no backend integration
     toast({
       title: "Thank you for your inquiry!",
-      description: "We've received your message. Contact us at (321) 977-5059 or info@missionmb.com for immediate assistance.",
+      description: "Please call us at (321) 977-5059 or email info@missionmb.com for immediate assistance with your metal building needs.",
       variant: "default",
     });
     
-    // Reset form
+    // Reset form for user convenience
     form.reset({
       fullName: "",
       email: "",
@@ -92,9 +93,6 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
       message: initialData?.message || "",
       consent: false
     });
-    
-    // Log the form data for manual processing
-    console.log('Contact form submission:', contactData);
   }
 
   return (

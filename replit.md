@@ -93,6 +93,7 @@ Changelog:
 - July 10, 2025: Removed HubSpot, SendGrid, and complex forms
 - July 10, 2025: Simplified to static website with direct contact info
 - July 10, 2025: Updated architecture for cleaner approach
+- July 10, 2025: Rolled back to production version - confirmed simplified static approach
 ```
 
 ## User Preferences

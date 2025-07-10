@@ -2,84 +2,18 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
-import { sendContactFormEmail } from "./emailService";
-import { sendLeadToHubSpot } from "./hubspotService";
+// Simplified - no external integrations
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // API route for submitting contact form
+  // Simplified static website - no form submission needed
   app.post("/api/contact", async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      console.log("Contact form submission received:", req.body);
-
-      // Validate request body against schema
-      const contactData = insertContactRequestSchema.parse(req.body);
-
-      // Store contact request locally
-      const savedContact = await storage.createContactRequest(contactData);
-      console.log("Contact saved successfully:", savedContact.id);
-
-      // Send lead to HubSpot CRM
-      const hubspotSuccess = await sendLeadToHubSpot({
-        fullName: contactData.fullName,
-        email: contactData.email,
-        phone: contactData.phone,
-        location: contactData.location,
-        buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
-        etaTimeframe: contactData.etaTimeframe ?? undefined,
-        message: contactData.message ?? undefined,
-      });
-
-      // Send email notification
-      const emailSent = await sendContactFormEmail({
-        fullName: contactData.fullName,
-        email: contactData.email,
-        phone: contactData.phone,
-        location: contactData.location,
-        buildingType: contactData.buildingType,
-        estimatedInstallDate: contactData.estimatedInstallDate ?? undefined,
-        etaTimeframe: contactData.etaTimeframe ?? undefined,
-        message: contactData.message ?? undefined,
-      });
-
-      if (!hubspotSuccess) {
-        console.error("Failed to send lead to HubSpot CRM");
-      } else {
-        console.log("Successfully sent lead to HubSpot CRM");
-      }
-
-      if (!emailSent) {
-        console.error("Failed to send email notification");
-      } else {
-        console.log("Successfully sent email notification");
-      }
-
-      // Return success response
-      res.status(201).json({ 
-        success: true, 
-        message: "Contact request submitted successfully! We'll get back to you within 24 hours.",
-        data: savedContact,
-        id: savedContact.id,
-        submittedAt: new Date().toISOString()
-      });
-    } catch (error) {
-      console.error("Contact form submission error:", error);
-
-      if (error instanceof z.ZodError) {
-        // Handle validation errors
-        const validationError = fromZodError(error);
-        res.status(400).json({ 
-          success: false, 
-          message: "Invalid form data",
-          errors: validationError.message
-        });
-      } else {
-        // Forward other errors to the error handler
-        next(error);
-      }
-    }
+    // Simple acknowledgment - direct customers to call/email instead
+    res.status(200).json({ 
+      success: true, 
+      message: "Thank you! Please call (321) 977-5059 or email info@missionmb.com for immediate assistance."
+    });
   });
 
   // API route for retrieving contact requests (for admin use)
