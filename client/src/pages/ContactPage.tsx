@@ -17,13 +17,13 @@ const ContactPage = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section id="contact" className="bg-primary-900 text-white py-16">
+      <section id="contact" className="bg-primary-900 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
+            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
               Get Your Free Quote Today
             </h1>
-            <p className="text-xl mb-8">
+            <p className="text-xl mb-6">
               Ready to start your metal building project? Contact us for a free consultation and personalized quote.
             </p>
             <a 

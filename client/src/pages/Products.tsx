@@ -44,13 +44,13 @@ const Products = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="bg-primary-900 text-white py-16">
+      <section className="bg-primary-900 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
+            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
               Premium Metal Building Products
             </h1>
-            <p className="text-xl mb-8">
+            <p className="text-xl mb-6">
               Discover our comprehensive range of metal structures designed specifically for Florida's unique climate and requirements.
             </p>
             <a 
@@ -69,11 +69,11 @@ const Products = () => {
       {/* Product Categories */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {productCategories.map((product, index) => (
               <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden">
                 <div 
-                  className="h-64 bg-cover bg-center"
+                  className="h-80 bg-cover bg-center"
                   style={{ backgroundImage: `url('${product.image}')` }}
                 ></div>
                 <div className="p-6">

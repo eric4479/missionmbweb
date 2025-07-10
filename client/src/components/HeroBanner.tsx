@@ -38,7 +38,7 @@ const HeroBanner = () => {
               onClick={() => trackCustomEvent('click', 'CTA', '3D Designer - Hero')}
             >
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg">
-                Try 3D Designer
+                3D Designer
               </Button>
             </a>
             <Button 
