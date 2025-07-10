@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import { navLinks, homeNavLinks } from "@/lib/constants";
 import { useSmoothScroll, handleSmoothScrollClick } from "@/hooks/use-smooth-scroll";
-import { Menu, ChevronDown } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
