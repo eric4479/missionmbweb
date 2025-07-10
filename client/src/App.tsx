@@ -1,6 +1,6 @@
 import { Route, Switch } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HelmetProvider } from "react-helmet-async";
+// Using react-helmet instead of react-helmet-async to avoid dependency conflicts
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -53,14 +53,13 @@ const LoadingSpinner = () => (
 function App() {
   return (
     <ErrorBoundary>
-      <HelmetProvider>
-        <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
-            <div className="flex flex-col min-h-screen">
-              <Navbar />
-              <main className="flex-1">
-                <Suspense fallback={<LoadingSpinner />}>
-                  <Switch>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <div className="flex flex-col min-h-screen">
+            <Navbar />
+            <main className="flex-1">
+              <Suspense fallback={<LoadingSpinner />}>
+                <Switch>
                     <Route path="/" component={Home} />
                     <Route path="/products" component={Products} />
                     <Route path="/gallery" component={GalleryPage} />
@@ -86,7 +85,6 @@ function App() {
             </div>
           </TooltipProvider>
         </QueryClientProvider>
-      </HelmetProvider>
     </ErrorBoundary>
   );
 }

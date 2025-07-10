@@ -1,5 +1,5 @@
 
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from 'react-helmet';
 import { useLocation } from 'wouter';
 
 interface SEOHeadProps {
