@@ -68,28 +68,28 @@ const Footer = () => {
             <h3 className="font-heading font-bold text-xl mb-4">Building Types</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/gallery?filter=Commercial">
+                <Link href="/commercial-buildings">
                   <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                     Commercial Buildings
                   </div>
                 </Link>
               </li>
               <li>
-                <Link href="/gallery?filter=Garages">
+                <Link href="/metal-garages">
                   <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                     Metal Garages
                   </div>
                 </Link>
               </li>
               <li>
-                <Link href="/gallery?filter=Barns">
+                <Link href="/agricultural-barns">
                   <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                     Agricultural Barns
                   </div>
                 </Link>
               </li>
               <li>
-                <Link href="/gallery?filter=Carports">
+                <Link href="/carports">
                   <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                     Carports
                   </div>

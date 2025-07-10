@@ -37,7 +37,11 @@ const FeaturedBuildings = () => {
                 <p className="text-neutral-700 mb-4">
                   {building.description}
                 </p>
-                <Link href="/products">
+                <Link href={
+                  building.title === "Metal Barns" ? "/agricultural-barns" :
+                  building.title === "Multi-Bay Garages" ? "/metal-garages" :
+                  "/commercial-buildings"
+                }>
                   <Button variant="link" className="p-0 h-auto text-accent font-medium hover:text-accent/80 flex items-center">
                     Learn More <ArrowRight className="ml-1 h-4 w-4" />
                   </Button>

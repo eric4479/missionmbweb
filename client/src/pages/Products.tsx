@@ -88,11 +88,23 @@ const Products = () => {
                       <li key={featureIndex} className="text-gray-600">{feature}</li>
                     ))}
                   </ul>
-                  <Link href={`/gallery?filter=${product.title.split(' ')[0]}`}>
-                    <Button variant="outline" className="text-primary-900 border-primary-900 hover:bg-primary-900 hover:text-white">
-                      View Examples
-                    </Button>
-                  </Link>
+                  <div className="flex gap-2">
+                    <Link href={`/gallery?filter=${product.title.split(' ')[0]}`}>
+                      <Button variant="outline" size="sm" className="text-primary-900 border-primary-900 hover:bg-primary-900 hover:text-white">
+                        Gallery
+                      </Button>
+                    </Link>
+                    <Link href={
+                      product.title === "Commercial Buildings" ? "/commercial-buildings" :
+                      product.title === "Metal Garages" ? "/metal-garages" :
+                      product.title === "Agricultural Barns" ? "/agricultural-barns" :
+                      "/carports"
+                    }>
+                      <Button className="bg-primary-900 hover:bg-primary-900/90 text-white">
+                        Learn More
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

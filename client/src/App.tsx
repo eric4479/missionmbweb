@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Accessibility from "@/pages/Accessibility";
+import { lazy } from "react";
 
 function App() {
   return (
@@ -23,15 +24,18 @@ function App() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/products" component={Products} />
-          <Route path="/configurator" component={ConfiguratorPage} />
+          <Route path="/about" component={AboutPage} />
           <Route path="/gallery" component={GalleryPage} />
           <Route path="/faq" component={FAQPage} />
-          <Route path="/about" component={AboutPage} />
+          <Route path="/commercial-buildings" component={lazy(() => import("@/pages/CommercialBuildingsPage"))} />
+          <Route path="/metal-garages" component={lazy(() => import("@/pages/MetalGaragesPage"))} />
+          <Route path="/agricultural-barns" component={lazy(() => import("@/pages/AgriculturalBarnsPage"))} />
+          <Route path="/carports" component={lazy(() => import("@/pages/CarportsPage"))} />
           <Route path="/contact" component={ContactPage} />
-          <Route path="/admin/contacts" component={AdminContactsPage} />
-
-          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/privacy" component={PrivacyPolicy} />
           <Route path="/accessibility" component={Accessibility} />
+          <Route path="/configurator" component={ConfiguratorPage} />
+          <Route path="/admin/contacts" component={AdminContactsPage} />
           <Route component={NotFound} />
         </Switch>
       </main>
