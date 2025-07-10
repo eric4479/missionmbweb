@@ -1,5 +1,4 @@
-import React from "react";
-import { useLocation, Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { navLinks, homeNavLinks } from "@/lib/constants";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
@@ -47,7 +46,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 </Link>
               </li>
             ))}
-
+            
             {/* Smooth scroll sections for homepage */}
             {isHomePage && (
               <div className="border-t border-primary-darker pt-3 mt-3">
@@ -66,7 +65,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 ))}
               </div>
             )}
-
+            
             <div className="space-y-2">
               <a 
                 href="https://design.missionmb.com/" 

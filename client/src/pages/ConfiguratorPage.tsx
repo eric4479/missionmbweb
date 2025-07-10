@@ -26,8 +26,3 @@ const ConfiguratorPage: React.FC = () => {
 };
 
 export default ConfiguratorPage;
-```
-
-becomes
-
-```typescript

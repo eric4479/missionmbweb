@@ -5,7 +5,7 @@ import { navLinks, buildingTypes } from "@/lib/constants";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
+  
   return (
     <footer className="bg-white text-black pt-12 pb-6">
       <div className="container mx-auto px-4">
@@ -46,7 +46,7 @@ const Footer = () => {
               </a>
             </div>
           </div>
-
+          
           {/* Column 2: Quick Links */}
           <div>
             <h3 className="font-heading font-bold text-xl mb-4">Quick Links</h3>
@@ -117,7 +117,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-
+        
         <div className="border-t border-gray-300 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-black text-sm mb-4 md:mb-0 font-medium">
@@ -129,7 +129,7 @@ const Footer = () => {
                   Privacy Policy
                 </div>
               </Link>
-              <Link href="/terms-of-service">
+              <Link href="/privacy-policy">
                 <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                   Terms of Service
                 </div>

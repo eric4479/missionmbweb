@@ -21,45 +21,27 @@ const HeroBanner = () => {
       {/* Content */}
       <div className="container mx-auto px-4 absolute inset-0 z-20 flex items-center">
         <div className="max-w-2xl">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4 leading-tight">
-            Florida's #1 <span className="text-accent">Hurricane-Resistant</span> Metal Buildings
+          <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4">
+            Premium Metal Buildings Throughout Florida
           </h1>
-          <p className="text-lg md:text-xl mb-6 leading-relaxed">
-            Trusted by 5,000+ customers statewide. Get instant quotes with our 3D Designer, professional installation, and buildings engineered for Florida's demanding climate.
+          <p className="text-lg md:text-xl mb-8">
+            Experience quality, durability, and professional installation.
           </p>
-          
-          {/* Trust Signals */}
-          <div className="flex flex-wrap justify-center gap-4 mb-8 text-sm">
-            <div className="bg-white/10 rounded-lg px-4 py-2">⭐ A+ BBB Rating</div>
-            <div className="bg-white/10 rounded-lg px-4 py-2">🛡️ Licensed & Insured</div>
-            <div className="bg-white/10 rounded-lg px-4 py-2">🌀 170 MPH Wind Rated</div>
-            <div className="bg-white/10 rounded-lg px-4 py-2">⚡ Quick Installation</div>
-          </div>
           
           <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
             <a 
               href="https://design.missionmb.com/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-block"
             >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-8 py-6 shadow-xl">
-                🏗️ Get Instant Quote - 3D Designer
-              </Button>
-            </a>
-            <a href="tel:+13219775059" className="inline-block">
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="bg-white hover:bg-neutral-200 text-primary-900 text-lg px-8 py-6 border-2 border-white font-bold"
-              >
-                📞 Call (321) 977-5059
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg">
+                Try 3D Designer
               </Button>
             </a>
             <Button 
-              variant="ghost" 
+              variant="outline" 
               size="lg" 
-              className="text-white hover:bg-white/10 text-lg border border-white/30"
+              className="bg-white hover:bg-neutral-200 text-primary text-lg"
               onClick={() => scrollToSection('services')}
             >
               Explore Our Buildings

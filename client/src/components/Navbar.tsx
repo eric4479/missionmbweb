@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Logo from "./Logo";
+import { Button } from "@/components/ui/button";
 import MobileMenu from "./MobileMenu";
 import { navLinks, homeNavLinks } from "@/lib/constants";
 import { useSmoothScroll, handleSmoothScrollClick } from "@/hooks/use-smooth-scroll";
+import { Menu, ChevronDown } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -66,7 +66,7 @@ const Navbar = () => {
                 </div>
               </Link>
             ))}
-
+            
             {/* Smooth scroll dropdown for homepage sections */}
             {isHomePage && (
               <DropdownMenu>
