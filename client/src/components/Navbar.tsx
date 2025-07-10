@@ -26,9 +26,14 @@ const Navbar = () => {
   const isHomePage = location === "/";
 
   return (
-    <header className="bg-primary sticky top-0 z-50 shadow-md">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-4">
+    <>
+      {/* Preload critical resources */}
+      <link rel="preload" href="/assets/images/buildings/download.webp" as="image" />
+      <link rel="dns-prefetch" href="https://design.missionmb.com" />
+      
+      <header className="bg-primary sticky top-0 z-50 shadow-md" role="banner">
+        <nav className="container mx-auto px-4" role="navigation" aria-label="Main navigation">
+          <div className="flex justify-between items-center py-4">
           {/* Logo area */}
           <div className="flex items-center space-x-2">
             <Link href="/">
@@ -111,9 +116,10 @@ const Navbar = () => {
         </div>
 
         {/* Mobile navigation */}
-        <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
-      </div>
-    </header>
+          <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+        </nav>
+      </header>
+    </>
   );
 };
 

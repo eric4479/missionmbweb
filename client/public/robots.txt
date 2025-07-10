@@ -1,0 +1,22 @@
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://missionmb.com/sitemap.xml
+
+# Block admin pages
+Disallow: /admin/
+
+# Allow important pages
+Allow: /products
+Allow: /gallery
+Allow: /contact
+Allow: /carports
+Allow: /metal-garages
+Allow: /agricultural-barns
+Allow: /commercial-buildings
+Allow: /configurator
+
+# Crawl delay
+Crawl-delay: 1
