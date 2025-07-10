@@ -1,21 +1,26 @@
 import React from "react";
-import { Switch, Route } from "wouter";
-import Home from "@/pages/Home";
-import GalleryPage from "@/pages/GalleryPage";
-import AboutPage from "@/pages/AboutPage";
-import FAQPage from "@/pages/FAQPage";
-import ContactPage from "@/pages/ContactPage";
-import Products from "@/pages/Products";
-import CommercialBuildings from "@/pages/CommercialBuildings";
-import MetalGarages from "@/pages/MetalGarages";
-import AgriculturalBarns from "@/pages/AgriculturalBarns";
-import Carports from "@/pages/Carports";
-import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import Accessibility from "@/pages/Accessibility";
-import TermsOfService from "@/pages/TermsOfService";
-import NotFound from "@/pages/not-found";
-import BackToTop from "@/components/BackToTop";
+import { Route, Switch } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "./lib/queryClient";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import GalleryPage from "./pages/GalleryPage";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import FAQPage from "./pages/FAQPage";
+import CommercialBuildings from "./pages/CommercialBuildings";
+import MetalGarages from "./pages/MetalGarages";
+import AgriculturalBarns from "./pages/AgriculturalBarns";
+import Carports from "./pages/Carports";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Accessibility from "./pages/Accessibility";
+import TermsOfService from "./pages/TermsOfService";
+import NotFound from "./pages/not-found";
+import Footer from "./components/Footer";
+import BackToTop from "./components/BackToTop";
 
 function App() {
   return (
