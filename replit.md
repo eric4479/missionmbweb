@@ -2,7 +2,7 @@
 
 ## Overview
 
-Mission Metal Buildings is a full-stack web application for a Florida-based metal building company. The application features a modern React frontend with a comprehensive contact form system, HubSpot CRM integration, and an Express.js backend with PostgreSQL database storage. The site showcases metal building products, includes a building configurator, and provides a complete customer inquiry management system.
+Mission Metal Buildings is a professional static website for a Florida-based metal building company. The application features a modern React frontend showcasing metal building products and services with direct contact information display. The site includes product galleries, a building configurator, and comprehensive company information without complex form integrations.
 
 ## System Architecture
 
@@ -27,61 +27,36 @@ Mission Metal Buildings is a full-stack web application for a Florida-based meta
 
 ## Key Components
 
-### Contact Management System
-- **Contact Form**: Multi-step form with validation for customer inquiries
-- **Data Storage**: Contact requests stored in PostgreSQL with structured fields
-- **Admin Dashboard**: Simple HTML dashboard at `/admin/contacts` for viewing submissions
-- **HubSpot Integration**: Automatic CRM contact creation and deal management
-
-### HubSpot CRM Integration
-- **Service Layer**: Dedicated HubSpot service for API interactions
-- **Contact Management**: Creates or updates contacts with project details
-- **Deal Creation**: Automatically creates deals associated with new contacts
-- **Error Handling**: Fallback email notifications when HubSpot is unavailable
-- **Data Storage**: Uses hs_content_membership_notes for project details when custom properties are unavailable
-- **Status**: Requires valid HubSpot API key with CRM permissions
+### Contact Information System
+- **Direct Contact Display**: Phone, email, and business hours prominently displayed
+- **Service Areas**: Clear coverage areas throughout Florida
+- **Contact Methods**: Multiple ways for customers to reach the company
+- **No Forms**: Simplified approach focusing on direct communication
 
 ### Product Showcase
 - **Building Configurator**: Interactive 3D building design tool (in development)
 - **Gallery System**: Categorized image galleries for different building types
 - **Product Pages**: Detailed product information and specifications
 
-### Email Integration
-- **SendGrid Integration**: Email notifications for contact form submissions
-- **Fallback System**: Email backup when HubSpot integration fails
-- **Template System**: Structured email templates for notifications
+### Simplified Architecture
+- **Static Content**: Focus on displaying company information and services
+- **Direct Communication**: Encouraging phone and email contact
+- **Clean Design**: Professional presentation without complex integrations
 
 ## Data Flow
 
-### Contact Form Submission Flow
-1. User completes contact form on frontend
-2. Form data validated using Zod schema
-3. Data sent to `/api/contact` endpoint
-4. Backend validates data and stores in PostgreSQL
-5. HubSpot service creates/updates contact and deal
-6. Success/error response returned to frontend
-7. User receives confirmation message
-
-### HubSpot Integration Flow
-1. Contact form submission triggers HubSpot service
-2. Service searches for existing contact by email
-3. Creates new contact or updates existing one
-4. Creates associated deal with project details
-5. Returns integration status to calling function
-
-### Admin Data Access
-1. Admin accesses `/admin/contacts` endpoint
-2. Backend retrieves all contact requests from database
-3. Simple HTML dashboard displays contact information
-4. Statistics and contact details presented in organized format
+### User Experience Flow
+1. User visits website to view metal building services
+2. User browses product galleries and company information
+3. User contacts company directly via phone or email
+4. Company responds to inquiries through direct communication
+5. Professional consultation and quote process handled offline
 
 ## External Dependencies
 
 ### Third-Party Services
-- **HubSpot API**: CRM integration for contact and deal management
-- **SendGrid**: Email service for notifications and fallbacks
-- **Neon Database**: Serverless PostgreSQL hosting
 - **Replit**: Development and deployment platform
+- **External Services**: Removed complex integrations for simplified approach
 
 ### Key NPM Packages
 - **Frontend**: React, Wouter, Radix UI, TanStack Query, React Hook Form, Zod
@@ -105,19 +80,19 @@ Mission Metal Buildings is a full-stack web application for a Florida-based meta
 - **Port Configuration**: Internal port 5000, external port 80
 
 ### Environment Configuration
-- **Required Variables**: DATABASE_URL, HUBSPOT_API_KEY, SENDGRID_API_KEY
-- **Optional Variables**: Various email and notification settings
-- **Security**: Environment variables managed through Replit secrets
+- **Minimal Setup**: No external API keys required
+- **Static Configuration**: Simple environment setup
+- **Security**: Basic security without complex integrations
 
 ## Changelog
 
 ```
 Changelog:
 - June 19, 2025: Initial setup
-- June 19, 2025: Integrated HubSpot CRM for lead management
 - June 19, 2025: Added interactive 3D building configurator
-- June 19, 2025: Created admin dashboard for contact management
-- June 19, 2025: Enhanced email notifications with SendGrid
+- July 10, 2025: Removed HubSpot, SendGrid, and complex forms
+- July 10, 2025: Simplified to static website with direct contact info
+- July 10, 2025: Updated architecture for cleaner approach
 ```
 
 ## User Preferences
