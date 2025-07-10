@@ -100,18 +100,20 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
-            <div className="hidden lg:flex items-center space-x-4 text-white text-sm">
-              <span>(321) 977-5059</span>
+            <div className="text-center">
+              <div className="hidden lg:block text-white text-sm mb-2">
+                <span>(321) 977-5059</span>
+              </div>
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
+                  3D Designer
+                </Button>
+              </a>
             </div>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
-                3D Designer
-              </Button>
-            </a>
           </div>
         </div>
 

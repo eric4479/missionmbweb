@@ -44,8 +44,15 @@ const Products = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="bg-primary-900 text-white py-12">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-primary-900 text-white py-12">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-30" 
+          style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M1.webp')" }}
+          aria-hidden="true"
+        ></div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
               Premium Metal Building Products
@@ -159,17 +166,12 @@ const Products = () => {
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Contact us today for a free consultation and quote on your metal building project.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex justify-center">
             <a href="tel:+13219775059">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 Call (321) 977-5059
               </Button>
             </a>
-            <Link href="/contact">
-              <Button variant="outline" size="lg" className="bg-white hover:bg-neutral-200 text-primary-900">
-                Request Quote
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
