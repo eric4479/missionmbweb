@@ -97,15 +97,6 @@ const Navbar = () => {
           <div className="hidden md:block">
             <div className="hidden lg:flex items-center space-x-4 text-white text-sm">
               <span>(321) 977-5059</span>
-              <span>•</span>
-              <a 
-                href="https://design.missionmb.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
-              >
-                3D Designer
-              </a>
             </div>
             <a 
               href="https://design.missionmb.com/" 
