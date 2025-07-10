@@ -17,15 +17,24 @@ const CTASection = () => {
             {/* CTA Content */}
             <div className="p-8 lg:p-12 bg-white">
               <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4 text-primary-900">
-                Ready to Start Your Project?
+                Design Your Perfect Building
               </h2>
               <p className="text-lg mb-6 text-black font-medium">
-                Contact us today for a free consultation and quote. We're ready to help you create the perfect metal building solution for your needs.
+                Use our interactive 3D Designer to visualize and customize your metal building. Then contact us at (321) 977-5059 or info@missionmb.com for a free quote.
               </p>
               
-              <div className="flex justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a 
+                  href="https://design.missionmb.com/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  <Button className="bg-accent hover:bg-accent/90 text-white w-full sm:w-auto">
+                    Try 3D Designer
+                  </Button>
+                </a>
                 <Link href="/contact">
-                  <Button className="bg-accent hover:bg-accent/90 text-white">
+                  <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white w-full sm:w-auto">
                     Get Your Free Quote
                   </Button>
                 </Link>

@@ -43,14 +43,33 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 </Link>
               </li>
             ))}
-            <a href="/contact#contact">
-              <Button
-                className="bg-accent hover:bg-accent/90 text-white font-medium w-full mt-2"
-                onClick={onClose}
+            <div className="space-y-2">
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
               >
-                Quote
-              </Button>
-            </a>
+                <Button
+                  className="w-full bg-accent hover:bg-accent/90 text-white"
+                  onClick={onClose}
+                >
+                  Try 3D Designer
+                </Button>
+              </a>
+              <a href="/contact#contact">
+                <Button
+                  variant="outline"
+                  className="w-full border-accent text-accent hover:bg-accent hover:text-white"
+                  onClick={onClose}
+                >
+                  Get Quote
+                </Button>
+              </a>
+              <div className="text-center text-white text-sm pt-2">
+                <p>(321) 977-5059</p>
+                <p>info@missionmb.com</p>
+              </div>
+            </div>
           </div>
         </motion.div>
       )}

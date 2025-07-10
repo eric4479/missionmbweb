@@ -102,7 +102,12 @@ const Footer = () => {
           <div>
             <h3 className="font-heading font-bold text-xl mb-4">Contact Us</h3>
             <ul className="space-y-2">
-
+              <li className="text-black font-medium">
+                Phone: (321) 977-5059
+              </li>
+              <li className="text-black font-medium">
+                Email: info@missionmb.com
+              </li>
               <li className="flex items-start space-x-2">
                 <Clock className="h-5 w-5 text-accent mt-1" />
                 <div>

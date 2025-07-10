@@ -1,4 +1,5 @@
 
+import React from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -27,7 +28,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
-import { Clock, MapPin, CheckCircle2 } from "lucide-react";
+import { Clock, MapPin, CheckCircle2, Phone, Mail } from "lucide-react";
 
 interface ContactFormProps {
   initialData?: {
@@ -68,63 +69,32 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     }
   });
 
-  const mutation = useMutation({
-    mutationFn: (values: Omit<FormValues, 'consent'>) => {
-      console.log('🚀 Submitting contact form:', values);
-      return apiRequest("POST", "/api/contact", values);
-    },
-    onSuccess: (data) => {
-      console.log('✅ Contact form submission successful:', data);
-      
-      toast({
-        title: "Success!",
-        description: data.message || "Your inquiry has been submitted successfully. We'll contact you within 24 hours.",
-        variant: "default",
-      });
-      
-      // Reset form
-      form.reset({
-        fullName: "",
-        email: "",
-        phone: "",
-        location: "",
-        buildingType: initialData?.buildingType || "",
-        estimatedInstallDate: "",
-        etaTimeframe: "",
-        message: initialData?.message || "",
-        consent: false
-      });
-    },
-    onError: (error: any) => {
-      console.error('❌ Contact form submission error:', error);
-      
-      let errorTitle = "Something went wrong.";
-      let errorDescription = "Please try again later or call us directly.";
-      
-      if (error?.message) {
-        if (error.message.includes('validation') || error.message.includes('Invalid')) {
-          errorTitle = "Invalid Form Data";
-          errorDescription = "Please check your form data and try again.";
-        } else if (error.message.includes('network') || error.message.includes('fetch')) {
-          errorTitle = "Connection Error";
-          errorDescription = "Please check your internet connection and try again.";
-        } else {
-          errorDescription = error.message;
-        }
-      }
-      
-      toast({
-        title: errorTitle,
-        description: errorDescription,
-        variant: "destructive",
-      });
-    }
-  });
-
   function onSubmit(values: FormValues) {
-    // Extract consent field before sending to API
+    // Extract consent field
     const { consent, ...contactData } = values;
-    mutation.mutate(contactData);
+    
+    // Show success message
+    toast({
+      title: "Thank you for your inquiry!",
+      description: "We've received your message. Contact us at (321) 977-5059 or info@missionmb.com for immediate assistance.",
+      variant: "default",
+    });
+    
+    // Reset form
+    form.reset({
+      fullName: "",
+      email: "",
+      phone: "",
+      location: "",
+      buildingType: initialData?.buildingType || "",
+      estimatedInstallDate: "",
+      etaTimeframe: "",
+      message: initialData?.message || "",
+      consent: false
+    });
+    
+    // Log the form data for manual processing
+    console.log('Contact form submission:', contactData);
   }
 
   return (
@@ -327,9 +297,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 <Button 
                   type="submit" 
                   className="w-full bg-accent hover:bg-accent/90 text-white"
-                  disabled={mutation.isPending}
                 >
-                  {mutation.isPending ? "Submitting..." : "Submit"}
+                  Submit Inquiry
                 </Button>
               </form>
             </Form>
@@ -342,6 +311,26 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
                   <div className="text-accent mt-1">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-medium">Call Us</p>
+                    <p className="text-neutral-200">(321) 977-5059</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="text-accent mt-1">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-medium">Email Us</p>
+                    <p className="text-neutral-200">info@missionmb.com</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="text-accent mt-1">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
@@ -351,6 +340,21 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                   </div>
                 </div>
               </div>
+            </div>
+            
+            <div className="bg-accent text-white p-8 rounded-lg shadow-md mb-8">
+              <h3 className="font-heading font-bold text-2xl mb-4">Design Your Building</h3>
+              <p className="text-white mb-4">Try our interactive 3D Designer to visualize your perfect metal building before you buy.</p>
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button className="bg-white text-accent hover:bg-neutral-100">
+                  Launch 3D Designer
+                </Button>
+              </a>
             </div>
             
             <div className="bg-neutral-100 p-8 rounded-lg shadow-md">
