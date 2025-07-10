@@ -14,7 +14,7 @@ const CommercialBuildings = () => {
       <Helmet>
         <title>Commercial Metal Buildings Florida | Industrial Steel Buildings | Mission Metal Buildings</title>
         <meta name="description" content="Premium commercial metal buildings in Florida. Steel warehouses, retail spaces, office buildings, and industrial facilities. Hurricane-resistant, cost-effective solutions." />
-        <meta name="keywords" content="commercial metal buildings Florida, steel buildings, industrial buildings, warehouse construction, retail metal buildings, office buildings Florida, hurricane resistant commercial buildings" />
+        <meta name="keywords" content="commercial metal buildings Florida, steel buildings, industrial buildings, warehouse construction, retail metal buildings, office buildings Florida, hurricane resistant commercial buildings, pre-engineered buildings, clear span buildings, manufacturing facilities Florida, distribution centers, automotive dealerships, steel construction Florida, wind load buildings, 170 mph rated buildings, Florida building codes, warehouse buildings Tampa, industrial buildings Orlando, commercial contractors Florida, steel building installation" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Commercial Metal Buildings Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Custom commercial metal buildings designed for Florida's climate. Warehouses, retail spaces, and industrial facilities." />
@@ -23,24 +23,60 @@ const CommercialBuildings = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="bg-primary-900 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
-              Commercial Metal Buildings in Florida
+      <section className="relative bg-primary-900 text-white py-20 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <div 
+            className="h-full bg-cover bg-center"
+            style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M1.webp')" }}
+          ></div>
+          <div className="absolute inset-0 bg-primary-900/75"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+              Florida's Leading <span className="text-accent">Commercial Metal Buildings</span>
             </h1>
-            <p className="text-xl mb-8">
-              Custom steel commercial buildings designed for durability, efficiency, and Florida's demanding climate. Perfect for warehouses, retail spaces, offices, and industrial facilities.
+            <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
+              Hurricane-resistant pre-engineered steel buildings for warehouses, manufacturing facilities, retail centers, and industrial complexes. Built to Florida building codes with superior wind load ratings up to 170 mph.
             </p>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Design Your Commercial Building
-              </Button>
-            </a>
+            
+            {/* Dual CTA */}
+            <div className="flex flex-col md:flex-row gap-6 justify-center items-center mb-8">
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-xl px-10 py-6 rounded-lg shadow-xl">
+                  🏗️ Design Your Commercial Building
+                </Button>
+              </a>
+              
+              <div className="text-center">
+                <a href="tel:+13219775059" className="block">
+                  <div className="text-3xl font-black text-accent">(321) 977-5059</div>
+                  <div className="text-lg">Free Commercial Consultation</div>
+                </a>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>170 MPH</strong><br/>Wind Rated
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>50% Faster</strong><br/>Construction
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>30% Lower</strong><br/>Cost/SqFt
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Clear Span</strong><br/>Up to 200ft
+              </div>
+            </div>
           </div>
         </div>
       </section>

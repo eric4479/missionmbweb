@@ -1,24 +1,21 @@
 import React from "react";
 import { Switch, Route } from "wouter";
 import Home from "@/pages/Home";
-import Products from "@/pages/Products";
-import ConfiguratorPage from "@/pages/ConfiguratorPage";
 import GalleryPage from "@/pages/GalleryPage";
-import FAQPage from "@/pages/FAQPage";
 import AboutPage from "@/pages/AboutPage";
+import FAQPage from "@/pages/FAQPage";
 import ContactPage from "@/pages/ContactPage";
-import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import Accessibility from "@/pages/Accessibility";
-import AdminContactsPage from "@/pages/AdminContactsPage";
+import Products from "@/pages/Products";
 import CommercialBuildings from "@/pages/CommercialBuildings";
 import MetalGarages from "@/pages/MetalGarages";
 import AgriculturalBarns from "@/pages/AgriculturalBarns";
 import Carports from "@/pages/Carports";
-import NotFoundPage from "@/pages/not-found";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import Accessibility from "@/pages/Accessibility";
+import TermsOfService from "@/pages/TermsOfService";
+import NotFound from "@/pages/not-found";
 import BackToTop from "@/components/BackToTop";
-import { lazy } from "react";
+import { Toaster } from "@/components/ui/toaster";
 
 function App() {
   return (
@@ -36,15 +33,15 @@ function App() {
           <Route path="/agricultural-barns" component={AgriculturalBarns} />
           <Route path="/carports" component={Carports} />
           <Route path="/contact" component={ContactPage} />
-          <Route path="/privacy" component={PrivacyPolicy} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/accessibility" component={Accessibility} />
-          <Route path="/configurator" component={ConfiguratorPage} />
-          <Route path="/admin/contacts" component={AdminContactsPage} />
-          <Route component={NotFoundPage} />
+          <Route path="/terms" component={TermsOfService} />
+          <Route component={NotFound} />
         </Switch>
       </main>
       <Footer />
       <BackToTop />
+      <Toaster />
     </div>
   );
 }

@@ -14,7 +14,7 @@ const Carports = () => {
       <Helmet>
         <title>Metal Carports Florida | Steel Carport Kits | Mission Metal Buildings</title>
         <meta name="description" content="Custom metal carports in Florida. Hurricane-resistant steel carports for vehicle protection. Open-sided designs with quick installation. Free quotes." />
-        <meta name="keywords" content="metal carports Florida, steel carports, carport kits, vehicle protection, hurricane resistant carports, open carports, RV carports Florida" />
+        <meta name="keywords" content="metal carports Florida, steel carports, carport kits, vehicle protection, hurricane resistant carports, open carports, RV carports Florida, affordable vehicle protection, UV protection carports, sun shade structures, car covers Florida, boat carports, multi-vehicle carports, quick install carports, galvanized carports, wind rated carports, open-sided buildings, cost effective vehicle protection" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Metal Carports Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Protect your vehicles with custom metal carports designed for Florida weather." />
@@ -23,24 +23,61 @@ const Carports = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="bg-primary-900 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
-              Metal Carports for Florida Vehicle Protection
+      <section className="relative bg-primary-900 text-white py-20 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <div 
+            className="h-full bg-cover bg-center"
+            style={{ backgroundImage: "url('/assets/images/buildings/categorized/carports/C1.webp')" }}
+          ></div>
+          <div className="absolute inset-0 bg-primary-900/75"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+              Affordable <span className="text-accent">Metal Carports</span> Built for Florida
             </h1>
-            <p className="text-xl mb-8">
-              Affordable steel carports designed for Florida's climate. Open-sided protection from sun, rain, and storms with quick installation and lasting durability.
+            <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
+              Beat the Florida heat and protect your vehicles from intense UV rays, hail, and storms. Our open-sided steel carports provide essential coverage at the most affordable price point. Perfect for cars, RVs, boats, and equipment.
             </p>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Design Your Carport
-              </Button>
-            </a>
+            
+            {/* Primary CTAs */}
+            <div className="flex flex-col md:flex-row gap-6 justify-center items-center mb-8">
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-xl px-10 py-6 rounded-lg shadow-xl">
+                  🏠 Design Your Carport Today
+                </Button>
+              </a>
+              
+              <div className="text-center bg-white/10 rounded-lg p-4">
+                <a href="tel:+13219775059" className="block">
+                  <div className="text-3xl font-black text-accent">(321) 977-5059</div>
+                  <div className="text-lg">Get Carport Pricing Now</div>
+                </a>
+              </div>
+            </div>
+            
+            {/* Carport Benefits */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <div className="bg-accent rounded-lg p-3">
+                <strong>Most Affordable</strong><br/>Vehicle Protection
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Quick Install</strong><br/>1-2 Days
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Open Access</strong><br/>Any Direction
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>UV Protection</strong><br/>Cool Vehicles
+              </div>
+            </div>
           </div>
         </div>
       </section>

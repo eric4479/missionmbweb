@@ -29,10 +29,10 @@ const Home = () => {
           content="metal buildings Florida, metal barns, garages, custom metal structures, hurricane resistant buildings"
         />
       </Helmet>
-      
+
       <HeroBanner />
-      <FeaturedBuildings />
       <Benefits />
+      <FeaturedBuildings />
       <ProcessSteps />
       <Gallery />
       <Testimonials />

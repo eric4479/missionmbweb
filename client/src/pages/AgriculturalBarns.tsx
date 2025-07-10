@@ -14,7 +14,7 @@ const AgriculturalBarns = () => {
       <Helmet>
         <title>Agricultural Metal Barns Florida | Farm Buildings | Mission Metal Buildings</title>
         <meta name="description" content="Custom agricultural metal barns for Florida farms. Livestock housing, equipment storage, hay barns. Hurricane-resistant construction for farming operations." />
-        <meta name="keywords" content="agricultural barns Florida, farm buildings, livestock barns, equipment storage barns, hay storage, horse barns, cattle barns, Florida farm construction" />
+        <meta name="keywords" content="agricultural barns Florida, farm buildings, livestock barns, equipment storage barns, hay storage, horse barns, cattle barns, Florida farm construction, poultry buildings, dairy barns, riding arenas, tractor storage, feed storage buildings, Florida agriculture buildings, ranch buildings, farming structures, livestock shelters, farm equipment protection, clear span barns, ventilated barns Florida, livestock-safe construction" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Agricultural Metal Barns Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Custom agricultural barns designed for Florida farming operations and livestock." />
@@ -23,24 +23,61 @@ const AgriculturalBarns = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="bg-primary-900 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
-              Agricultural Metal Barns for Florida Farms
+      <section className="relative bg-primary-900 text-white py-20 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <div 
+            className="h-full bg-cover bg-center"
+            style={{ backgroundImage: "url('/assets/images/buildings/categorized/barns/B1.webp')" }}
+          ></div>
+          <div className="absolute inset-0 bg-primary-900/75"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+              Florida's Premier <span className="text-accent">Agricultural Metal Barns</span>
             </h1>
-            <p className="text-xl mb-8">
-              Custom steel agricultural buildings designed for Florida's farming and ranching operations. Protect livestock, equipment, and feed with durable, hurricane-resistant construction.
+            <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
+              Protect your livestock, equipment, and feed with storm-resistant steel barns designed for Florida's agriculture industry. From cattle barns to horse stables, equipment storage to hay preservation - engineered for farming success.
             </p>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Design Your Agricultural Barn
-              </Button>
-            </a>
+            
+            {/* Primary CTAs */}
+            <div className="flex flex-col md:flex-row gap-6 justify-center items-center mb-8">
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-xl px-10 py-6 rounded-lg shadow-xl">
+                  🚜 Design Your Farm Building
+                </Button>
+              </a>
+              
+              <div className="text-center bg-white/10 rounded-lg p-4">
+                <a href="tel:+13219775059" className="block">
+                  <div className="text-3xl font-black text-accent">(321) 977-5059</div>
+                  <div className="text-lg">Agricultural Building Expert</div>
+                </a>
+              </div>
+            </div>
+            
+            {/* Farm-Specific Benefits */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <div className="bg-accent rounded-lg p-3">
+                <strong>Livestock Safe</strong><br/>Rounded Corners
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Natural Ventilation</strong><br/>Florida Climate
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Clear Span</strong><br/>Large Equipment
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Storm Resistant</strong><br/>Asset Protection
+              </div>
+            </div>
           </div>
         </div>
       </section>

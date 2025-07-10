@@ -14,7 +14,7 @@ const MetalGarages = () => {
       <Helmet>
         <title>Metal Garages Florida | Steel Garage Buildings | Mission Metal Buildings</title>
         <meta name="description" content="Custom metal garages in Florida. Hurricane-resistant steel garage buildings for vehicle protection, storage, and workshops. Free quotes available." />
-        <meta name="keywords" content="metal garages Florida, steel garages, car garage buildings, vehicle storage buildings, hurricane resistant garages, custom garage construction Florida" />
+        <meta name="keywords" content="metal garages Florida, steel garages, car garage buildings, vehicle storage buildings, hurricane resistant garages, custom garage construction Florida, RV garages, boat storage buildings, Category 5 hurricane garages, galvanized steel garages, multi-car garages, workshop buildings, equipment storage Florida, fire resistant garages, UV protection garages, metal building kits Florida, garage installation Florida, vehicle protection buildings" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Metal Garages Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Protect your vehicles with custom metal garages designed for Florida's climate." />
@@ -23,24 +23,61 @@ const MetalGarages = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="bg-primary-900 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
-              Metal Garages for Florida Vehicle Protection
+      <section className="relative bg-primary-900 text-white py-20 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <div 
+            className="h-full bg-cover bg-center"
+            style={{ backgroundImage: "url('/assets/images/buildings/categorized/garages/G1.webp')" }}
+          ></div>
+          <div className="absolute inset-0 bg-primary-900/75"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+              Protect Your Investment with <span className="text-accent">Hurricane-Rated Metal Garages</span>
             </h1>
-            <p className="text-xl mb-8">
-              Custom steel garages designed to protect your vehicles from Florida's harsh weather. Hurricane-resistant construction with superior durability and value.
+            <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed">
+              Stop worrying about Florida storms! Our Category 5 hurricane-resistant steel garages protect cars, boats, RVs, and equipment from hail, wind, and UV damage. Engineered for Florida's climate with galvanized steel construction.
             </p>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Design Your Metal Garage
-              </Button>
-            </a>
+            
+            {/* Primary CTAs */}
+            <div className="flex flex-col md:flex-row gap-6 justify-center items-center mb-8">
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-xl px-10 py-6 rounded-lg shadow-xl">
+                  🚗 Design Your Metal Garage Now
+                </Button>
+              </a>
+              
+              <div className="text-center bg-white/10 rounded-lg p-4">
+                <a href="tel:+13219775059" className="block">
+                  <div className="text-3xl font-black text-accent">(321) 977-5059</div>
+                  <div className="text-lg">Free Garage Quote Today</div>
+                </a>
+              </div>
+            </div>
+            
+            {/* Key Benefits */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <div className="bg-accent rounded-lg p-3">
+                <strong>Category 5</strong><br/>Hurricane Rated
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>UV Protection</strong><br/>Galvanized Steel
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Quick Install</strong><br/>2-3 Days
+              </div>
+              <div className="bg-white/10 rounded-lg p-3">
+                <strong>Lower Insurance</strong><br/>Fire Resistant
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -11,30 +11,78 @@ const ContactPage = () => {
   return (
     <>
       <Helmet>
-        <title>Contact Mission Metal Buildings - Get Your Free Quote Today</title>
-        <meta name="description" content="Contact Mission Metal Buildings for custom metal structures in Florida. Call (321) 977-5059 or use our 3D Designer for instant quotes." />
-        <meta name="keywords" content="contact metal buildings Florida, free quote, custom metal buildings, Florida contractor" />
+        <title>Contact Mission Metal Buildings Florida | Free Quote (321) 977-5059 | 3D Designer</title>
+        <meta name="description" content="Get your FREE metal building quote today! Call (321) 977-5059 for expert consultation or use our 3D Designer for instant pricing. Licensed Florida contractor serving statewide." />
+        <meta name="keywords" content="contact metal buildings Florida, free quote metal building, Florida metal building contractor, (321) 977-5059, custom steel buildings Florida, metal building consultation, hurricane resistant buildings Florida, commercial metal buildings quote, agricultural barn quote, metal garage quote, carport quote Florida, 3D building designer, instant metal building pricing, licensed Florida contractor, Tampa metal buildings, Orlando steel buildings, Jacksonville metal structures" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Contact Mission Metal Buildings Florida | Free Quote" />
+        <meta property="og:description" content="Get your FREE metal building quote today! Expert consultation and 3D design tools available." />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="/assets/images/buildings/categorized/commercial/M2.webp" />
+        <link rel="canonical" href="https://missionmb.com/contact" />
+        <meta name="geo.region" content="US-FL" />
+        <meta name="geo.placename" content="Florida" />
+        <meta name="contact" content="(321) 977-5059" />
+        <meta name="email" content="info@missionmb.com" />
       </Helmet>
 
       {/* Hero Section */}
-      <section id="contact" className="bg-primary-900 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
-              Get Your Free Quote Today
+      <section id="contact" className="relative bg-primary-900 text-white py-20 overflow-hidden">
+        {/* Background with building silhouette */}
+        <div className="absolute inset-0 opacity-20">
+          <div 
+            className="h-full bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M2.webp')" }}
+          ></div>
+          <div className="absolute inset-0 bg-primary-900/80"></div>
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+              Ready to Build? <span className="text-accent">Get Your FREE Quote</span> in Minutes!
             </h1>
-            <p className="text-xl mb-8">
-              Ready to start your metal building project? Contact us for a free consultation and personalized quote.
+            <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">
+              Join thousands of satisfied Florida customers. Professional consultation, expert installation, hurricane-resistant construction. Start with our instant 3D designer or call now!
             </p>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Try Our 3D Designer
-              </Button>
-            </a>
+            
+            {/* Primary Contact CTAs */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+              <div className="bg-accent rounded-lg p-8 shadow-2xl transform hover:scale-105 transition-all duration-200">
+                <h3 className="font-bold text-2xl mb-3">🚀 Instant Design & Quote</h3>
+                <a 
+                  href="https://design.missionmb.com/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block"
+                >
+                  <Button size="lg" className="bg-white text-accent hover:bg-gray-100 text-lg px-8 py-4 font-bold">
+                    Launch 3D Designer
+                  </Button>
+                </a>
+              </div>
+              
+              <div className="bg-white text-primary-900 rounded-lg p-8 shadow-2xl transform hover:scale-105 transition-all duration-200">
+                <h3 className="font-bold text-2xl mb-3">📞 Speak with an Expert</h3>
+                <a href="tel:+13219775059" className="block">
+                  <div className="text-4xl font-black text-accent mb-2">(321) 977-5059</div>
+                  <div className="text-lg font-semibold">Call Now - Free Consultation</div>
+                </a>
+              </div>
+              
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-8 border-2 border-white/30 transform hover:scale-105 transition-all duration-200">
+                <h3 className="font-bold text-2xl mb-3">📧 Email for Quote</h3>
+                <a href="mailto:info@missionmb.com" className="block">
+                  <div className="text-2xl font-bold text-accent mb-2">info@missionmb.com</div>
+                  <div className="text-lg">Quick Response Guaranteed</div>
+                </a>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <p className="text-lg mb-4">⭐ Trusted by 5,000+ Florida customers | A+ BBB Rating | Licensed & Insured</p>
+              <p className="text-accent font-bold text-xl">Get your quote in under 24 hours!</p>
+            </div>
           </div>
         </div>
       </section>
