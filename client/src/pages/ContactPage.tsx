@@ -1,18 +1,165 @@
 import { Helmet } from "react-helmet";
-import ContactForm from "@/components/ContactForm";
+import { Button } from "@/components/ui/button";
+import { Clock, Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { useEffect } from "react";
 
 const ContactPage = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   return (
     <>
       <Helmet>
-        <title>Contact Us | Mission Metal Buildings</title>
-        <meta 
-          name="description" 
-          content="Contact Mission Metal Buildings for a free quote on metal barns, garages, and custom metal buildings throughout Florida."
-        />
+        <title>Contact Mission Metal Buildings - Get Your Free Quote Today</title>
+        <meta name="description" content="Contact Mission Metal Buildings for custom metal structures in Florida. Call (321) 977-5059 or use our 3D Designer for instant quotes." />
+        <meta name="keywords" content="contact metal buildings Florida, free quote, custom metal buildings, Florida contractor" />
       </Helmet>
-      
-      <ContactForm />
+
+      {/* Hero Section */}
+      <section id="contact" className="bg-primary-900 text-white py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
+              Get Your Free Quote Today
+            </h1>
+            <p className="text-xl mb-8">
+              Ready to start your metal building project? Contact us for a free consultation and personalized quote.
+            </p>
+            <a 
+              href="https://design.missionmb.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                Try Our 3D Designer
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Methods */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Phone className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Call Us</h3>
+              <p className="text-gray-700 mb-2">(321) 977-5059</p>
+              <a href="tel:+13219775059" className="text-accent hover:underline">Call Now</a>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Mail className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Email Us</h3>
+              <p className="text-gray-700 mb-2">info@missionmb.com</p>
+              <a href="mailto:info@missionmb.com" className="text-accent hover:underline">Send Email</a>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Clock className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Business Hours</h3>
+              <p className="text-gray-700">Monday - Friday</p>
+              <p className="text-gray-700">8:00 AM - 5:00 PM</p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <MapPin className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Service Areas</h3>
+              <p className="text-gray-700">Throughout Florida</p>
+              <p className="text-gray-700 text-sm">Titusville, Orlando, Cocoa, Daytona, Ocala, Tampa</p>
+            </div>
+          </div>
+
+          {/* 3D Designer CTA */}
+          <div className="bg-neutral-100 rounded-lg p-8 mb-16">
+            <div className="text-center">
+              <h2 className="font-heading font-bold text-3xl mb-4 text-primary-900">
+                Design & Quote in Real-Time
+              </h2>
+              <p className="text-lg mb-6 max-w-2xl mx-auto">
+                Use our interactive 3D Designer to create your perfect building and get an instant price quote. 
+                No waiting, no hassle - design and price your building in minutes.
+              </p>
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                  Launch 3D Designer
+                </Button>
+              </a>
+            </div>
+          </div>
+
+          {/* Why Choose Us */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <h3 className="font-heading font-bold text-xl mb-3 text-primary-900">Free Consultation</h3>
+              <p className="text-gray-700">
+                No obligation consultation to discuss your project needs and requirements.
+              </p>
+            </div>
+            <div className="text-center">
+              <h3 className="font-heading font-bold text-xl mb-3 text-primary-900">Florida Experts</h3>
+              <p className="text-gray-700">
+                Local expertise in Florida building codes, weather requirements, and permits.
+              </p>
+            </div>
+            <div className="text-center">
+              <h3 className="font-heading font-bold text-xl mb-3 text-primary-900">Fast Response</h3>
+              <p className="text-gray-700">
+                Quick turnaround on quotes and project timelines to get you building faster.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Media */}
+      <section className="py-16 bg-neutral-50">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-heading font-bold text-3xl mb-8 text-primary-900">
+            Follow Us on Social Media
+          </h2>
+          <div className="flex justify-center space-x-6">
+            <a 
+              href="https://www.facebook.com/MissionMB" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"
+            >
+              <Facebook className="h-6 w-6" />
+            </a>
+            <a 
+              href="https://www.instagram.com/MissionMB" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"
+            >
+              <Instagram className="h-6 w-6" />
+            </a>
+            <a 
+              href="https://www.linkedin.com/company/MissionMB" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"
+            >
+              <Linkedin className="h-6 w-6" />
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 };

@@ -29,11 +29,15 @@ const HeroBanner = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-            <Link href="/contact">
+            <a 
+              href="https://design.missionmb.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg">
-                Get Your Free Quote
+                Try 3D Designer
               </Button>
-            </Link>
+            </a>
             <Button 
               variant="outline" 
               size="lg" 

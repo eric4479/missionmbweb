@@ -1,112 +1,166 @@
 import { Helmet } from "react-helmet";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
-
-const productCategories = [
-  {
-    title: "Metal Barns",
-    description: "Our metal barns offer durability and versatility for agricultural, storage, or workshop needs. Customizable with various door options, windows, and interior configurations.",
-    features: ["Clear span design for maximum usable space", "Multiple roof styles available", "Heavy-duty steel framing", "Engineered to withstand Florida's weather"],
-    image: "/assets/images/buildings/categorized/barns/B1.webp",
-    imageAlt: "Metal barn with spacious interior"
-  },
-  {
-    title: "Multi-Bay Garages",
-    description: "Perfect for vehicle storage, workshops, or creating the ultimate man cave. Our multi-bay garages can be customized to fit your specific needs with various bay configurations.",
-    features: ["Multiple bay options (2, 3, or 4+)", "Optional lean-tos or porches", "Variety of door styles and sizes", "Customizable interior layouts"],
-    image: "/assets/images/buildings/categorized/garages/G3.webp",
-    imageAlt: "Multi-bay metal garage"
-  },
-  {
-    title: "Commercial Buildings",
-    description: "Our commercial metal buildings are ideal for businesses that need durable, low-maintenance structures. Perfect for warehouses, retail spaces, offices, and more.",
-    features: ["Clear span designs up to 100'", "Insulation options for energy efficiency", "Custom storefronts available", "Engineered to meet commercial building codes"],
-    image: "/assets/images/buildings/categorized/commercial/M2.webp",
-    imageAlt: "Commercial metal building"
-  },
-  {
-    title: "Storage Buildings",
-    description: "Our metal storage buildings provide secure, weather-resistant storage solutions for equipment, inventory, vehicles, or personal belongings.",
-    features: ["Various size options from small to extra-large", "Roll-up or slide doors", "Optional climate control preparation", "Secure design with quality hardware"],
-    image: "/assets/images/buildings/categorized/barns/B5.webp",
-    imageAlt: "Metal storage building"
-  },
-  {
-    title: "Custom Designs",
-    description: "Have a unique vision? We specialize in custom metal buildings designed to your exact specifications and requirements.",
-    features: ["Completely customizable dimensions", "Mixed-use configurations", "Special features and add-ons", "Engineered drawings included"],
-    image: "/assets/images/buildings/categorized/commercial/M3.webp",
-    imageAlt: "Custom metal building"
-  }
-];
+import { useEffect } from "react";
 
 const Products = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const productCategories = [
+    {
+      title: "Commercial Buildings",
+      description: "Durable metal buildings perfect for retail spaces, warehouses, offices, and industrial applications.",
+      features: ["Clear span construction", "Energy efficient", "Quick installation", "Customizable layouts"],
+      image: "/assets/images/buildings/categorized/commercial/M2.webp"
+    },
+    {
+      title: "Metal Garages",
+      description: "Protect your vehicles and equipment with our sturdy metal garages designed for Florida weather.",
+      features: ["Hurricane resistant", "Multiple bay options", "Insulation available", "Various door styles"],
+      image: "/assets/images/buildings/categorized/garages/G1.webp"
+    },
+    {
+      title: "Agricultural Barns",
+      description: "Spacious barns ideal for livestock, equipment storage, and agricultural operations.",
+      features: ["Ventilation systems", "Large door openings", "Livestock-friendly design", "Hay storage options"],
+      image: "/assets/images/buildings/categorized/barns/B1.webp"
+    },
+    {
+      title: "Carports",
+      description: "Open-sided structures providing excellent vehicle protection while maintaining easy access.",
+      features: ["Cost effective", "Quick assembly", "Multiple vehicle capacity", "Add-on options"],
+      image: "/assets/images/buildings/categorized/carports/C1.webp"
+    }
+  ];
+
   return (
     <>
       <Helmet>
-        <title>Metal Building Products | Mission Metal Buildings</title>
-        <meta 
-          name="description" 
-          content="Explore our range of high-quality metal buildings including barns, garages, commercial structures, and custom designs for Florida's unique climate."
-        />
+        <title>Metal Building Products - Mission Metal Buildings Florida</title>
+        <meta name="description" content="Explore our comprehensive range of metal building products including commercial buildings, garages, barns, and carports. Built for Florida's climate." />
+        <meta name="keywords" content="metal buildings, commercial buildings, garages, barns, carports, Florida metal structures" />
       </Helmet>
-      
-      <div className="py-8">
+
+      {/* Hero Section */}
+      <section className="bg-primary-900 text-white py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 gap-16">
-            {productCategories.map((category, index) => (
-              <Card key={index} className="overflow-hidden shadow-lg">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-                  <div className={`${index % 2 === 1 ? "md:order-2" : ""} h-64 md:h-auto`}>
-                    <img 
-                      src={category.image} 
-                      alt={category.imageAlt}
-                      className="w-full h-full object-cover" 
-                    />
-                  </div>
-                  <CardContent className="p-8">
-                    <h2 className="font-heading font-bold text-2xl text-primary mb-4">
-                      {category.title}
-                    </h2>
-                    <p className="text-neutral-700 mb-6">
-                      {category.description}
-                    </p>
-                    <div className="mb-6">
-                      <h3 className="font-medium text-primary mb-2">Key Features:</h3>
-                      <ul className="list-disc pl-5 space-y-1">
-                        {category.features.map((feature, i) => (
-                          <li key={i} className="text-neutral-700">{feature}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <a href="/contact#contact">
-                      <Button className="bg-primary hover:bg-primary/90 flex items-center">
-                        Request a Quote <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </a>
-                  </CardContent>
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
+              Premium Metal Building Products
+            </h1>
+            <p className="text-xl mb-8">
+              Discover our comprehensive range of metal structures designed specifically for Florida's unique climate and requirements.
+            </p>
+            <a 
+              href="https://design.missionmb.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
+                Design Your Building
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Categories */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {productCategories.map((product, index) => (
+              <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div 
+                  className="h-64 bg-cover bg-center"
+                  style={{ backgroundImage: `url('${product.image}')` }}
+                ></div>
+                <div className="p-6">
+                  <h3 className="font-heading font-bold text-2xl mb-3 text-primary-900">
+                    {product.title}
+                  </h3>
+                  <p className="text-gray-700 mb-4">
+                    {product.description}
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 mb-6">
+                    {product.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="text-gray-600">{feature}</li>
+                    ))}
+                  </ul>
+                  <Link href={`/gallery?filter=${product.title.split(' ')[0]}`}>
+                    <Button variant="outline" className="text-primary-900 border-primary-900 hover:bg-primary-900 hover:text-white">
+                      View Examples
+                    </Button>
+                  </Link>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
-          
-          <div className="mt-16 text-center">
-            <h2 className="font-heading font-bold text-3xl text-primary mb-4">
-              Need Something Special?
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-16 bg-neutral-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4 text-primary-900">
+              Why Choose Our Metal Buildings?
             </h2>
-            <p className="text-lg text-neutral-700 max-w-3xl mx-auto mb-8">
-              We specialize in custom metal building solutions. Contact us to discuss your unique requirements and get a personalized quote.
+            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+              Every building is engineered to meet Florida's specific requirements
             </p>
-            <Link href="/contact">
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">🌀</span>
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Hurricane Resistant</h3>
+              <p className="text-gray-700">Built to withstand Florida's severe weather conditions</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">⚡</span>
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Quick Installation</h3>
+              <p className="text-gray-700">Faster construction compared to traditional buildings</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-white font-bold text-2xl">💰</span>
+              </div>
+              <h3 className="font-heading font-bold text-xl mb-2">Cost Effective</h3>
+              <p className="text-gray-700">Lower cost per square foot than conventional construction</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-primary-900 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4">
+            Ready to Get Started?
+          </h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto">
+            Contact us today for a free consultation and quote on your metal building project.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="tel:+13219775059">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Contact Us For A Custom Quote
+                Call (321) 977-5059
+              </Button>
+            </a>
+            <Link href="/contact">
+              <Button variant="outline" size="lg" className="bg-white hover:bg-neutral-200 text-primary-900">
+                Request Quote
               </Button>
             </Link>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };

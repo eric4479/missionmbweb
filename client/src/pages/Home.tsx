@@ -10,7 +10,6 @@ import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import AboutUs from "@/components/AboutUs";
 import CTASection from "@/components/CTASection";
-import ContactForm from "@/components/ContactForm";
 
 const Home = () => {
   useEffect(() => {
@@ -40,7 +39,6 @@ const Home = () => {
       <FAQ />
       <AboutUs />
       <CTASection />
-      <ContactForm />
     </>
   );
 };

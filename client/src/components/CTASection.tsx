@@ -16,7 +16,7 @@ const CTASection = () => {
               style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M2.webp')" }}
               aria-hidden="true"
             ></div>
-            
+
             {/* CTA Content */}
             <div className="p-8 lg:p-12 bg-white">
               <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4 text-primary-900">
@@ -25,7 +25,7 @@ const CTASection = () => {
               <p className="text-lg mb-6 text-black font-medium">
                 Use our interactive 3D Designer to visualize and customize your metal building. Then contact us at (321) 977-5059 or info@missionmb.com for a free quote.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a 
                   href="https://design.missionmb.com/" 
@@ -36,11 +36,6 @@ const CTASection = () => {
                     Try 3D Designer
                   </Button>
                 </a>
-                <Link href="/contact">
-                  <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white w-full sm:w-auto">
-                    Get Your Free Quote
-                  </Button>
-                </Link>
               </div>
             </div>
           </div>
