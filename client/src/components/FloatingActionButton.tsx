@@ -59,7 +59,7 @@ const FloatingActionButton = () => {
                   </span>
                   <Button
                     size="sm"
-                    className={`${action.color} text-white shadow-lg w-12 h-12 rounded-full p-0`}
+                    className={`${action.color} text-white shadow-xl w-12 h-12 rounded-full p-0 font-bold border-2 border-white`}
                   >
                     <action.icon className="h-5 w-5" />
                   </Button>
@@ -75,7 +75,7 @@ const FloatingActionButton = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={toggleMenu}
-        className="bg-primary hover:bg-primary/90 text-white shadow-lg w-14 h-14 rounded-full flex items-center justify-center"
+        className="bg-primary hover:bg-primary/90 text-white shadow-xl w-14 h-14 rounded-full flex items-center justify-center border-2 border-white font-bold"
       >
         <motion.div
           animate={{ rotate: isOpen ? 45 : 0 }}

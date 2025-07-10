@@ -59,8 +59,8 @@ const FAQPage = () => {
                   </Button>
                 </a>
                 <a href="/contact#contact">
-                  <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 w-full sm:w-auto">
-                    Contact Us
+                  <Button variant="outline" className="border-primary-900 bg-white text-primary-900 hover:bg-primary-900 hover:text-white w-full sm:w-auto font-bold shadow-lg">
+                    📞 Contact Us
                   </Button>
                 </a>
               </div>

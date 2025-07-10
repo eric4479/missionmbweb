@@ -32,8 +32,8 @@ const CTASection = () => {
                   target="_blank" 
                   rel="noopener noreferrer"
                 >
-                  <Button className="bg-accent hover:bg-accent/90 text-white w-full sm:w-auto">
-                    Try 3D Designer
+                  <Button className="bg-accent hover:bg-accent/90 text-white w-full sm:w-auto font-semibold shadow-lg">
+                    🎨 Try 3D Designer
                   </Button>
                 </a>
               </div>

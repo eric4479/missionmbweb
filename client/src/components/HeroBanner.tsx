@@ -45,7 +45,7 @@ const HeroBanner = () => {
             <Button 
               variant="outline" 
               size="lg" 
-              className="w-full sm:w-auto bg-white hover:bg-gray-50 text-primary text-base md:text-lg border-2 border-white shadow-lg font-semibold"
+              className="w-full sm:w-auto bg-white hover:bg-gray-100 text-primary-900 text-base md:text-lg border-2 border-white shadow-xl font-bold"
               onClick={() => scrollToSection('services')}
             >
               View Buildings

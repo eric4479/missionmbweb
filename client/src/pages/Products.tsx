@@ -99,8 +99,8 @@ const Products = () => {
                   </ul>
                   <div className="flex gap-2">
                     <Link href={`/gallery?filter=${product.title.split(' ')[0]}`}>
-                      <Button variant="outline" size="sm" className="text-primary-900 border-primary-900 hover:bg-primary-900 hover:text-white">
-                        Gallery
+                      <Button variant="outline" size="sm" className="bg-white text-primary-900 border-primary-900 hover:bg-primary-900 hover:text-white font-bold shadow-md">
+                        🖼️ Gallery
                       </Button>
                     </Link>
                     <Link href={

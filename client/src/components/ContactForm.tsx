@@ -294,9 +294,9 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-accent hover:bg-accent/90 text-white font-semibold"
+                  className="w-full bg-accent hover:bg-accent/90 text-white font-bold shadow-lg"
                 >
-                  Submit Inquiry
+                  📧 Submit Inquiry
                 </Button>
               </form>
             </Form>
@@ -349,8 +349,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 rel="noopener noreferrer"
                 className="inline-block"
               >
-                <Button className="bg-white text-accent hover:bg-neutral-100">
-                  Launch 3D Designer
+                <Button className="bg-white text-accent hover:bg-neutral-100 font-bold shadow-lg">
+                  🎨 Launch 3D Designer
                 </Button>
               </a>
             </div>
