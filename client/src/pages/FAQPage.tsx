@@ -8,8 +8,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { faqItems } from "@/lib/constants";
+import { useEffect } from "react";
 
 const FAQPage = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   return (
     <>
       <Helmet>

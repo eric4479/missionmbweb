@@ -46,6 +46,11 @@ const Navbar = () => {
                       ? "text-accent"
                       : "text-white hover:text-accent-foreground"
                   }`}
+                  onClick={() => {
+                    if (link.href === "/") {
+                      setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+                    }
+                  }}
                 >
                   {link.label}
                 </div>

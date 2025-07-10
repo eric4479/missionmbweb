@@ -23,18 +23,25 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
         >
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <div
-                  className={`font-medium py-2 px-3 rounded cursor-pointer ${
-                    location === link.href
-                      ? "bg-primary-700 text-accent"
-                      : "text-white hover:bg-primary-700"
-                  }`}
-                  onClick={onClose}
-                >
-                  {link.label}
-                </div>
-              </Link>
+              <li key={link.href}>
+                <Link href={link.href}>
+                  <div
+                    className={`block px-3 py-2 rounded-md text-base font-medium transition-colors cursor-pointer ${
+                      location === link.href
+                        ? "text-accent bg-primary-darker"
+                        : "text-white hover:text-accent-foreground hover:bg-primary-darker"
+                    }`}
+                    onClick={() => {
+                      onClose();
+                      if (link.href === "/") {
+                        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+                      }
+                    }}
+                  >
+                    {link.label}
+                  </div>
+                </Link>
+              </li>
             ))}
             <a href="/contact#contact">
               <Button

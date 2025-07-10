@@ -16,8 +16,9 @@ const groupedImages = categories.slice(1).reduce((acc, category) => {
 const GalleryPage = () => {
   const [filter, setFilter] = useState("All");
   
-  // Handle URL parameters for filtering
+  // Handle URL parameters for filtering and scroll to top
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     const urlParams = new URLSearchParams(window.location.search);
     const filterParam = urlParams.get('filter');
     if (filterParam && categories.includes(filterParam)) {

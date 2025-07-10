@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet";
+import { useEffect } from "react";
 import HeroBanner from "@/components/HeroBanner";
 import FeaturedBuildings from "@/components/FeaturedBuildings";
 import Benefits from "@/components/Benefits";
@@ -12,6 +13,10 @@ import CTASection from "@/components/CTASection";
 import ContactForm from "@/components/ContactForm";
 
 const Home = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   return (
     <>
       <Helmet>
