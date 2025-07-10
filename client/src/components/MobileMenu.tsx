@@ -57,7 +57,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           animate="open"
           exit="closed"
           variants={menuVariants}
-          className="md:hidden overflow-hidden pb-6 bg-primary border-t border-primary-darker/30"
+          className="md:hidden overflow-hidden pb-4 bg-primary border-t border-primary-darker/30"
         >
           <motion.div className="flex flex-col space-y-1 pt-4">
             {navLinks.map((link) => (
@@ -69,10 +69,10 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
               >
                 <Link href={link.href}>
                   <div
-                    className={`block px-4 py-4 rounded-lg text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation ${
+                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 cursor-pointer ${
                       location === link.href
                         ? "text-accent bg-primary-darker/50 border-l-4 border-accent"
-                        : "text-white hover:text-accent-foreground hover:bg-primary-darker/30 active:bg-primary-darker/50"
+                        : "text-white hover:text-accent-foreground hover:bg-primary-darker/30"
                     }`}
                     onClick={() => {
                       onClose();
@@ -86,7 +86,8 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 </Link>
               </motion.div>
             ))}
-            
+
+            {/* Smooth scroll sections for homepage */}
             {isHomePage && (
               <motion.div 
                 variants={itemVariants}
@@ -99,7 +100,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                     variants={itemVariants}
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.98 }}
-                    className="block w-full text-left px-4 py-4 rounded-lg text-base font-medium text-white hover:text-accent-foreground hover:bg-primary-darker/30 active:bg-primary-darker/50 transition-all duration-300 touch-manipulation"
+                    className="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-white hover:text-accent-foreground hover:bg-primary-darker/30 transition-all duration-300"
                     onClick={() => {
                       scrollToSection(link.href.substring(1));
                       onClose();
@@ -110,7 +111,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 ))}
               </motion.div>
             )}
-            
+
             <motion.div 
               variants={itemVariants}
               className="space-y-3 pt-4 border-t border-primary-darker/30 mt-4"

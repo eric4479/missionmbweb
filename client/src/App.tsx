@@ -1,5 +1,13 @@
+import React from "react";
+import { Route, Switch } from "wouter";
+import { Toaster } from "@/components/ui/toaster";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { queryClient } from "@/lib/queryClient";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 
-import { Switch, Route } from "wouter";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import ConfiguratorPage from "@/pages/ConfiguratorPage";
@@ -10,9 +18,6 @@ import ContactPage from "@/pages/ContactPage";
 import AdminContactsPage from "@/pages/AdminContactsPage";
 
 import NotFound from "@/pages/not-found";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Accessibility from "@/pages/Accessibility";
 import { lazy } from "react";
