@@ -20,30 +20,32 @@ const MetalGaragesPage = () => {
         <link rel="canonical" href="/metal-garages" />
       </Helmet>
 
-      {/* Hero Section */}
-      <section className="relative bg-primary-900 text-white py-16">
-        {/* Background Image */}
+      {/* Hero Section - Mobile Optimized */}
+      <section className="relative bg-primary-900 text-white py-8 md:py-16">
+        {/* Enhanced Background with better contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/50 z-10"></div>
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-30" 
+          className="absolute inset-0 bg-cover bg-center" 
           style={{ backgroundImage: "url('/assets/images/buildings/categorized/garages/G1.webp')" }}
           aria-hidden="true"
         ></div>
         
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-20">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-6">
+            <h1 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-4 md:mb-6 leading-tight">
               Metal Garages & Vehicle Storage in Florida
             </h1>
-            <p className="text-xl mb-8">
+            <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 opacity-95">
               Hurricane-resistant steel garages designed to protect your vehicles, RVs, boats, and equipment from Florida's extreme weather conditions.
             </p>
             <a 
               href="https://design.missionmb.com/" 
               target="_blank" 
               rel="noopener noreferrer"
+              className="inline-block w-full sm:w-auto"
             >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Design Your Metal Garage
+              <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white shadow-lg">
+                🚗 Design Your Metal Garage
               </Button>
             </a>
           </div>

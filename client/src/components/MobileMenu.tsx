@@ -57,7 +57,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           animate="open"
           exit="closed"
           variants={menuVariants}
-          className="md:hidden overflow-hidden pb-4 bg-primary border-t border-primary-darker/30"
+          className="md:hidden overflow-hidden pb-4 bg-primary/95 backdrop-blur-sm border-t border-primary-darker/30 shadow-lg"
         >
           <motion.div className="flex flex-col space-y-1 pt-4">
             {navLinks.map((link) => (
@@ -101,19 +101,24 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 whileTap={{ scale: 0.98 }}
               >
                 <Button
-                  className="w-full bg-accent hover:bg-accent/90 text-white py-3 font-medium"
+                  className="w-full bg-accent hover:bg-accent/90 text-white py-3 font-medium shadow-lg"
                   onClick={onClose}
                 >
-                  Try 3D Designer
+                  🎨 Try 3D Designer
                 </Button>
               </motion.a>
               
               <motion.div 
                 variants={itemVariants}
-                className="text-center text-white text-sm pt-3 space-y-1"
+                className="text-center text-white text-sm pt-3 space-y-2"
               >
-                <p className="font-medium">(321) 977-5059</p>
-                <p className="opacity-80">info@missionmb.com</p>
+                <a href="tel:+13219775059" className="block font-medium text-accent hover:underline">
+                  📞 (321) 977-5059
+                </a>
+                <a href="mailto:info@missionmb.com" className="block opacity-80 hover:opacity-100">
+                  ✉️ info@missionmb.com
+                </a>
+                <p className="text-xs opacity-70">Mon-Fri 8AM-5PM</p>
               </motion.div>
             </motion.div>
           </motion.div>

@@ -10,49 +10,61 @@ const HeroBanner = () => {
 
   return (
     <section id="hero" className="relative bg-primary-900 text-white">
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black opacity-50 z-10"></div>
+      {/* Enhanced Overlay for better text readability */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40 z-10"></div>
       
-      {/* Background Image */}
+      {/* Background Image - Mobile optimized height */}
       <div 
-        className="h-[600px] bg-cover bg-center" 
+        className="h-[500px] md:h-[600px] bg-cover bg-center bg-no-repeat" 
         style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M3.webp')" }}
         aria-hidden="true"
       ></div>
       
-      {/* Content */}
+      {/* Content - Mobile first design */}
       <div className="container mx-auto px-4 absolute inset-0 z-20 flex items-center">
-        <div className="max-w-2xl">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl mb-4">
+        <div className="max-w-2xl w-full">
+          <h1 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-3 md:mb-4 leading-tight">
             Premium Metal Buildings Throughout Florida
           </h1>
-          <p className="text-lg md:text-xl mb-8">
+          <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 opacity-95">
             Experience quality, durability, and professional installation.
           </p>
           
-          <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
             <a 
               href="https://design.missionmb.com/" 
               target="_blank" 
               rel="noopener noreferrer"
               onClick={() => trackCustomEvent('click', 'CTA', '3D Designer - Hero')}
+              className="w-full sm:w-auto"
             >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg">
-                3D Designer
+              <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white text-base md:text-lg shadow-lg">
+                🎨 Try 3D Designer
               </Button>
             </a>
             <Button 
               variant="outline" 
               size="lg" 
-              className="bg-white hover:bg-neutral-200 text-primary text-lg"
+              className="w-full sm:w-auto bg-white/95 hover:bg-white text-primary text-base md:text-lg border-2 border-white shadow-lg"
               onClick={() => scrollToSection('services')}
             >
-              Explore Our Buildings
+              View Buildings
             </Button>
           </div>
           
-          {/* Scroll down indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          {/* Mobile contact info */}
+          <div className="mt-6 md:hidden">
+            <div className="flex items-center justify-center gap-4 text-sm bg-black/30 rounded-lg p-3 backdrop-blur-sm">
+              <a href="tel:+13219775059" className="text-accent font-semibold hover:underline">
+                📞 (321) 977-5059
+              </a>
+              <span className="text-white/60">|</span>
+              <span className="text-white/90">Free Quotes</span>
+            </div>
+          </div>
+          
+          {/* Scroll down indicator - desktop only */}
+          <div className="hidden md:block absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
             <Button
               variant="ghost"
               size="sm"

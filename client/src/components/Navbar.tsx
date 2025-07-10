@@ -31,9 +31,9 @@ const Navbar = () => {
       <link rel="preload" href="/assets/images/buildings/download.webp" as="image" />
       <link rel="dns-prefetch" href="https://design.missionmb.com" />
       
-      <header className="bg-primary sticky top-0 z-50 shadow-md" role="banner">
+      <header className="bg-primary/95 backdrop-blur-sm sticky top-0 z-50 shadow-lg" role="banner">
         <nav className="container mx-auto px-4" role="navigation" aria-label="Main navigation">
-          <div className="flex justify-between items-center py-4">
+          <div className="flex justify-between items-center py-3 md:py-4">
           {/* Logo area */}
           <div className="flex items-center space-x-2">
             <Link href="/">

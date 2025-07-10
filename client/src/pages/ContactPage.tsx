@@ -16,32 +16,41 @@ const ContactPage = () => {
         <meta name="keywords" content="contact metal buildings Florida, free quote, custom metal buildings, Florida contractor" />
       </Helmet>
 
-      {/* Hero Section */}
-      <section id="contact" className="relative bg-primary-900 text-white py-12">
-        {/* Background Image */}
+      {/* Hero Section - Mobile Optimized */}
+      <section id="contact" className="relative bg-primary-900 text-white py-8 md:py-12">
+        {/* Enhanced Background with better contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/50 z-10"></div>
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-30" 
+          className="absolute inset-0 bg-cover bg-center" 
           style={{ backgroundImage: "url('/assets/images/buildings/categorized/garages/G1.webp')" }}
           aria-hidden="true"
         ></div>
         
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-20">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
+            <h1 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl mb-3 md:mb-4 leading-tight">
               Get Your Free Quote Today
             </h1>
-            <p className="text-xl mb-6">
+            <p className="text-base md:text-lg lg:text-xl mb-6 opacity-95">
               Ready to start your metal building project? Contact us for a free consultation and personalized quote.
             </p>
-            <a 
-              href="https://design.missionmb.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
-                Try Our 3D Designer
-              </Button>
-            </a>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a 
+                href="https://design.missionmb.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto"
+              >
+                <Button size="lg" className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white shadow-lg">
+                  🎨 Try 3D Designer
+                </Button>
+              </a>
+              <a href="tel:+13219775059" className="w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-white/95 hover:bg-white text-primary border-2 border-white shadow-lg">
+                  📞 Call Now
+                </Button>
+              </a>
+            </div>
           </div>
         </div>
       </section>
