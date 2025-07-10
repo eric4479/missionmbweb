@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { navLinks } from "@/lib/constants";
+import { navLinks, homeNavLinks } from "@/lib/constants";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { AnimatePresence, motion } from "framer-motion";
 
 interface MobileMenuProps {
@@ -10,6 +11,8 @@ interface MobileMenuProps {
 
 const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
   const [location] = useLocation();
+  const { scrollToSection } = useSmoothScroll();
+  const isHomePage = location === "/";
 
   return (
     <AnimatePresence>
@@ -43,6 +46,26 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 </Link>
               </li>
             ))}
+            
+            {/* Smooth scroll sections for homepage */}
+            {isHomePage && (
+              <div className="border-t border-primary-darker pt-3 mt-3">
+                <p className="text-white text-sm font-medium mb-2 px-3">Page Sections</p>
+                {homeNavLinks.map((link) => (
+                  <button
+                    key={link.href}
+                    className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent-foreground hover:bg-primary-darker transition-colors"
+                    onClick={() => {
+                      scrollToSection(link.href.substring(1));
+                      onClose();
+                    }}
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            
             <div className="space-y-2">
               <a 
                 href="https://design.missionmb.com/" 

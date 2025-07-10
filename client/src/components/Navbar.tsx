@@ -3,16 +3,26 @@ import { Link, useLocation } from "wouter";
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import MobileMenu from "./MobileMenu";
-import { navLinks } from "@/lib/constants";
-import { Menu } from "lucide-react";
+import { navLinks, homeNavLinks } from "@/lib/constants";
+import { useSmoothScroll, handleSmoothScrollClick } from "@/hooks/use-smooth-scroll";
+import { Menu, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
+  const { scrollToSection } = useSmoothScroll();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
+
+  const isHomePage = location === "/";
 
   return (
     <header className="bg-primary sticky top-0 z-50 shadow-md">
@@ -56,6 +66,26 @@ const Navbar = () => {
                 </div>
               </Link>
             ))}
+            
+            {/* Smooth scroll dropdown for homepage sections */}
+            {isHomePage && (
+              <DropdownMenu>
+                <DropdownMenuTrigger className="font-medium py-2 text-white hover:text-accent-foreground transition-colors cursor-pointer flex items-center">
+                  Sections <ChevronDown className="ml-1 h-4 w-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="bg-white border shadow-lg">
+                  {homeNavLinks.map((link) => (
+                    <DropdownMenuItem
+                      key={link.href}
+                      className="cursor-pointer hover:bg-neutral-100"
+                      onClick={() => scrollToSection(link.href.substring(1))}
+                    >
+                      {link.label}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </nav>
 
           {/* Desktop CTA */}

@@ -74,6 +74,16 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
   }
+
+  /* Smooth scrolling for the entire page */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Ensure smooth scrolling works on all browsers */
+  * {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Font family definitions */

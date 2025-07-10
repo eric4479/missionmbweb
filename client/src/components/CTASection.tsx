@@ -1,7 +1,10 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 
 const CTASection = () => {
+  const { scrollToSection } = useSmoothScroll();
+
   return (
     <section className="py-16 bg-neutral-100">
       <div className="container mx-auto px-4">

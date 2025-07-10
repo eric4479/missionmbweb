@@ -1,9 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { ChevronDown } from "lucide-react";
 
 const HeroBanner = () => {
+  const { scrollToSection } = useSmoothScroll();
+
   return (
-    <section className="relative bg-primary-900 text-white">
+    <section id="hero" className="relative bg-primary-900 text-white">
       {/* Overlay */}
       <div className="absolute inset-0 bg-black opacity-50 z-10"></div>
       
@@ -30,11 +34,26 @@ const HeroBanner = () => {
                 Get Your Free Quote
               </Button>
             </Link>
-            <Link href="/products">
-              <Button variant="outline" size="lg" className="bg-white hover:bg-neutral-200 text-primary text-lg">
-                Explore Our Buildings
-              </Button>
-            </Link>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="bg-white hover:bg-neutral-200 text-primary text-lg"
+              onClick={() => scrollToSection('services')}
+            >
+              Explore Our Buildings
+            </Button>
+          </div>
+          
+          {/* Scroll down indicator */}
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white hover:text-accent"
+              onClick={() => scrollToSection('services')}
+            >
+              <ChevronDown className="h-6 w-6" />
+            </Button>
           </div>
         </div>
       </div>

@@ -212,6 +212,18 @@ export const navLinks = [
   { href: "/contact", label: "Contact" }
 ];
 
+// Smooth scroll navigation links for homepage sections
+export const homeNavLinks = [
+  { href: "#services", label: "Services" },
+  { href: "#benefits", label: "Benefits" },
+  { href: "#process", label: "Process" },
+  { href: "#gallery", label: "Gallery" },
+  { href: "#testimonials", label: "Testimonials" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" }
+];
+
 export const buildingOptions = [
   {
     title: "Metal Barns",
