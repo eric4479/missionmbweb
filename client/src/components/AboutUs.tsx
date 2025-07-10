@@ -43,7 +43,7 @@ const AboutUs = () => {
                 <Instagram className="h-6 w-6" />
               </a>
               <Link href="/contact">
-                <Button className="bg-accent hover:bg-accent/90 text-white">
+                <Button className="bg-accent hover:bg-accent/90 text-white font-semibold">
                   Get in Touch
                 </Button>
               </Link>

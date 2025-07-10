@@ -29,7 +29,7 @@ const ProcessSteps = () => {
         
         <div className="text-center mt-12">
           <Link href="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-white">
+            <Button className="bg-accent hover:bg-accent/90 text-white font-semibold">
               Start Your Project Today
             </Button>
           </Link>

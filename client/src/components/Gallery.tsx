@@ -50,7 +50,7 @@ const Gallery = () => {
         
         <div className="text-center mt-12">
           <Link href="/gallery">
-            <Button className="bg-primary hover:bg-primary/90 text-white">
+            <Button className="bg-primary hover:bg-primary/90 text-white font-semibold">
               View More Projects
             </Button>
           </Link>

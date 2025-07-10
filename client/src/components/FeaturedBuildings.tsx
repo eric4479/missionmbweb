@@ -53,7 +53,7 @@ const FeaturedBuildings = () => {
         
         <div className="text-center mt-12">
           <Link href="/products">
-            <Button className="bg-primary hover:bg-primary/90">
+            <Button className="bg-primary hover:bg-primary/90 text-white font-semibold">
               View All Building Options
             </Button>
           </Link>

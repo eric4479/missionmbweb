@@ -294,7 +294,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-accent hover:bg-accent/90 text-white"
+                  className="w-full bg-accent hover:bg-accent/90 text-white font-semibold"
                 >
                   Submit Inquiry
                 </Button>

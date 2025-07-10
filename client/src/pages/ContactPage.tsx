@@ -46,7 +46,7 @@ const ContactPage = () => {
                 </Button>
               </a>
               <a href="tel:+13219775059" className="w-full sm:w-auto">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-white/95 hover:bg-white text-primary border-2 border-white shadow-lg">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-white hover:bg-gray-50 text-primary border-2 border-white shadow-lg font-semibold">
                   📞 Call Now
                 </Button>
               </a>

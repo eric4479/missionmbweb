@@ -39,7 +39,7 @@ const FAQ = () => {
         <div className="text-center mt-12">
           <p className="text-lg text-neutral-700 mb-4">Still have questions? We're here to help!</p>
           <Link href="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-white">
+            <Button className="bg-accent hover:bg-accent/90 text-white font-semibold">
               Contact Us
             </Button>
           </Link>

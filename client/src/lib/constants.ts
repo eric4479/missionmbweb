@@ -214,9 +214,9 @@ export const navLinks = [
 
 // Smooth scroll navigation links for homepage sections
 export const homeNavLinks = [
-  { href: "#services", label: "Services" },
   { href: "#benefits", label: "Benefits" },
   { href: "#process", label: "Process" },
+  { href: "#services", label: "Buildings" },
   { href: "#gallery", label: "Gallery" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },
