@@ -62,7 +62,41 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          
+
+          {/* Column 3: Building Types */}
+          <div>
+            <h3 className="font-heading font-bold text-xl mb-4">Building Types</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/gallery?filter=Commercial">
+                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
+                    Commercial Buildings
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery?filter=Garages">
+                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
+                    Metal Garages
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery?filter=Barns">
+                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
+                    Agricultural Barns
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery?filter=Carports">
+                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
+                    Carports
+                  </div>
+                </Link>
+              </li>
+            </ul>
+          </div>
 
           {/* Column 4: Contact */}
           <div>

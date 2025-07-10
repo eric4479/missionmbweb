@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { metalBuildingImages } from "@/lib/constants";
@@ -15,6 +15,15 @@ const groupedImages = categories.slice(1).reduce((acc, category) => {
 
 const GalleryPage = () => {
   const [filter, setFilter] = useState("All");
+  
+  // Handle URL parameters for filtering
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const filterParam = urlParams.get('filter');
+    if (filterParam && categories.includes(filterParam)) {
+      setFilter(filterParam);
+    }
+  }, []);
   
   const filteredImages = filter === "All" 
     ? metalBuildingImages 
