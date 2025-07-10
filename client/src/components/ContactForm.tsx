@@ -2,17 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-// Simple contact form schema for static deployment
-const contactFormSchema = z.object({
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
-  location: z.string().min(2, "Please enter your location"),
-  buildingType: z.string().min(1, "Please select a building type"),
-  estimatedInstallDate: z.string().optional(),
-  etaTimeframe: z.string().optional(),
-  message: z.string().optional(),
-});
+import { insertContactRequestSchema } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -34,6 +24,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
 import { Clock, MapPin, CheckCircle2 } from "lucide-react";
@@ -46,7 +37,10 @@ interface ContactFormProps {
 }
 
 // Extend the schema to add validation rules
-const formSchema = contactFormSchema.extend({
+const formSchema = insertContactRequestSchema.extend({
+  estimatedInstallDate: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
+  etaTimeframe: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
+  message: z.string().optional().nullable().transform(val => val === null || val === undefined ? undefined : val),
   consent: z.boolean({
     required_error: "You must agree to the privacy policy."
   }).refine(val => val === true, {
@@ -75,36 +69,16 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   });
 
   const mutation = useMutation({
-    mutationFn: async (values: Omit<FormValues, 'consent'>) => {
-      console.log('📝 Contact form submission (static mode):', values);
-      
-      // Store locally for demo purposes
-      const contactData = {
-        ...values,
-        submittedAt: new Date().toISOString(),
-        id: Date.now().toString()
-      };
-      
-      // Store in localStorage for demo
-      const existingContacts = JSON.parse(localStorage.getItem('mission-contacts') || '[]');
-      existingContacts.push(contactData);
-      localStorage.setItem('mission-contacts', JSON.stringify(existingContacts));
-      
-      // Simulate network delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      return { 
-        success: true, 
-        message: "Thank you for your interest! We'll contact you within 24 hours. (Note: This is a demo - form data is stored locally)",
-        data: contactData 
-      };
+    mutationFn: (values: Omit<FormValues, 'consent'>) => {
+      console.log('🚀 Submitting contact form:', values);
+      return apiRequest("POST", "/api/contact", values);
     },
     onSuccess: (data) => {
-      console.log('✅ Contact form saved locally:', data);
+      console.log('✅ Contact form submission successful:', data);
       
       toast({
-        title: "Thank You!",
-        description: "Your inquiry has been received. We'll contact you within 24 hours.",
+        title: "Success!",
+        description: data.message || "Your inquiry has been submitted successfully. We'll contact you within 24 hours.",
         variant: "default",
       });
       
@@ -122,7 +96,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
       });
     },
     onError: (error: any) => {
-      console.error('❌ Contact form error:', error);
+      console.error('❌ Contact form submission error:', error);
       
       let errorTitle = "Something went wrong.";
       let errorDescription = "Please try again later or call us directly.";
