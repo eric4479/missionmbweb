@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Route, Switch } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
@@ -24,30 +25,34 @@ import BackToTop from "./components/BackToTop";
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-grow flex flex-col">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/products" component={Products} />
-          <Route path="/about" component={AboutPage} />
-          <Route path="/gallery" component={GalleryPage} />
-          <Route path="/faq" component={FAQPage} />
-          <Route path="/commercial-buildings" component={CommercialBuildings} />
-          <Route path="/metal-garages" component={MetalGarages} />
-          <Route path="/agricultural-barns" component={AgriculturalBarns} />
-          <Route path="/carports" component={Carports} />
-          <Route path="/contact" component={ContactPage} />
-          <Route path="/privacy-policy" component={PrivacyPolicy} />
-          <Route path="/accessibility" component={Accessibility} />
-          <Route path="/terms" component={TermsOfService} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-      <Footer />
-      <BackToTop />
-      <Toaster />
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <div className="flex flex-col min-h-screen">
+          <Navbar />
+          <main className="flex-grow flex flex-col">
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route path="/products" component={Products} />
+              <Route path="/about" component={AboutPage} />
+              <Route path="/gallery" component={GalleryPage} />
+              <Route path="/faq" component={FAQPage} />
+              <Route path="/commercial-buildings" component={CommercialBuildings} />
+              <Route path="/metal-garages" component={MetalGarages} />
+              <Route path="/agricultural-barns" component={AgriculturalBarns} />
+              <Route path="/carports" component={Carports} />
+              <Route path="/contact" component={ContactPage} />
+              <Route path="/privacy-policy" component={PrivacyPolicy} />
+              <Route path="/accessibility" component={Accessibility} />
+              <Route path="/terms" component={TermsOfService} />
+              <Route component={NotFound} />
+            </Switch>
+          </main>
+          <Footer />
+          <BackToTop />
+          <Toaster />
+        </div>
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 
