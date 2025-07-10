@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
-import { testimonials } from "@/lib/constants";
 
 const testimonials = [
   {
