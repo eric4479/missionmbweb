@@ -18,7 +18,7 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a 
-                href="https://www.facebook.com/MissionMB" 
+                href="https://www.facebook.com/people/Mission-Metal-Buildings/61578565648602/" 
                 className="text-primary-900 hover:text-accent transition-colors" 
                 target="_blank" 
                 rel="noopener noreferrer"

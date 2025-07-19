@@ -229,7 +229,7 @@ const ContactPage = () => {
           </h2>
           <div className="flex justify-center space-x-6">
             <a
-              href="https://www.facebook.com/MissionMB"
+              href="https://www.facebook.com/people/Mission-Metal-Buildings/61578565648602/"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"

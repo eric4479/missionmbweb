@@ -119,7 +119,7 @@ const AboutPage = () => {
             </p>
             <div className="flex justify-center gap-6 mb-8">
               <a 
-                href="https://www.facebook.com/profile.php?id=61573634519988" 
+                href="https://www.facebook.com/people/Mission-Metal-Buildings/61578565648602/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="bg-primary text-white hover:bg-primary/80 transition-colors p-4 rounded-full"
