@@ -4,10 +4,10 @@
 [build]
   # Build command for static generation
   command = "node static-build.js"
-  
+
   # Directory to publish (output of build:static)
   publish = "dist/public"
-  
+
   # Environment variables for build
   environment = { NODE_VERSION = "18" }
 
@@ -38,7 +38,10 @@
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com; frame-src https://docs.google.com;"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # Cloudflare optimization hints
+    CF-Cache-Status = "MISS"
+    Vary = "Accept-Encoding"
 
 # Cache static assets - Enhanced for PageSpeed optimization
 [[headers]]
@@ -129,10 +132,10 @@
 # Plugin configuration
 [[plugins]]
   package = "@netlify/plugin-lighthouse"
-  
+
   [plugins.inputs]
     output_path = "lighthouse"
-    
+
   [plugins.inputs.thresholds]
     performance = 0.9
     accessibility = 0.9
