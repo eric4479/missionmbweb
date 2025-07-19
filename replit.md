@@ -135,6 +135,14 @@ Changelog:
   * Includes backdrop blur, staggered menu animations, and toast notifications
   * Integrates with Google Form for contact submissions
   * Responsive design works on all device sizes
+- July 19, 2025: Enhanced smooth scrolling with animated transitions:
+  * Implemented custom smooth scroll with cubic easing animation
+  * Added scroll target highlighting with orange glow effect
+  * Dynamic navbar height calculation for accurate positioning
+  * Enhanced hash link handling with URL updates
+  * Added fade-in animations for sections using intersection observer
+  * Improved accessibility with focus states and smooth transitions
+  * Custom easing function for more natural scroll animations
 ```
 
 ## User Preferences
