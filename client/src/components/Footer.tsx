@@ -32,6 +32,13 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/faq">
+                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
+                    FAQ
+                  </div>
+                </Link>
+              </li>
             </ul>
           </div>
 
