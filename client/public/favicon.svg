@@ -1,0 +1,15 @@
+
+<svg width="32" height="32" viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path 
+    d="M28.5 5L5 20V40H52V20L28.5 5Z" 
+    fill="#13315C" 
+    stroke="#ffffff" 
+    stroke-width="1" 
+  />
+  <path 
+    d="M29 15L15 24V40H43V24L29 15Z" 
+    fill="#134074" 
+    stroke="#ffffff" 
+    stroke-width="1" 
+  />
+</svg>
