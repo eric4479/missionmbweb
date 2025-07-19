@@ -27,7 +27,7 @@ const HeroBanner = () => {
             Premium Metal Buildings Throughout Florida
           </h1>
           <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 opacity-95">
-            Experience quality, durability, and professional installation.
+            Design your perfect building with our 3D Designer or submit questions through our contact form.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4">

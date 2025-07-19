@@ -115,9 +115,9 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 <a href="tel:+13219775059" className="block font-medium text-accent hover:underline">
                   📞 (321) 977-5059
                 </a>
-                <a href="mailto:info@missionmb.com" className="block opacity-80 hover:opacity-100">
-                  ✉️ info@missionmb.com
-                </a>
+                <Link href="/contact" className="block opacity-80 hover:opacity-100" onClick={onClose}>
+                  ✉️ Contact Form
+                </Link>
                 <p className="text-xs opacity-70">Mon-Fri 8AM-5PM</p>
               </motion.div>
             </motion.div>

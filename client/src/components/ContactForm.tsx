@@ -88,7 +88,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     onSuccess: (data) => {
       toast({
         title: "Thank you for your inquiry!",
-        description: "Your message has been submitted successfully. We'll respond within 24 hours. For immediate assistance, call (321) 977-5059.",
+        description: "Your message has been submitted successfully and we've been notified. We'll respond within 24 hours. For immediate assistance, call (321) 977-5059.",
         variant: "default",
       });
       
@@ -130,7 +130,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
             Contact Us
           </h2>
           <p className="text-lg text-neutral-700 max-w-3xl mx-auto">
-            Reach out to us for a free quote or to discuss your metal building project. We're here to help bring your vision to life.
+            Submit your questions or request a quote for your metal building project. We'll respond within 24 hours.
           </p>
         </div>
         
@@ -350,8 +350,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-medium">Email Us</p>
-                    <p className="text-neutral-200">info@missionmb.com</p>
+                    <p className="font-medium">Submit Questions</p>
+                    <p className="text-neutral-200">Use the contact form for all inquiries</p>
                   </div>
                 </div>
                 

@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactRequestSchema } from "@shared/schema";
-// Simplified - no external integrations
+import { sendContactFormEmail } from "./emailService";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
@@ -18,9 +18,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log("New contact request saved:", savedContact);
       
+      // Send email notification
+      try {
+        const emailSent = await sendContactFormEmail(validatedData);
+        if (emailSent) {
+          console.log("Email notification sent successfully");
+        } else {
+          console.log("Email notification failed or disabled");
+        }
+      } catch (emailError) {
+        console.error("Email notification error:", emailError);
+      }
+      
       res.status(201).json({ 
         success: true, 
-        message: "Contact request submitted successfully. We'll respond within 24 hours.",
+        message: "Your inquiry has been submitted successfully! We'll respond within 24 hours.",
         data: savedContact
       });
     } catch (error) {

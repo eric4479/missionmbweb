@@ -110,6 +110,14 @@ Changelog:
   * Added emoji icons to CTAs for better visual appeal
   * Enhanced mobile menu with clickable contact information
   * Optimized button layouts for mobile touch targets
+- July 19, 2025: Enhanced button visibility and contrast throughout website
+- July 19, 2025: Implemented functional contact form with email notifications:
+  * Contact form now submits data to backend API
+  * Added form validation and error handling
+  * Integrated SendGrid for email notifications to info@missionmb.com
+  * Removed email address links, replaced with contact form references
+  * Updated messaging to prioritize 3D Designer and contact form
+  * Form submissions stored in memory database for admin access
 ```
 
 ## User Preferences

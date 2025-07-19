@@ -32,7 +32,7 @@ const ContactPage = () => {
               Get Your Free Quote Today
             </h1>
             <p className="text-base md:text-lg lg:text-xl mb-6 opacity-95">
-              Ready to start your metal building project? Contact us for a free consultation and personalized quote.
+              Ready to start your metal building project? Use our 3D Designer or submit questions through our contact form below.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a 
@@ -72,9 +72,9 @@ const ContactPage = () => {
               <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Mail className="h-8 w-8 text-white" />
               </div>
-              <h3 className="font-heading font-bold text-xl mb-2">Email Us</h3>
-              <p className="text-gray-700 mb-2">info@missionmb.com</p>
-              <a href="mailto:info@missionmb.com" className="text-accent hover:underline">Send Email</a>
+              <h3 className="font-heading font-bold text-xl mb-2">Submit Questions</h3>
+              <p className="text-gray-700 mb-2">Use our contact form below</p>
+              <p className="text-accent">All inquiries welcome</p>
             </div>
 
             <div className="text-center">

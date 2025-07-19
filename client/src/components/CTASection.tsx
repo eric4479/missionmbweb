@@ -23,7 +23,7 @@ const CTASection = () => {
                 Design Your Perfect Building
               </h2>
               <p className="text-lg mb-6 text-black font-medium">
-                Use our interactive 3D Designer to visualize and customize your metal building. Then contact us at (321) 977-5059 or info@missionmb.com for a free quote.
+                Use our interactive 3D Designer to visualize and customize your metal building. Have questions? Use our contact form or call (321) 977-5059 for immediate assistance.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
