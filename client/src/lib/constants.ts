@@ -107,12 +107,7 @@ export const metalBuildingImages = [
     code: "M6",
     category: "Commercial"
   },
-  {
-    src: "/assets/images/buildings/categorized/barns/B3.webp",
-    alt: "Commercial building",
-    code: "M7",
-    category: "Commercial"
-  },
+
   
   // Garages (G1-G5)
   {
