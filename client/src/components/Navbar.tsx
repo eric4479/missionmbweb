@@ -35,9 +35,9 @@ const Navbar = () => {
         <nav className="container mx-auto px-4" role="navigation" aria-label="Main navigation">
           <div className="flex justify-between items-center py-2 md:py-2">
           {/* Logo area */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center">
             <Link href="/">
-              <div className="font-heading font-bold text-white cursor-pointer">
+              <div className="font-heading font-bold text-white cursor-pointer text-sm">
                 <Logo />
               </div>
             </Link>
