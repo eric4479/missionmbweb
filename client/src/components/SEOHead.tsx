@@ -68,11 +68,29 @@ const SEOHead = ({
         </script>
       )}
       
-      {/* Performance hints */}
+      {/* Performance hints - Enhanced for PageSpeed optimization */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link rel="dns-prefetch" href="https://design.missionmb.com" />
       <link rel="dns-prefetch" href="https://docs.google.com" />
+      
+      {/* Preload critical LCP image */}
+      <link 
+        rel="preload" 
+        href="/assets/images/buildings/categorized/commercial/M3.webp" 
+        as="image" 
+        fetchPriority="high"
+        type="image/webp"
+      />
+      
+      {/* Preload critical fonts */}
+      <link 
+        rel="preload" 
+        href="https://fonts.gstatic.com/s/montserrat/v30/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" 
+        as="font" 
+        type="font/woff2" 
+        crossOrigin="anonymous"
+      />
     </Helmet>
   );
 };

@@ -11,8 +11,9 @@ import SimpleGoogleFormButton from "@/components/SimpleGoogleFormButton";
 import CTASection from "@/components/CTASection";
 import FeaturedBuildings from "@/components/FeaturedBuildings";
 import SEOHead from "@/components/SEOHead";
-import CriticalCSSInline from "@/components/CriticalCSSInline";
+import CriticalCSS from "@/components/CriticalCSS";
 import ImagePreloader from "@/components/ImagePreloader";
+import PerformanceMonitorEnhanced from "@/components/PerformanceMonitorEnhanced";
 import { useMobileOptimizations } from "@/hooks/use-mobile-optimizations";
 
 const Home = () => {
@@ -99,8 +100,9 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      <CriticalCSSInline />
+      <CriticalCSS />
       <ImagePreloader images={criticalImages} priority={true} />
+      <PerformanceMonitorEnhanced />
       <SEOHead 
         title="Premium Steel Buildings & Metal Structures"
         description={`Custom steel buildings, carports, garages, and commercial structures in Florida. ${isMobile ? 'Mobile-optimized ' : ''}Quality construction, competitive pricing, and expert installation. Get your free quote today!`}

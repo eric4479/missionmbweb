@@ -13,12 +13,21 @@ const HeroBanner = () => {
       {/* Enhanced Overlay for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40 z-10"></div>
       
-      {/* Background Image - Mobile optimized height */}
+      {/* Background Image - Mobile optimized height with performance optimization */}
       <div 
         className="h-[500px] md:h-[600px] bg-cover bg-center bg-no-repeat" 
         style={{ backgroundImage: "url('/assets/images/buildings/categorized/commercial/M3.webp')" }}
         aria-hidden="true"
       ></div>
+      
+      {/* Preload LCP image for faster loading */}
+      <link 
+        rel="preload" 
+        href="/assets/images/buildings/categorized/commercial/M3.webp" 
+        as="image" 
+        fetchPriority="high"
+        type="image/webp"
+      />
       
       {/* Content - Mobile first design */}
       <div className="container mx-auto px-4 absolute inset-0 z-20 flex items-center">

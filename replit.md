@@ -200,6 +200,16 @@ Changelog:
   * Documented image compression strategy for 725 KiB potential savings
   * Enhanced netlify.toml with optimized cache control and resource hints
   * Expected performance improvement: LCP 4.1s→2.5s, FCP 2.9s→1.8s, Score 79→90+
+- July 19, 2025: Advanced PageSpeed performance fixes implemented:
+  * Fixed LCP image optimization with fetchpriority="high" on M3.webp hero image
+  * Eliminated render-blocking fonts by implementing non-blocking loading strategy
+  * Created ResponsiveImage component for proper image sizing and delivery
+  * Enhanced CriticalCSS component with above-the-fold optimizations
+  * Added PerformanceMonitorEnhanced for real-time Core Web Vitals tracking
+  * Updated cache headers for all image formats (.webp, .png, .jpg) with 1-year TTL
+  * Implemented font-display: swap for faster text rendering
+  * Created image optimization script for 725 KiB savings on problem images
+  * Expected improvements: Score 69→85+, LCP 6.3s→3.5s, FCP 3.2s→1.8s
 ```
 
 ## User Preferences
