@@ -15,7 +15,7 @@ const SimpleGoogleFormButton = () => {
     try {
       // Open Google Form in new tab
       window.open(
-        'https://docs.google.com/forms/d/e/1FAIpQLSdXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/viewform',
+        'https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform',
         '_blank'
       );
       
@@ -96,7 +96,7 @@ const SimpleGoogleFormButton = () => {
                   variant="outline" 
                   size="sm" 
                   className="border-orange-300 text-orange-700 hover:bg-orange-100"
-                  onClick={() => window.open('/configurator', '_blank')}
+                  onClick={() => window.open('https://design.missionmb.com/', '_blank')}
                 >
                   Open 3D Designer
                 </Button>
