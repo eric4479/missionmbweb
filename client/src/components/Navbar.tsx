@@ -115,7 +115,9 @@ const Navbar = () => {
           {/* Desktop CTA - Compact */}
           <div className="hidden md:flex items-center space-x-4">
             <div className="hidden lg:block text-white text-sm">
-              <span>(321) 977-5059</span>
+              <a href="tel:+13219775059" className="hover:text-accent transition-colors">
+                (321) 977-5059
+              </a>
             </div>
             <a 
               href="https://design.missionmb.com/" 
