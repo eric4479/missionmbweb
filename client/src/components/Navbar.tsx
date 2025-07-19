@@ -43,11 +43,13 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* Animated Mobile hamburger menu button */}
+          {/* Enhanced Mobile hamburger menu button */}
           <button
-            className="md:hidden text-white focus:outline-none z-50 relative w-8 h-8 flex flex-col justify-center items-center"
+            className="md:hidden text-white focus:outline-none z-50 relative w-10 h-10 flex flex-col justify-center items-center touch-manipulation tap-highlight-none btn-mobile"
             onClick={toggleMobileMenu}
             aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+            type="button"
           >
             <motion.div
               className="w-6 h-0.5 bg-white rounded-full"

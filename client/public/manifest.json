@@ -1,42 +1,89 @@
-
 {
   "name": "Mission Metal Buildings",
-  "short_name": "Mission Metal",
-  "description": "Custom steel buildings, carports, garages, and commercial structures in Florida",
+  "short_name": "Mission MB",
+  "description": "Premium metal buildings and steel structures in Florida. Custom garages, carports, commercial buildings, and agricultural barns.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
   "orientation": "portrait-primary",
+  "categories": ["business", "construction"],
+  "lang": "en-US",
+  "scope": "/",
   "icons": [
     {
-      "src": "/assets/icons/icon-192x192.png",
+      "src": "/assets/images/logo-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/assets/icons/icon-512x512.png",
+      "src": "/assets/images/logo-512.png", 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "categories": ["construction", "business", "productivity"],
-  "lang": "en-US",
-  "scope": "/",
-  "screenshots": [
-    {
-      "src": "/assets/screenshots/desktop.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
     },
     {
-      "src": "/assets/screenshots/mobile.png",
+      "src": "/assets/images/logo-apple-touch.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "3D Designer",
+      "short_name": "Designer",
+      "description": "Design your metal building in 3D",
+      "url": "https://design.missionmb.com/",
+      "icons": [
+        {
+          "src": "/assets/images/designer-icon.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Contact Us",
+      "short_name": "Contact",
+      "description": "Get in touch for a quote",
+      "url": "/contact",
+      "icons": [
+        {
+          "src": "/assets/images/contact-icon.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "short_name": "Gallery",
+      "description": "View our completed projects",
+      "url": "/gallery",
+      "icons": [
+        {
+          "src": "/assets/images/gallery-icon.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/images/screenshot-mobile-home.png",
       "sizes": "390x844",
       "type": "image/png",
-      "form_factor": "narrow"
+      "platform": "narrow"
+    },
+    {
+      "src": "/assets/images/screenshot-desktop-home.png",
+      "sizes": "1920x1080",
+      "type": "image/png", 
+      "platform": "wide"
     }
-  ]
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
 }

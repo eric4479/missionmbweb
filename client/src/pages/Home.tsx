@@ -7,12 +7,16 @@ import Gallery from "@/components/Gallery";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import AboutUs from "@/components/AboutUs";
-import ContactForm from "@/components/ContactForm";
+import StaticContactForm from "@/components/StaticContactForm";
 import CTASection from "@/components/CTASection";
 import FeaturedBuildings from "@/components/FeaturedBuildings";
 import SEOHead from "@/components/SEOHead";
+import CriticalCSSInline from "@/components/CriticalCSSInline";
+import ImagePreloader from "@/components/ImagePreloader";
+import { useMobileOptimizations } from "@/hooks/use-mobile-optimizations";
 
 const Home = () => {
+  const { isMobile, connectionSpeed } = useMobileOptimizations();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -73,11 +77,33 @@ const Home = () => {
     }
   };
 
+  // Critical images for preloading
+  const criticalImages = [
+    '/assets/images/buildings/categorized/commercial/M1.webp',
+    '/assets/images/buildings/download.webp',
+    '/assets/images/buildings/categorized/garages/G1.webp'
+  ];
+
+  useEffect(() => {
+    // Register service worker for offline functionality and caching
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then((registration) => {
+          console.log('SW registered:', registration);
+        })
+        .catch((error) => {
+          console.log('SW registration failed:', error);
+        });
+    }
+  }, []);
+
   return (
     <div className="min-h-screen">
+      <CriticalCSSInline />
+      <ImagePreloader images={criticalImages} priority={true} />
       <SEOHead 
         title="Premium Steel Buildings & Metal Structures"
-        description="Custom steel buildings, carports, garages, and commercial structures in Florida. Quality construction, competitive pricing, and expert installation. Get your free quote today!"
+        description={`Custom steel buildings, carports, garages, and commercial structures in Florida. ${isMobile ? 'Mobile-optimized ' : ''}Quality construction, competitive pricing, and expert installation. Get your free quote today!`}
         structured={structuredData}
       />
 
@@ -90,7 +116,7 @@ const Home = () => {
         <Testimonials />
         <FAQ />
         <AboutUs />
-        <ContactForm />
+        <StaticContactForm />
         <CTASection />
       </main>
     </div>

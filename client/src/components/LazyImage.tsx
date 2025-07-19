@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { useMobileOptimizations } from '@/hooks/use-mobile-optimizations';
 
 interface LazyImageProps {
   src: string;
@@ -24,6 +25,7 @@ const LazyImage = ({
   const [isInView, setIsInView] = useState(priority);
   const [hasError, setHasError] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+  const { isMobile, connectionSpeed } = useMobileOptimizations();
 
   // Generate WebP fallback URL
   const getWebPSrc = (originalSrc: string) => {
@@ -43,7 +45,10 @@ const LazyImage = ({
       },
       { 
         threshold: 0.1,
-        rootMargin: '50px'
+        // Optimize loading distance based on connection speed and device
+        rootMargin: isMobile ? 
+          (connectionSpeed === 'slow' ? '25px' : '100px') : 
+          '150px'
       }
     );
 

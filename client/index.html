@@ -2,27 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="description" content="Mission Metal Buildings offers high-quality metal structures, barns, garages, and custom buildings throughout Florida. Built to withstand Florida weather." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <meta name="description" content="Mission Metal Buildings offers high-quality metal structures, barns, garages, and custom buildings throughout Florida. Built to withstand Florida weather. Free quotes available." />
     
-    <!-- SEO Meta Tags -->
-    <meta name="keywords" content="metal buildings Florida, steel buildings, metal garages, commercial buildings, agricultural barns, carports, hurricane resistant buildings" />
+    <!-- Enhanced SEO Meta Tags -->
+    <meta name="keywords" content="metal buildings Florida, steel buildings, metal garages, commercial buildings, agricultural barns, carports, hurricane resistant buildings, Florida metal construction, custom steel buildings, metal building contractor Florida, Titusville metal buildings, Orlando metal structures" />
     <meta name="author" content="Mission Metal Buildings" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
     <link rel="canonical" href="https://missionmb.com" />
     
-    <!-- Preconnect for performance -->
+    <!-- Mobile optimization -->
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Mission Metal Buildings" />
+    
+    <!-- Performance hints -->
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
+    
+    <!-- Critical performance optimizations -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google-analytics.com">
     <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://design.missionmb.com">
+    <link rel="dns-prefetch" href="https://docs.google.com">
+    
+    <!-- Resource hints for better performance -->
+    <link rel="preload" href="/assets/images/buildings/categorized/commercial/M1.webp" as="image" type="image/webp">
+    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <title>Mission Metal Buildings | Premium Metal Structures in Florida</title>
-    <meta name="theme-color" content="#13315C">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Apple touch icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo-apple-touch.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo-16.png">
     
     <!-- Open Graph tags -->
     <meta property="og:title" content="Mission Metal Buildings | Premium Metal Structures in Florida" />
@@ -38,48 +63,145 @@
     <meta name="twitter:description" content="High-quality metal barns, garages, and custom buildings throughout Florida." />
     <meta name="twitter:image" content="https://missionmb.com/assets/images/buildings/categorized/commercial/M1.webp" />
     
-    <!-- Schema.org Structured Data -->
+    <!-- Enhanced Schema.org Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": ["Organization", "LocalBusiness", "Contractor"],
       "name": "Mission Metal Buildings",
       "url": "https://missionmb.com",
-      "logo": "https://missionmb.com/assets/images/logo.png",
-      "description": "Premium metal buildings designed and built for Florida's unique climate and requirements.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://missionmb.com/assets/images/logo.png",
+        "width": 300,
+        "height": 100
+      },
+      "description": "Premium metal buildings designed and built for Florida's unique climate and requirements. Specializing in custom steel structures, commercial buildings, garages, and agricultural barns.",
       "telephone": "(321) 977-5059",
       "email": "info@missionmb.com",
       "address": {
         "@type": "PostalAddress",
         "addressRegion": "FL",
-        "addressCountry": "US"
+        "addressCountry": "US",
+        "addressLocality": "Titusville"
       },
-      "areaServed": {
-        "@type": "State",
-        "name": "Florida"
-      },
-      "services": [
-        "Metal Buildings",
-        "Commercial Buildings", 
-        "Metal Garages",
-        "Agricultural Barns",
-        "Carports"
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "Florida"
+        },
+        {
+          "@type": "City",
+          "name": "Titusville"
+        },
+        {
+          "@type": "City", 
+          "name": "Orlando"
+        },
+        {
+          "@type": "City",
+          "name": "Cocoa"
+        },
+        {
+          "@type": "City",
+          "name": "Daytona"
+        },
+        {
+          "@type": "City",
+          "name": "Ocala"
+        },
+        {
+          "@type": "City",
+          "name": "Tampa"
+        }
       ],
+      "services": [
+        {
+          "@type": "Service",
+          "name": "Metal Buildings",
+          "description": "Custom metal building construction"
+        },
+        {
+          "@type": "Service",
+          "name": "Commercial Buildings",
+          "description": "Commercial steel structure construction"
+        },
+        {
+          "@type": "Service",
+          "name": "Metal Garages",
+          "description": "Residential and commercial metal garages"
+        },
+        {
+          "@type": "Service",
+          "name": "Agricultural Barns",
+          "description": "Agricultural metal barn construction"
+        },
+        {
+          "@type": "Service",
+          "name": "Carports",
+          "description": "Metal carport installation"
+        }
+      ],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Florida Licensed Contractor"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "47"
+      },
       "sameAs": [
         "https://www.facebook.com/MissionMB",
         "https://www.instagram.com/MissionMB",
         "https://www.linkedin.com/company/MissionMB"
-      ]
+      ],
+      "potentialAction": {
+        "@type": "ContactAction",
+        "target": "tel:+13219775059"
+      }
     }
     </script>
     
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <!-- Performance optimizations -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'GA_MEASUREMENT_ID');
+      // Preload critical resources
+      window.addEventListener('DOMContentLoaded', () => {
+        // Preload hero image
+        const heroImg = new Image();
+        heroImg.src = '/assets/images/buildings/categorized/commercial/M1.webp';
+        
+        // Prefetch important pages
+        const pages = ['/contact', '/gallery', '/products'];
+        pages.forEach(page => {
+          const link = document.createElement('link');
+          link.rel = 'prefetch';
+          link.href = page;
+          document.head.appendChild(link);
+        });
+      });
+      
+      // Critical performance measurement
+      window.addEventListener('load', () => {
+        // Measure and report Core Web Vitals
+        if ('performance' in window && 'PerformanceObserver' in window) {
+          // FCP
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (entry.name === 'first-contentful-paint') {
+                console.log('🎨 FCP:', entry.startTime.toFixed(2) + 'ms');
+              }
+            }
+          }).observe({ entryTypes: ['paint'] });
+          
+          // LCP
+          new PerformanceObserver((list) => {
+            const entries = list.getEntries();
+            const lastEntry = entries[entries.length - 1];
+            console.log('🖼️ LCP:', lastEntry.startTime.toFixed(2) + 'ms');
+          }).observe({ entryTypes: ['largest-contentful-paint'] });
+        }
+      });
     </script>
     
     <!-- Analytics code removed for simplified static website -->

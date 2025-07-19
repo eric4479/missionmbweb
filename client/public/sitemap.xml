@@ -1,82 +1,129 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0">
+  
+  <!-- Home Page -->
   <url>
     <loc>https://missionmb.com/</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>1.0</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <mobile:mobile/>
+    <image:image>
+      <image:loc>https://missionmb.com/assets/images/buildings/categorized/commercial/M1.webp</image:loc>
+      <image:title>Mission Metal Buildings - Commercial Steel Structure</image:title>
+      <image:caption>Premium commercial metal building in Florida</image:caption>
+    </image:image>
   </url>
+  
+  <!-- Product Pages -->
   <url>
     <loc>https://missionmb.com/products</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.9</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://missionmb.com/carports</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <mobile:mobile/>
   </url>
+  
   <url>
     <loc>https://missionmb.com/metal-garages</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <mobile:mobile/>
+    <image:image>
+      <image:loc>https://missionmb.com/assets/images/buildings/categorized/garages/G1.webp</image:loc>
+      <image:title>Metal Garage Construction Florida</image:title>
+      <image:caption>Custom metal garage installation in Florida</image:caption>
+    </image:image>
   </url>
+  
   <url>
-    <loc>https://missionmb.com/agricultural-barns</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.8</priority>
+    <loc>https://missionmb.com/carports</loc>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <mobile:mobile/>
+    <image:image>
+      <image:loc>https://missionmb.com/assets/images/buildings/categorized/carports/C1.webp</image:loc>
+      <image:title>Steel Carports Florida</image:title>
+      <image:caption>Durable steel carport construction</image:caption>
+    </image:image>
   </url>
+  
   <url>
     <loc>https://missionmb.com/commercial-buildings</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <mobile:mobile/>
   </url>
+  
+  <url>
+    <loc>https://missionmb.com/agricultural-barns</loc>
+    <lastmod>2025-07-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <mobile:mobile/>
+  </url>
+  
+  <!-- Gallery and Information Pages -->
   <url>
     <loc>https://missionmb.com/gallery</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.7</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <mobile:mobile/>
   </url>
-  <url>
-    <loc>https://missionmb.com/faq</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.6</priority>
-    <changefreq>monthly</changefreq>
-  </url>
+  
   <url>
     <loc>https://missionmb.com/about</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.6</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <mobile:mobile/>
   </url>
+  
   <url>
     <loc>https://missionmb.com/contact</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.7</priority>
-    <changefreq>monthly</changefreq>
+    <lastmod>2025-07-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <mobile:mobile/>
   </url>
+  
   <url>
-    <loc>https://missionmb.com/configurator</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.7</priority>
+    <loc>https://missionmb.com/faq</loc>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <mobile:mobile/>
   </url>
+  
+  <!-- Legal Pages -->
   <url>
     <loc>https://missionmb.com/privacy-policy</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.3</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <mobile:mobile/>
   </url>
+  
   <url>
     <loc>https://missionmb.com/terms-of-service</loc>
-    <lastmod>2024-01-15T00:00:00+00:00</lastmod>
-    <priority>0.3</priority>
+    <lastmod>2025-07-19</lastmod>
     <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <mobile:mobile/>
   </url>
+  
+  <url>
+    <loc>https://missionmb.com/accessibility</loc>
+    <lastmod>2025-07-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <mobile:mobile/>
+  </url>
+  
 </urlset>
