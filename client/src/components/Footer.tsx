@@ -106,7 +106,7 @@ const Footer = () => {
                 Phone: (321) 977-5059
               </li>
               <li className="text-black font-medium">
-                Email: info@missionmb.com
+                Online Quote Form Available
               </li>
               <li className="flex items-start space-x-2">
                 <Clock className="h-5 w-5 text-accent mt-1" />

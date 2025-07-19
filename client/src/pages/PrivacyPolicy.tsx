@@ -108,7 +108,7 @@ const PrivacyPolicy = () => {
                 If you have questions about this Privacy Policy, please contact us:
               </p>
               <div className="mt-4 p-4 bg-neutral-50 rounded-lg">
-                <p className="text-gray-700"><strong>Email:</strong> info@missionmb.com</p>
+                <p className="text-gray-700"><strong>Contact Form:</strong> Available on our contact page</p>
                 <p className="text-gray-700"><strong>Phone:</strong> (321) 977-5059</p>
               </div>
             </section>

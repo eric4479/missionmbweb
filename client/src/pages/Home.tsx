@@ -7,7 +7,7 @@ import Gallery from "@/components/Gallery";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import AboutUs from "@/components/AboutUs";
-import StaticContactForm from "@/components/StaticContactForm";
+import SimpleGoogleFormButton from "@/components/SimpleGoogleFormButton";
 import CTASection from "@/components/CTASection";
 import FeaturedBuildings from "@/components/FeaturedBuildings";
 import SEOHead from "@/components/SEOHead";
@@ -116,7 +116,7 @@ const Home = () => {
         <Testimonials />
         <FAQ />
         <AboutUs />
-        <StaticContactForm />
+        <SimpleGoogleFormButton />
         <CTASection />
       </main>
     </div>

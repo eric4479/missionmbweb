@@ -10,7 +10,7 @@ import {
   Linkedin,
 } from "lucide-react";
 import { useEffect } from "react";
-import StaticContactForm from "@/components/StaticContactForm";
+import SimpleGoogleFormButton from "@/components/SimpleGoogleFormButton";
 
 const ContactPage = () => {
   useEffect(() => {
@@ -220,7 +220,7 @@ const ContactPage = () => {
       </section>
 
       {/* Contact Form */}
-      <StaticContactForm />
+      <SimpleGoogleFormButton />
 
       {/* Social Media */}
       <section className="py-16 bg-neutral-50">

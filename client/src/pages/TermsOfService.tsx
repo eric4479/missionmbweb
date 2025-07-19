@@ -70,7 +70,7 @@ const TermsOfService = () => {
                 <div className="text-neutral-700">
                   <p>Mission Metal Buildings</p>
                   <p>Phone: (321) 977-5059</p>
-                  <p>Email: info@missionmb.com</p>
+                  <p>Contact Form: Available on our contact page</p>
                 </div>
               </section>
             </div>
