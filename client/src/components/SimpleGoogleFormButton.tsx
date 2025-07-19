@@ -63,7 +63,7 @@ const SimpleGoogleFormButton = () => {
                 <Phone className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-gray-900">Phone</p>
-                  <p className="text-gray-600">(555) 123-4567</p>
+                  <p className="text-gray-600">(321) 977-5059</p>
                   <p className="text-sm text-gray-500">Mon-Fri: 8AM-6PM, Sat: 9AM-4PM</p>
                 </div>
               </div>
@@ -157,7 +157,7 @@ const SimpleGoogleFormButton = () => {
                 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <MobileOptimizedButton
-                    onClick={() => window.open('tel:5551234567')}
+                    onClick={() => window.open('tel:+13219775059')}
                     variant="outline"
                     className="flex-1"
                   >

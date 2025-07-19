@@ -33,7 +33,7 @@ export function registerAdminRoutes(app: Express) {
 
         <div class="info-section">
             <h2>Contact Information</h2>
-            <p><strong>Phone:</strong> (555) 123-4567</p>
+            <p><strong>Phone:</strong> (321) 977-5059</p>
             <p><strong>Email:</strong> info@missionmb.com</p>
             <p><strong>Business Hours:</strong> Monday - Friday: 8AM - 5PM</p>
         </div>
