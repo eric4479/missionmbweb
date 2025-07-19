@@ -28,6 +28,8 @@ import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
 import { Clock, MapPin, CheckCircle2, Phone, Mail } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 interface ContactFormProps {
   initialData?: {
@@ -57,6 +59,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -73,26 +76,50 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     }
   });
 
+  const submitContactMutation = useMutation({
+    mutationFn: async (data: FormValues) => {
+      // Remove consent field as it's not needed in the backend
+      const { consent, ...contactData } = data;
+      return apiRequest("/api/contact", {
+        method: "POST",
+        body: JSON.stringify(contactData),
+      });
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Thank you for your inquiry!",
+        description: "Your message has been submitted successfully. We'll respond within 24 hours. For immediate assistance, call (321) 977-5059.",
+        variant: "default",
+      });
+      
+      // Reset form after successful submission
+      form.reset({
+        fullName: "",
+        email: "",
+        phone: "",
+        location: "",
+        buildingType: initialData?.buildingType || "",
+        estimatedInstallDate: "",
+        etaTimeframe: "",
+        message: initialData?.message || "",
+        consent: false
+      });
+      
+      // Invalidate contact requests to refresh admin data
+      queryClient.invalidateQueries({ queryKey: ["/api/contact"] });
+    },
+    onError: (error) => {
+      console.error("Contact form submission error:", error);
+      toast({
+        title: "Submission Error",
+        description: "There was an issue submitting your form. Please try again or call us directly at (321) 977-5059.",
+        variant: "destructive",
+      });
+    },
+  });
+
   function onSubmit(values: FormValues) {
-    // Simple static response - no backend integration
-    toast({
-      title: "Thank you for your inquiry!",
-      description: "Please call us at (321) 977-5059 or email info@missionmb.com for immediate assistance with your metal building needs.",
-      variant: "default",
-    });
-    
-    // Reset form for user convenience
-    form.reset({
-      fullName: "",
-      email: "",
-      phone: "",
-      location: "",
-      buildingType: initialData?.buildingType || "",
-      estimatedInstallDate: "",
-      etaTimeframe: "",
-      message: initialData?.message || "",
-      consent: false
-    });
+    submitContactMutation.mutate(values);
   }
 
   return (
@@ -113,8 +140,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
             <div className="flex items-center mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <CheckCircle2 className="h-5 w-5 text-blue-600 mr-3" />
               <div>
-                <p className="text-blue-800 font-medium">Simplified Contact Process</p>
-                <p className="text-blue-700 text-sm">Your message will be saved and we'll respond within 24 hours</p>
+                <p className="text-blue-800 font-medium">Secure Contact Form</p>
+                <p className="text-blue-700 text-sm">Your information is safely stored and we'll respond within 24 hours</p>
               </div>
             </div>
             
@@ -294,9 +321,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-accent hover:bg-accent/90 text-white font-bold shadow-lg"
+                  disabled={submitContactMutation.isPending}
+                  className="w-full bg-accent hover:bg-accent/90 text-white font-bold shadow-lg disabled:opacity-50"
                 >
-                  📧 Submit Inquiry
+                  {submitContactMutation.isPending ? "Submitting..." : "📧 Submit Inquiry"}
                 </Button>
               </form>
             </Form>

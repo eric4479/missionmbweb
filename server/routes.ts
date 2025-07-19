@@ -7,13 +7,38 @@ import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Simplified static website - no form submission needed
+  // Contact form submission endpoint
   app.post("/api/contact", async (req: Request, res: Response, next: NextFunction) => {
-    // Simple acknowledgment - direct customers to call/email instead
-    res.status(200).json({ 
-      success: true, 
-      message: "Thank you! Please call (321) 977-5059 or email info@missionmb.com for immediate assistance."
-    });
+    try {
+      // Validate the request body using the schema
+      const validatedData = insertContactRequestSchema.parse(req.body);
+      
+      // Save to storage
+      const savedContact = await storage.createContactRequest(validatedData);
+      
+      console.log("New contact request saved:", savedContact);
+      
+      res.status(201).json({ 
+        success: true, 
+        message: "Contact request submitted successfully. We'll respond within 24 hours.",
+        data: savedContact
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        const validationError = fromZodError(error);
+        res.status(400).json({
+          success: false,
+          message: "Validation error",
+          errors: validationError.details
+        });
+      } else {
+        console.error("Contact form submission error:", error);
+        res.status(500).json({
+          success: false,
+          message: "Internal server error"
+        });
+      }
+    }
   });
 
   // API route for retrieving contact requests (for admin use)
