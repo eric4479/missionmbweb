@@ -75,7 +75,14 @@ const ContactPage = () => {
               </div>
               <h3 className="font-heading font-bold text-xl mb-2">Submit Questions</h3>
               <p className="text-gray-700 mb-2">Use our contact form below</p>
-              <p className="text-accent">All inquiries welcome</p>
+              <a 
+                href="https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:text-primary-600 underline hover:no-underline transition-colors font-medium"
+              >
+                All inquiries welcome
+              </a>
             </div>
 
             <div className="text-center">
