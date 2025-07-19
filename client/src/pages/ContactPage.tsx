@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Clock, Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import { useEffect } from "react";
+import ContactForm from "@/components/ContactForm";
 
 const ContactPage = () => {
   useEffect(() => {
@@ -141,6 +142,9 @@ const ContactPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Contact Form */}
+      <ContactForm />
 
       {/* Social Media */}
       <section className="py-16 bg-neutral-50">
