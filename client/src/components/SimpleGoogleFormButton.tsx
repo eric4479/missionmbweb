@@ -67,7 +67,7 @@ const SimpleGoogleFormButton = () => {
                 <Phone className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-gray-900">Phone</p>
-                  <p className="text-gray-600">(321) 977-5059</p>
+                  <a href="tel:+13219775059" className="text-gray-600 hover:text-primary transition-colors">(321) 977-5059</a>
                   <p className="text-sm text-gray-500">Mon.-Sat. 8a-6p</p>
                 </div>
               </div>
@@ -76,7 +76,7 @@ const SimpleGoogleFormButton = () => {
                 <ExternalLink className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-gray-900">Online Form</p>
-                  <p className="text-gray-600">Quick quote request form</p>
+                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-primary transition-colors">Quick quote request form</a>
                   <p className="text-sm text-gray-500">Get response within 24 hours</p>
                 </div>
               </div>

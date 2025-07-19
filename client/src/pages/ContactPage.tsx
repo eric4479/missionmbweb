@@ -99,7 +99,12 @@ const ContactPage = () => {
                 <Phone className="h-8 w-8 text-white" />
               </div>
               <h3 className="font-heading font-bold text-xl mb-2">Call Us</h3>
-              <p className="text-gray-700 mb-2">(321) 977-5059</p>
+              <a
+                href="tel:+13219775059"
+                className="text-gray-700 mb-2 hover:text-accent transition-colors"
+              >
+                (321) 977-5059
+              </a>
               <a
                 href="tel:+13219775059"
                 className="text-accent hover:underline"
