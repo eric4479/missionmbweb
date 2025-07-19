@@ -3,11 +3,33 @@ import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect } from "react";
+import InternalLinkSection from "@/components/InternalLinkSection";
 
 const MetalGaragesPage = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const relatedProducts = [
+    {
+      title: "Steel Carports",
+      description: "Open-air vehicle protection for budget-friendly coverage with easy access.",
+      href: "/carports",
+      emoji: "🏠"
+    },
+    {
+      title: "Commercial Buildings", 
+      description: "Large-scale industrial and commercial facilities for business operations.",
+      href: "/commercial-buildings",
+      emoji: "🏢"
+    },
+    {
+      title: "Agricultural Barns",
+      description: "Farm buildings designed for livestock housing and agricultural equipment storage.",
+      href: "/agricultural-barns", 
+      emoji: "🚜"
+    }
+  ];
 
   return (
     <>
@@ -18,6 +40,42 @@ const MetalGaragesPage = () => {
         <meta property="og:title" content="Metal Garages Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Custom steel garages designed for Florida's climate. Vehicle storage, RV garages, and multi-bay facilities." />
         <link rel="canonical" href="/metal-garages" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "Steel Garages",
+            "description": "Custom steel garages in Florida. Car garages, RV storage, boat storage, multi-bay vehicle protection. Hurricane-resistant construction.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Mission Metal Buildings"
+            },
+            "manufacturer": {
+              "@type": "Organization",
+              "name": "Mission Metal Buildings",
+              "address": {
+                "@type": "PostalAddress",
+                "addressRegion": "FL",
+                "addressCountry": "US"
+              },
+              "telephone": "(321) 977-5059"
+            },
+            "offers": {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Mission Metal Buildings"
+              }
+            },
+            "category": "Vehicle Storage",
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "Homeowners, Vehicle Owners"
+            }
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section - Mobile Optimized */}
@@ -170,6 +228,12 @@ const MetalGaragesPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Related Products Internal Links */}
+      <InternalLinkSection 
+        title="Related Building Solutions"
+        links={relatedProducts}
+      />
     </>
   );
 };

@@ -3,11 +3,33 @@ import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect } from "react";
+import InternalLinkSection from "@/components/InternalLinkSection";
 
 const CarportsPage = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const relatedProducts = [
+    {
+      title: "Metal Garages",
+      description: "Fully enclosed vehicle protection with secure doors and enhanced security features.",
+      href: "/metal-garages",
+      emoji: "🚗"
+    },
+    {
+      title: "Agricultural Barns", 
+      description: "Large-scale agricultural facilities for livestock, equipment, and hay storage.",
+      href: "/agricultural-barns",
+      emoji: "🚜"
+    },
+    {
+      title: "Commercial Buildings",
+      description: "Industrial and commercial facilities for business operations and warehousing.",
+      href: "/commercial-buildings", 
+      emoji: "🏢"
+    }
+  ];
 
   return (
     <>
@@ -18,6 +40,42 @@ const CarportsPage = () => {
         <meta property="og:title" content="Metal Carports Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Affordable steel carports and vehicle covers. Hurricane-resistant protection for cars, RVs, and boats." />
         <link rel="canonical" href="/carports" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "Steel Carports",
+            "description": "Steel carports in Florida for cars, RVs, boats. Hurricane-resistant vehicle protection covers. Affordable custom installation available.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Mission Metal Buildings"
+            },
+            "manufacturer": {
+              "@type": "Organization",
+              "name": "Mission Metal Buildings",
+              "address": {
+                "@type": "PostalAddress",
+                "addressRegion": "FL",
+                "addressCountry": "US"
+              },
+              "telephone": "(321) 977-5059"
+            },
+            "offers": {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Mission Metal Buildings"
+              }
+            },
+            "category": "Vehicle Protection",
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "Homeowners, Vehicle Owners"
+            }
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section - Mobile Optimized */}
@@ -182,6 +240,12 @@ const CarportsPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Related Products Internal Links */}
+      <InternalLinkSection 
+        title="Related Building Solutions"
+        links={relatedProducts}
+      />
     </>
   );
 };

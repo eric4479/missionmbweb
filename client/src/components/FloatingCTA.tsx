@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Phone, MessageCircle, Wrench, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent } from "@/hooks/use-analytics";
 
 const FloatingCTA = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,6 +26,8 @@ const FloatingCTA = () => {
   }, []);
 
   const handleContactClick = () => {
+    trackEvent('floating_cta_click', 'engagement', 'get_quote');
+    
     const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform";
     const params = new URLSearchParams({
       'entry.102321168': 'Yes',
@@ -44,6 +47,7 @@ const FloatingCTA = () => {
   };
 
   const handle3DDesignerClick = () => {
+    trackEvent('floating_cta_click', 'engagement', '3d_designer');
     window.open('https://design.missionmb.com/', '_blank');
     toast({
       title: "Launching 3D Designer",
@@ -54,6 +58,7 @@ const FloatingCTA = () => {
   };
 
   const handleCallClick = () => {
+    trackEvent('floating_cta_click', 'engagement', 'phone_call');
     window.location.href = 'tel:+13219775059';
     setIsOpen(false);
   };

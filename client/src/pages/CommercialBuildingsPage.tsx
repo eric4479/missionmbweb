@@ -3,11 +3,33 @@ import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect } from "react";
+import InternalLinkSection from "@/components/InternalLinkSection";
 
 const CommercialBuildingsPage = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const relatedProducts = [
+    {
+      title: "Agricultural Barns",
+      description: "Large-scale farm buildings for livestock, equipment storage, and agricultural operations.",
+      href: "/agricultural-barns",
+      emoji: "🚜"
+    },
+    {
+      title: "Metal Garages", 
+      description: "Secure vehicle storage facilities with customizable layouts and security features.",
+      href: "/metal-garages",
+      emoji: "🚗"
+    },
+    {
+      title: "Steel Carports",
+      description: "Open-air vehicle protection and shade structures for cost-effective coverage.",
+      href: "/carports", 
+      emoji: "🏠"
+    }
+  ];
 
   return (
     <>
@@ -18,6 +40,42 @@ const CommercialBuildingsPage = () => {
         <meta property="og:title" content="Commercial Metal Buildings Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Premium commercial metal buildings designed for Florida's climate. Steel warehouses, industrial facilities, and retail spaces." />
         <link rel="canonical" href="/commercial-buildings" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "Commercial Steel Buildings",
+            "description": "Commercial steel buildings in Florida. Warehouses, industrial facilities, retail spaces, office buildings. Hurricane-rated, energy-efficient.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Mission Metal Buildings"
+            },
+            "manufacturer": {
+              "@type": "Organization",
+              "name": "Mission Metal Buildings",
+              "address": {
+                "@type": "PostalAddress",
+                "addressRegion": "FL",
+                "addressCountry": "US"
+              },
+              "telephone": "(321) 977-5059"
+            },
+            "offers": {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Mission Metal Buildings"
+              }
+            },
+            "category": "Commercial Buildings",
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "Business Owners, Industrial Companies"
+            }
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section - Mobile Optimized */}
@@ -158,6 +216,12 @@ const CommercialBuildingsPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Related Products Internal Links */}
+      <InternalLinkSection 
+        title="Related Building Solutions"
+        links={relatedProducts}
+      />
     </>
   );
 };

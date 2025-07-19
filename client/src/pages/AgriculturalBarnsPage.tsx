@@ -3,11 +3,33 @@ import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect } from "react";
+import InternalLinkSection from "@/components/InternalLinkSection";
 
 const AgriculturalBarnsPage = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const relatedProducts = [
+    {
+      title: "Metal Garages",
+      description: "Secure vehicle storage and equipment protection with hurricane-resistant construction.",
+      href: "/metal-garages",
+      emoji: "🚗"
+    },
+    {
+      title: "Commercial Buildings", 
+      description: "Large-scale industrial and warehouse facilities for business operations.",
+      href: "/commercial-buildings",
+      emoji: "🏢"
+    },
+    {
+      title: "Steel Carports",
+      description: "Affordable vehicle protection covers for cars, RVs, and boats.",
+      href: "/carports", 
+      emoji: "🏠"
+    }
+  ];
 
   return (
     <>
@@ -18,6 +40,42 @@ const AgriculturalBarnsPage = () => {
         <meta property="og:title" content="Agricultural Metal Barns Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Custom steel barns for livestock, equipment, and agricultural storage. Built for Florida's farming conditions." />
         <link rel="canonical" href="/agricultural-barns" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "Agricultural Metal Barns",
+            "description": "Custom steel farm barns in Florida. Livestock housing, equipment storage, hay barns, horse stables. Hurricane-resistant agricultural buildings.",
+            "brand": {
+              "@type": "Brand",
+              "name": "Mission Metal Buildings"
+            },
+            "manufacturer": {
+              "@type": "Organization",
+              "name": "Mission Metal Buildings",
+              "address": {
+                "@type": "PostalAddress",
+                "addressRegion": "FL",
+                "addressCountry": "US"
+              },
+              "telephone": "(321) 977-5059"
+            },
+            "offers": {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "priceCurrency": "USD",
+              "seller": {
+                "@type": "Organization",
+                "name": "Mission Metal Buildings"
+              }
+            },
+            "category": "Agricultural Buildings",
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "Farmers, Agricultural Businesses"
+            }
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section - Mobile Optimized */}
@@ -182,6 +240,12 @@ const AgriculturalBarnsPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Related Products Internal Links */}
+      <InternalLinkSection 
+        title="Related Building Solutions"
+        links={relatedProducts}
+      />
     </>
   );
 };

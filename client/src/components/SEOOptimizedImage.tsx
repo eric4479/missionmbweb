@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { cn } from '@/lib/utils';
-import LazyImage from './LazyImage';
-import { useMobileOptimizations } from '@/hooks/use-mobile-optimizations';
+import { useState } from "react";
 
 interface SEOOptimizedImageProps {
   src: string;
@@ -11,115 +8,86 @@ interface SEOOptimizedImageProps {
   width?: number;
   height?: number;
   priority?: boolean;
-  sizes?: string;
-  quality?: 'low' | 'medium' | 'high';
-  loading?: 'eager' | 'lazy';
+  caption?: string;
+  lazy?: boolean;
 }
 
-const SEOOptimizedImage = ({
-  src,
-  alt,
-  title,
-  className,
-  width,
+const SEOOptimizedImage = ({ 
+  src, 
+  alt, 
+  title, 
+  className = "", 
+  width, 
   height,
   priority = false,
-  sizes,
-  quality = 'high',
-  loading = 'lazy'
+  caption,
+  lazy = true
 }: SEOOptimizedImageProps) => {
-  const { isMobile, connectionSpeed } = useMobileOptimizations();
-  const [hasError, setHasError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
-  // Generate responsive sizes based on device and connection
-  const getResponsiveSizes = () => {
-    if (sizes) return sizes;
-    
-    if (isMobile) {
-      return connectionSpeed === 'slow' 
-        ? '(max-width: 768px) 90vw, 50vw'
-        : '(max-width: 768px) 100vw, 50vw';
-    }
-    
-    return '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw';
+  const handleImageLoad = () => {
+    setImageLoaded(true);
   };
 
-  // Optimize src based on device capabilities
-  const getOptimizedSrc = () => {
-    if (hasError) return src;
-    
-    // Use WebP if supported, fallback to original
-    const supportsWebP = () => {
-      if (typeof window === 'undefined') return false;
-      const canvas = document.createElement('canvas');
-      canvas.width = 1;
-      canvas.height = 1;
-      return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
-    };
-
-    if (supportsWebP() && !src.includes('.webp')) {
-      return src.replace(/\.(jpg|jpeg|png)$/i, '.webp');
-    }
-    
-    return src;
+  const handleImageError = () => {
+    setImageError(true);
   };
 
-  // Generate srcSet for responsive images
-  const generateSrcSet = () => {
-    const baseSrc = getOptimizedSrc();
-    const extension = baseSrc.split('.').pop();
-    const baseName = baseSrc.replace(`.${extension}`, '');
-    
-    // Generate different sizes for responsive loading
-    const sizes = [400, 800, 1200, 1600];
-    return sizes
-      .map(size => `${baseName}_${size}w.${extension} ${size}w`)
-      .join(', ');
-  };
-
-  const handleError = () => {
-    setHasError(true);
-  };
+  // Generate WebP and fallback sources
+  const webpSrc = src.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+  const fallbackSrc = src;
 
   return (
-    <picture className={cn('block', className)}>
-      {/* WebP source for modern browsers */}
-      <source
-        srcSet={generateSrcSet()}
-        sizes={getResponsiveSizes()}
-        type="image/webp"
-      />
+    <figure className={`relative ${className}`}>
+      {!imageError ? (
+        <picture>
+          <source srcSet={webpSrc} type="image/webp" />
+          <img
+            src={fallbackSrc}
+            alt={alt}
+            title={title}
+            width={width}
+            height={height}
+            loading={priority ? "eager" : lazy ? "lazy" : "eager"}
+            fetchPriority={priority ? "high" : "auto"}
+            onLoad={handleImageLoad}
+            onError={handleImageError}
+            className={`transition-opacity duration-300 ${
+              imageLoaded ? 'opacity-100' : 'opacity-0'
+            } ${className}`}
+            style={{
+              maxWidth: '100%',
+              height: 'auto',
+            }}
+          />
+        </picture>
+      ) : (
+        <div 
+          className={`bg-neutral-200 flex items-center justify-center text-neutral-500 ${className}`}
+          style={{ width: width || '100%', height: height || 200 }}
+        >
+          <span className="text-sm">Image unavailable</span>
+        </div>
+      )}
       
-      {/* Fallback image */}
-      <LazyImage
-        src={getOptimizedSrc()}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        className={cn(
-          'w-full h-auto',
-          'text-crisp',
-          quality === 'high' && 'high-contrast',
-          className
-        )}
-        onError={handleError}
-      />
+      {caption && (
+        <figcaption className="text-sm text-neutral-600 mt-2 text-center italic">
+          {caption}
+        </figcaption>
+      )}
       
-      {/* Hidden image for SEO (schema.org compliance) */}
-      <img
-        src={src}
-        alt={alt}
-        title={title}
-        width={width}
-        height={height}
-        loading={loading}
-        decoding="async"
-        className="sr-only"
-        itemProp="image"
-        aria-hidden="true"
-      />
-    </picture>
+      {/* Placeholder while loading */}
+      {!imageLoaded && !imageError && (
+        <div 
+          className="absolute inset-0 bg-neutral-200 animate-pulse"
+          style={{ 
+            width: width || '100%', 
+            height: height || '100%' 
+          }}
+        />
+      )}
+    </figure>
   );
 };
 

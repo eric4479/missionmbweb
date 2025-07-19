@@ -1,136 +1,148 @@
-import { useEffect } from 'react';
-import { useMobileOptimizations } from '@/hooks/use-mobile-optimizations';
+import { useEffect } from "react";
 
-const WebVitalsOptimizer = () => {
-  const { isMobile, connectionSpeed } = useMobileOptimizations();
+interface WebVitalsOptimizerProps {
+  children: React.ReactNode;
+}
 
+const WebVitalsOptimizer = ({ children }: WebVitalsOptimizerProps) => {
   useEffect(() => {
-    // Optimize based on device and connection
-    const optimizeForDevice = () => {
-      const root = document.documentElement;
+    // Preconnect to external domains
+    const preconnectDomains = [
+      'https://fonts.googleapis.com',
+      'https://fonts.gstatic.com',
+      'https://design.missionmb.com'
+    ];
 
-      if (isMobile) {
-        // Mobile optimizations
-        root.style.setProperty('--scroll-behavior', 'smooth');
-        document.body.style.touchAction = 'manipulation';
-        
-        // Reduce image quality on slow connections
-        if (connectionSpeed === 'slow') {
-          root.style.setProperty('--image-quality', '75');
-          document.body.classList.add('reduced-motion');
-        }
-      }
-
-      // Preload critical fonts
-      const fontLink = document.createElement('link');
-      fontLink.rel = 'preload';
-      fontLink.href = 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2';
-      fontLink.as = 'font';
-      fontLink.type = 'font/woff2';
-      fontLink.crossOrigin = 'anonymous';
-      document.head.appendChild(fontLink);
-    };
-
-    optimizeForDevice();
-
-    // Implement intersection observer for lazy loading optimization
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: isMobile ? '50px' : '100px'
-    };
-
-    const imageObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const img = entry.target as HTMLImageElement;
-          if (img.dataset.src) {
-            img.src = img.dataset.src;
-            img.removeAttribute('data-src');
-            imageObserver.unobserve(img);
-          }
-        }
-      });
-    }, observerOptions);
-
-    // Observe all images with data-src
-    const lazyImages = document.querySelectorAll('img[data-src]');
-    lazyImages.forEach((img) => imageObserver.observe(img));
-
-    // Resource hints for better loading
-    const addResourceHints = () => {
-      // DNS prefetch for external domains
-      const domains = [
-        'design.missionmb.com',
-        'docs.google.com',
-        'fonts.googleapis.com',
-        'fonts.gstatic.com'
-      ];
-
-      domains.forEach(domain => {
-        const link = document.createElement('link');
-        link.rel = 'dns-prefetch';
-        link.href = `//${domain}`;
-        document.head.appendChild(link);
-      });
-
-      // Preconnect to critical domains
-      const preconnectDomains = [
-        'https://fonts.googleapis.com',
-        'https://fonts.gstatic.com'
-      ];
-
-      preconnectDomains.forEach(domain => {
-        const link = document.createElement('link');
-        link.rel = 'preconnect';
-        link.href = domain;
-        link.crossOrigin = 'anonymous';
-        document.head.appendChild(link);
-      });
-    };
-
-    addResourceHints();
-
-    // Performance monitoring for images
-    const monitorImagePerformance = () => {
-      if ('PerformanceObserver' in window) {
-        const imageObserver = new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) {
-            if (entry.initiatorType === 'img' && entry.duration > 1000) {
-              console.warn('🐌 Slow image load:', entry.name, `${entry.duration.toFixed(2)}ms`);
-            }
-          }
-        });
-
-        imageObserver.observe({ entryTypes: ['resource'] });
-      }
-    };
-
-    monitorImagePerformance();
-
-    return () => {
-      imageObserver.disconnect();
-    };
-  }, [isMobile, connectionSpeed]);
-
-  // Optimize CSS loading
-  useEffect(() => {
-    // Load non-critical CSS asynchronously
-    const loadCSS = (href: string) => {
+    preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = href;
-      link.media = 'print';
-      link.onload = () => {
-        link.media = 'all';
-      };
+      link.rel = 'preconnect';
+      link.href = domain;
       document.head.appendChild(link);
+    });
+
+    // DNS prefetch for performance
+    const dnsPrefetchDomains = [
+      'https://docs.google.com',
+      'https://www.google.com'
+    ];
+
+    dnsPrefetchDomains.forEach(domain => {
+      const link = document.createElement('link');
+      link.rel = 'dns-prefetch';
+      link.href = domain;
+      document.head.appendChild(link);
+    });
+
+    // Optimize font loading
+    const fontOptimization = () => {
+      const fontLinks = document.querySelectorAll('link[href*="fonts.googleapis.com"]');
+      fontLinks.forEach(link => {
+        link.setAttribute('rel', 'preload');
+        link.setAttribute('as', 'style');
+        link.setAttribute('onload', "this.onload=null;this.rel='stylesheet'");
+      });
     };
 
-    // Add any non-critical stylesheets here
-    // loadCSS('/path/to/non-critical.css');
+    // Reduce layout shifts by setting image dimensions
+    const optimizeImages = () => {
+      const images = document.querySelectorAll('img:not([width]):not([height])');
+      images.forEach((img: any) => {
+        // Set aspect ratio to prevent layout shift
+        img.style.aspectRatio = 'auto';
+        img.style.height = 'auto';
+      });
+    };
+
+    // Intersection Observer for lazy loading optimization
+    const observeElements = () => {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const element = entry.target as HTMLElement;
+                element.classList.add('animate-fadeInUp');
+                observer.unobserve(element);
+              }
+            });
+          },
+          { 
+            rootMargin: '50px 0px',
+            threshold: 0.1 
+          }
+        );
+
+        // Observe all sections for animation
+        const sections = document.querySelectorAll('section');
+        sections.forEach(section => observer.observe(section));
+      }
+    };
+
+    // Optimize critical rendering path
+    const optimizeCriticalPath = () => {
+      // Move non-critical CSS to end of head
+      const nonCriticalStyles = document.querySelectorAll('link[rel="stylesheet"]:not([data-critical])');
+      nonCriticalStyles.forEach(link => {
+        link.setAttribute('media', 'print');
+        link.setAttribute('onload', "this.media='all'; this.onload=null;");
+      });
+    };
+
+    // Run optimizations
+    fontOptimization();
+    optimizeImages();
+    observeElements();
+    optimizeCriticalPath();
+
+    // Performance monitoring
+    if ('PerformanceObserver' in window) {
+      try {
+        // Monitor Largest Contentful Paint (LCP)
+        const lcpObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const lastEntry = entries[entries.length - 1];
+          console.log(`LCP: ${lastEntry.startTime.toFixed(2)}ms`);
+        });
+        lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+
+        // Monitor First Input Delay (FID)
+        const fidObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          entries.forEach(entry => {
+            console.log(`FID: ${entry.processingStart - entry.startTime}ms`);
+          });
+        });
+        fidObserver.observe({ entryTypes: ['first-input'] });
+
+        // Monitor Cumulative Layout Shift (CLS)
+        const clsObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          entries.forEach(entry => {
+            if (!entry.hadRecentInput) {
+              console.log(`CLS: ${entry.value}`);
+            }
+          });
+        });
+        clsObserver.observe({ entryTypes: ['layout-shift'] });
+      } catch (error) {
+        console.warn('Performance monitoring not supported');
+      }
+    }
+
+    // Cleanup function
+    return () => {
+      // Remove added elements if needed
+      const addedLinks = document.querySelectorAll('link[rel="preconnect"], link[rel="dns-prefetch"]');
+      addedLinks.forEach(link => {
+        if (preconnectDomains.includes(link.getAttribute('href')!) || 
+            dnsPrefetchDomains.includes(link.getAttribute('href')!)) {
+          link.remove();
+        }
+      });
+    };
   }, []);
 
-  return null;
+  return <>{children}</>;
 };
 
 export default WebVitalsOptimizer;

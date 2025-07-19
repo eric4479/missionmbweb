@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Phone, Mail, MapPin, ExternalLink } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import MobileOptimizedButton from "./MobileOptimizedButton";
+import { trackEvent } from "@/hooks/use-analytics";
 
 const SimpleGoogleFormButton = () => {
   const [isOpening, setIsOpening] = useState(false);
@@ -11,6 +12,9 @@ const SimpleGoogleFormButton = () => {
 
   const handleGoogleFormClick = () => {
     setIsOpening(true);
+    
+    // Track contact form click
+    trackEvent('contact_form_click', 'engagement', 'google_form');
     
     try {
       // Open Google Form in new tab

@@ -15,6 +15,7 @@ import CriticalCSS from "@/components/CriticalCSS";
 import ImagePreloader from "@/components/ImagePreloader";
 import PerformanceMonitorEnhanced from "@/components/PerformanceMonitorEnhanced";
 import { useMobileOptimizations } from "@/hooks/use-mobile-optimizations";
+import TrustSignals from "@/components/TrustSignals";
 
 const Home = () => {
   const { isMobile, connectionSpeed } = useMobileOptimizations();
@@ -112,6 +113,7 @@ const Home = () => {
       <main>
         <HeroBanner />
         <Benefits />
+        <TrustSignals />
         <ProcessSteps />
         <FeaturedBuildings />
         <Gallery />

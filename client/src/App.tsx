@@ -23,12 +23,19 @@ import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import Accessibility from "@/pages/Accessibility";
 import AdminContactsPage from "@/pages/AdminContactsPage";
+import OrlandoPage from "@/pages/OrlandoPage";
+import TampaPage from "@/pages/TampaPage";
+import JacksonvillePage from "@/pages/JacksonvillePage";
 import NotFound from "@/pages/not-found";
 import { queryClient } from "@/lib/queryClient";
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import WebVitalsReporter from "@/components/WebVitalsReporter";
 import PerformanceOptimizer from "@/components/PerformanceOptimizer";
 import CriticalCSS from "@/components/CriticalCSS";
+import WebVitalsOptimizer from "@/components/WebVitalsOptimizer";
+import CriticalResourcePreloader from "@/components/CriticalResourcePreloader";
+import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
+import { initGA, useAnalytics } from "@/hooks/use-analytics";
 
 import "./index.css";
 
@@ -54,45 +61,68 @@ const LoadingSpinner = () => (
   </div>
 );
 
+function Router() {
+  // Track page views when routes change
+  useAnalytics();
+  
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/products" component={Products} />
+          <Route path="/gallery" component={GalleryPage} />
+          <Route path="/faq" component={FAQPage} />
+          <Route path="/about" component={AboutPage} />
+          <Route path="/contact" component={ContactPage} />
+          <Route path="/carports" component={CarportsPage} />
+          <Route path="/metal-garages" component={MetalGaragesPage} />
+          <Route path="/agricultural-barns" component={AgriculturalBarnsPage} />
+          <Route path="/commercial-buildings" component={CommercialBuildingsPage} />
+          <Route path="/configurator" component={ConfiguratorPage} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/terms-of-service" component={TermsOfService} />
+          <Route path="/accessibility" component={Accessibility} />
+          <Route path="/orlando" component={OrlandoPage} />
+          <Route path="/tampa" component={TampaPage} />
+          <Route path="/jacksonville" component={JacksonvillePage} />
+          <Route path="/admin/contacts" component={AdminContactsPage} />
+          <Route component={NotFound} />
+        </Switch>
+      </Suspense>
+  );
+}
+
 function App() {
+  // Initialize Google Analytics when app loads
+  useEffect(() => {
+    if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
+      initGA();
+    }
+  }, []);
+
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <CriticalCSS />
-        <WebVitalsReporter />
-        <PerformanceOptimizer />
-        <TooltipProvider>
+        <WebVitalsOptimizer>
+          <CriticalCSS />
+          <CriticalResourcePreloader />
+          <MobilePerformanceOptimizer />
+          <WebVitalsReporter />
+          <PerformanceOptimizer />
+          <TooltipProvider>
           <div className="flex flex-col min-h-screen">
             <Navbar />
             <main className="flex-1">
-              <Suspense fallback={<LoadingSpinner />}>
-                <Switch>
-                    <Route path="/" component={Home} />
-                    <Route path="/products" component={Products} />
-                    <Route path="/gallery" component={GalleryPage} />
-                    <Route path="/faq" component={FAQPage} />
-                    <Route path="/about" component={AboutPage} />
-                    <Route path="/contact" component={ContactPage} />
-                    <Route path="/carports" component={CarportsPage} />
-                    <Route path="/metal-garages" component={MetalGaragesPage} />
-                    <Route path="/agricultural-barns" component={AgriculturalBarnsPage} />
-                    <Route path="/commercial-buildings" component={CommercialBuildingsPage} />
-                    <Route path="/configurator" component={ConfiguratorPage} />
-                    <Route path="/privacy-policy" component={PrivacyPolicy} />
-                    <Route path="/terms-of-service" component={TermsOfService} />
-                    <Route path="/accessibility" component={Accessibility} />
-                    <Route path="/admin/contacts" component={AdminContactsPage} />
-                    <Route component={NotFound} />
-                  </Switch>
-                </Suspense>
-              </main>
+              <Router />
+            </main>
               <Footer />
               <BackToTop />
               <FloatingCTA />
               <Toaster />
             </div>
           </TooltipProvider>
-        </QueryClientProvider>
+        </WebVitalsOptimizer>
+      </QueryClientProvider>
     </ErrorBoundary>
   );
 }
