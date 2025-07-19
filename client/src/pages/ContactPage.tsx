@@ -46,6 +46,13 @@ const ContactPage = () => {
           }}
           aria-hidden="true"
         ></div>
+        {/* Preload contact page hero image */}
+        <link 
+          rel="preload" 
+          href="/assets/images/buildings/categorized/garages/G1.webp"
+          as="image"
+          fetchPriority="high"
+        />
 
         <div className="container mx-auto px-4 relative z-20">
           <div className="max-w-3xl mx-auto text-center">

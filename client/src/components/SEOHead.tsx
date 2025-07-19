@@ -77,6 +77,13 @@ const SEOHead = ({
       {/* Preload critical LCP image */}
       <link 
         rel="preload" 
+        href="/assets/images/buildings/categorized/commercial/M1.webp" 
+        as="image" 
+        fetchPriority="high"
+        type="image/webp"
+      />
+      <link 
+        rel="preload" 
         href="/assets/images/buildings/categorized/commercial/M3.webp" 
         as="image" 
         fetchPriority="high"

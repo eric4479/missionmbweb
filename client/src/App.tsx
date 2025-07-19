@@ -26,6 +26,9 @@ import AdminContactsPage from "@/pages/AdminContactsPage";
 import NotFound from "@/pages/not-found";
 import { queryClient } from "@/lib/queryClient";
 import { Suspense, lazy } from "react";
+import WebVitalsReporter from "@/components/WebVitalsReporter";
+import PerformanceOptimizer from "@/components/PerformanceOptimizer";
+import CriticalCSS from "@/components/CriticalCSS";
 
 import "./index.css";
 
@@ -55,6 +58,9 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
+        <CriticalCSS />
+        <WebVitalsReporter />
+        <PerformanceOptimizer />
         <TooltipProvider>
           <div className="flex flex-col min-h-screen">
             <Navbar />

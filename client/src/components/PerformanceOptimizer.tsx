@@ -39,7 +39,7 @@ const PerformanceOptimizer = () => {
     `;
     document.head.appendChild(style);
 
-    // Optimize images with intersection observer
+    // Optimize images with intersection observer and performance tracking
     const optimizeImages = () => {
       const images = document.querySelectorAll('img[data-src]');
       const imageObserver = new IntersectionObserver((entries) => {
@@ -48,6 +48,13 @@ const PerformanceOptimizer = () => {
             const img = entry.target as HTMLImageElement;
             const src = img.getAttribute('data-src');
             if (src) {
+              const startTime = performance.now();
+              img.onload = () => {
+                const loadTime = performance.now() - startTime;
+                if (loadTime > 200) {
+                  console.warn(`Slow image load: ${src} took ${loadTime.toFixed(2)}ms`);
+                }
+              };
               img.src = src;
               img.removeAttribute('data-src');
               imageObserver.unobserve(img);
@@ -55,12 +62,42 @@ const PerformanceOptimizer = () => {
           }
         });
       }, {
-        rootMargin: '50px 0px',
+        rootMargin: '150px 0px', // Increased preload margin
         threshold: 0.01
       });
 
       images.forEach((img) => imageObserver.observe(img));
     };
+
+    // Track Core Web Vitals
+    const trackCoreWebVitals = () => {
+      if ('PerformanceObserver' in window) {
+        // LCP tracking
+        const lcpObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const lastEntry = entries[entries.length - 1];
+          const lcp = lastEntry.startTime;
+          console.log(`🎯 LCP: ${lcp.toFixed(2)}ms`, lcp > 2500 ? '❌ Needs improvement' : '✅ Good');
+        });
+        lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+
+        // CLS tracking  
+        let clsValue = 0;
+        const clsObserver = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!(entry as any).hadRecentInput) {
+              clsValue += (entry as any).value;
+            }
+          }
+          if (clsValue > 0) {
+            console.log(`📐 CLS: ${clsValue.toFixed(4)}`, clsValue > 0.1 ? '❌ Needs improvement' : '✅ Good');
+          }
+        });
+        clsObserver.observe({ entryTypes: ['layout-shift'] });
+      }
+    };
+
+    trackCoreWebVitals();
 
     // Run optimization after page load
     if (document.readyState === 'complete') {

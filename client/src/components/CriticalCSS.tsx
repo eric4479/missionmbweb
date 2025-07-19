@@ -106,3 +106,70 @@ const CriticalCSS = () => {
 };
 
 export default CriticalCSS;
+import React from 'react';
+
+const CriticalCSS = () => {
+  const criticalCSS = `
+    /* Critical CSS for above-fold content */
+    .hero-section {
+      height: 100vh;
+      background-color: #1e3a8a;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hero-background {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+      z-index: 10;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      color: white;
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    /* Prevent layout shift */
+    .building-card {
+      aspect-ratio: 4/3;
+      width: 100%;
+    }
+    
+    .building-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Font loading optimization */
+    .font-heading {
+      font-display: swap;
+    }
+  `;
+
+  return (
+    <style
+      dangerouslySetInnerHTML={{
+        __html: criticalCSS,
+      }}
+    />
+  );
+};
+
+export default CriticalCSS;
