@@ -128,6 +128,13 @@ Changelog:
   * Contact form now shows single button to open Google Form in new tab
   * Maintained professional design with contact info and 3D Designer promotion
   * Clean, simple user experience without unnecessary steps
+- July 19, 2025: Implemented enhanced floating call-to-action button:
+  * Replaced basic floating action button with advanced FloatingCTA component
+  * Features expandable menu with 3D Designer, Get Quote, and Call Now options
+  * Appears after scrolling 200px with smooth animations and pulsing effect
+  * Includes backdrop blur, staggered menu animations, and toast notifications
+  * Integrates with Google Form for contact submissions
+  * Responsive design works on all device sizes
 ```
 
 ## User Preferences

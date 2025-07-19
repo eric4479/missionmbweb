@@ -7,7 +7,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
-import FloatingActionButton from "@/components/FloatingActionButton";
+import FloatingCTA from "@/components/FloatingCTA";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import GalleryPage from "@/pages/GalleryPage";
@@ -82,7 +82,7 @@ function App() {
               </main>
               <Footer />
               <BackToTop />
-              <FloatingActionButton />
+              <FloatingCTA />
               <Toaster />
             </div>
           </TooltipProvider>
