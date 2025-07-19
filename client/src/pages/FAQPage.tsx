@@ -18,11 +18,12 @@ const FAQPage = () => {
   return (
     <>
       <Helmet>
-        <title>Frequently Asked Questions | Mission Metal Buildings</title>
+        <title>Metal Buildings FAQ Florida | Common Questions</title>
         <meta 
           name="description" 
-          content="Find answers to common questions about our metal buildings, installation process, pricing, and specifications for Florida metal structures."
+          content="Get answers about Florida metal buildings: installation, pricing, permits, customization options. Common questions about steel structures answered."
         />
+        <link rel="canonical" href="/faq" />
       </Helmet>
       
       <div className="py-8 bg-white">

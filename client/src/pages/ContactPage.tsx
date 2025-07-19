@@ -18,17 +18,16 @@ const ContactPage = () => {
   return (
     <>
       <Helmet>
-        <title>
-          Contact Mission Metal Buildings - Get Your Free Quote Today
-        </title>
+        <title>Contact Florida Metal Buildings | Free Quote Today</title>
         <meta
           name="description"
-          content="Contact Mission Metal Buildings for custom metal structures in Florida. Call (321) 977-5059 or use our 3D Designer for instant quotes."
+          content="Contact Mission Metal Buildings for Florida steel structures. Call (321) 977-5059 for free quotes. 3D designer available for instant pricing."
         />
         <meta
           name="keywords"
           content="contact metal buildings Florida, free quote, custom metal buildings, Florida contractor"
         />
+        <link rel="canonical" href="/contact" />
       </Helmet>
 
       {/* Hero Section - Mobile Optimized */}

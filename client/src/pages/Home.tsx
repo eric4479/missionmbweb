@@ -104,8 +104,8 @@ const Home = () => {
       <ImagePreloader images={criticalImages} priority={true} />
       <PerformanceMonitorEnhanced />
       <SEOHead 
-        title="Premium Steel Buildings & Metal Structures"
-        description={`Custom steel buildings, carports, garages, and commercial structures in Florida. ${isMobile ? 'Mobile-optimized ' : ''}Quality construction, competitive pricing, and expert installation. Get your free quote today!`}
+        title="Steel Buildings Florida | Mission Metal Buildings"
+        description="Custom steel buildings in Florida. Metal garages, barns, carports & commercial structures. Hurricane-resistant, affordable. Free quotes available."
         structured={structuredData}
       />
 

@@ -12,8 +12,8 @@ const CommercialBuildingsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Commercial Metal Buildings Florida | Steel Warehouses & Industrial Buildings</title>
-        <meta name="description" content="Premium commercial metal buildings in Florida. Steel warehouses, industrial facilities, retail spaces, and office buildings. Hurricane-rated, energy-efficient structures." />
+        <title>Commercial Steel Buildings Florida | Warehouses</title>
+        <meta name="description" content="Commercial steel buildings in Florida. Warehouses, industrial facilities, retail spaces, office buildings. Hurricane-rated, energy-efficient." />
         <meta name="keywords" content="commercial metal buildings Florida, steel warehouses, industrial buildings, metal office buildings, retail metal structures, commercial steel construction, pre-engineered metal buildings, Florida commercial construction" />
         <meta property="og:title" content="Commercial Metal Buildings Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Premium commercial metal buildings designed for Florida's climate. Steel warehouses, industrial facilities, and retail spaces." />

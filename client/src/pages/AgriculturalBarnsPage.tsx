@@ -12,8 +12,8 @@ const AgriculturalBarnsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Agricultural Metal Barns Florida | Steel Livestock Barns & Farm Buildings</title>
-        <meta name="description" content="Custom agricultural metal barns in Florida. Steel livestock barns, horse stables, hay storage, equipment barns, and dairy facilities. Hurricane-resistant farm buildings." />
+        <title>Steel Farm Barns Florida | Agricultural Buildings</title>
+        <meta name="description" content="Custom steel farm barns in Florida. Livestock housing, equipment storage, hay barns, horse stables. Hurricane-resistant agricultural buildings." />
         <meta name="keywords" content="agricultural metal barns Florida, steel livestock barns, horse barns, hay storage buildings, farm equipment storage, dairy barns, poultry houses, steel farm buildings Florida" />
         <meta property="og:title" content="Agricultural Metal Barns Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Custom steel barns for livestock, equipment, and agricultural storage. Built for Florida's farming conditions." />

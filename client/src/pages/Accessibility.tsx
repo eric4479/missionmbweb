@@ -9,8 +9,9 @@ const Accessibility = () => {
   return (
     <>
       <Helmet>
-        <title>Accessibility Statement - Mission Metal Buildings</title>
-        <meta name="description" content="Mission Metal Buildings is committed to ensuring digital accessibility for people with disabilities." />
+        <title>Accessibility | Mission Metal Buildings Florida</title>
+        <meta name="description" content="Digital accessibility statement for Mission Metal Buildings. Our commitment to inclusive web design for users with disabilities." />
+        <link rel="canonical" href="/accessibility" />
       </Helmet>
 
       <div className="container mx-auto px-4 py-16">

@@ -10,8 +10,8 @@ const TermsOfService = () => {
   return (
     <>
       <Helmet>
-        <title>Terms of Service | Mission Metal Buildings</title>
-        <meta name="description" content="Terms of Service for Mission Metal Buildings. Review our terms and conditions for metal building services in Florida." />
+        <title>Terms of Service | Mission Metal Buildings Florida</title>
+        <meta name="description" content="Terms and conditions for Mission Metal Buildings Florida. Review our service terms for steel building construction and installation." />
         <link rel="canonical" href="/terms-of-service" />
       </Helmet>
       

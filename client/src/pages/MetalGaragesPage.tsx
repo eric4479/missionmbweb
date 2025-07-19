@@ -12,8 +12,8 @@ const MetalGaragesPage = () => {
   return (
     <>
       <Helmet>
-        <title>Metal Garages Florida | Steel Car Garages & Vehicle Storage Buildings</title>
-        <meta name="description" content="Custom metal garages in Florida. Hurricane-resistant steel car garages, RV storage, boat storage, and multi-bay vehicle protection. Built for Florida weather." />
+        <title>Steel Garages Florida | Metal Vehicle Storage</title>
+        <meta name="description" content="Custom steel garages in Florida. Car garages, RV storage, boat storage, multi-bay vehicle protection. Hurricane-resistant construction." />
         <meta name="keywords" content="metal garages Florida, steel car garages, RV storage buildings, boat storage, vehicle protection, hurricane resistant garages, multi-bay garages, steel storage buildings Florida" />
         <meta property="og:title" content="Metal Garages Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Custom steel garages designed for Florida's climate. Vehicle storage, RV garages, and multi-bay facilities." />

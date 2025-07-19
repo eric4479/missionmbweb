@@ -9,8 +9,9 @@ const PrivacyPolicy = () => {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy - Mission Metal Buildings</title>
-        <meta name="description" content="Privacy Policy for Mission Metal Buildings - How we protect and use your personal information." />
+        <title>Privacy Policy | Mission Metal Buildings Florida</title>
+        <meta name="description" content="Privacy policy for Mission Metal Buildings. Learn how we protect your personal information and data when using our services." />
+        <link rel="canonical" href="/privacy-policy" />
       </Helmet>
 
       <div className="container mx-auto px-4 py-16">

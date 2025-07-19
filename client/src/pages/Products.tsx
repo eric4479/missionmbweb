@@ -38,9 +38,10 @@ const Products = () => {
   return (
     <>
       <Helmet>
-        <title>Metal Building Products - Mission Metal Buildings Florida</title>
-        <meta name="description" content="Explore our comprehensive range of metal building products including commercial buildings, garages, barns, and carports. Built for Florida's climate." />
+        <title>Metal Buildings Florida | Steel Structures & Products</title>
+        <meta name="description" content="Steel building products in Florida: commercial buildings, metal garages, agricultural barns, and carports. Hurricane-resistant construction." />
         <meta name="keywords" content="metal buildings, commercial buildings, garages, barns, carports, Florida metal structures" />
+        <link rel="canonical" href="/products" />
       </Helmet>
 
       {/* Hero Section - Mobile Optimized */}

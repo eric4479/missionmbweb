@@ -12,8 +12,8 @@ const CarportsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Metal Carports Florida | Steel Carports & Vehicle Shade Structures</title>
-        <meta name="description" content="Custom metal carports in Florida. Steel carports, RV covers, boat covers, and vehicle shade structures. Hurricane-resistant, affordable vehicle protection." />
+        <title>Steel Carports Florida | Vehicle Protection Covers</title>
+        <meta name="description" content="Steel carports in Florida for cars, RVs, boats. Hurricane-resistant vehicle protection covers. Affordable custom installation available." />
         <meta name="keywords" content="metal carports Florida, steel carports, RV covers, boat covers, vehicle shade structures, carport installation Florida, hurricane resistant carports, aluminum carports" />
         <meta property="og:title" content="Metal Carports Florida | Mission Metal Buildings" />
         <meta property="og:description" content="Affordable steel carports and vehicle covers. Hurricane-resistant protection for cars, RVs, and boats." />

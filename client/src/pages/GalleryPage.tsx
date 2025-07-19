@@ -35,11 +35,12 @@ const GalleryPage = () => {
   return (
     <>
       <Helmet>
-        <title>Project Gallery | Mission Metal Buildings</title>
+        <title>Steel Building Gallery Florida | Project Photos</title>
         <meta 
           name="description" 
-          content="Browse our gallery of completed metal building projects throughout Florida including barns, garages, workshops, and commercial structures."
+          content="View completed Florida steel building projects: metal garages, barns, commercial buildings, carports. Real photos of quality construction work."
         />
+        <link rel="canonical" href="/gallery" />
       </Helmet>
       
       <div className="py-8 bg-white">

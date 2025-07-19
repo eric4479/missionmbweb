@@ -12,11 +12,12 @@ const AboutPage = () => {
   return (
     <>
       <Helmet>
-        <title>About Us | Mission Metal Buildings</title>
+        <title>About Mission Metal Buildings Florida | Our Story</title>
         <meta 
           name="description" 
-          content="Learn about Mission Metal Buildings, a premier provider of high-quality metal structures throughout Florida."
+          content="Learn about Mission Metal Buildings - Florida's premier steel building contractor. Quality construction, expert installation, competitive pricing."
         />
+        <link rel="canonical" href="/about" />
       </Helmet>
       
       <div className="py-8 bg-white">
