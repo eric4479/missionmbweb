@@ -5,9 +5,7 @@ import {
   Phone,
   Mail,
   MapPin,
-  Facebook,
-  Instagram,
-  Linkedin,
+
 } from "lucide-react";
 import { useEffect } from "react";
 import SimpleGoogleFormButton from "@/components/SimpleGoogleFormButton";
@@ -221,40 +219,7 @@ const ContactPage = () => {
       {/* Contact Form */}
       <SimpleGoogleFormButton />
 
-      {/* Social Media */}
-      <section className="py-16 bg-neutral-50">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-heading font-bold text-3xl mb-8 text-primary-900">
-            Follow Us on Social Media
-          </h2>
-          <div className="flex justify-center space-x-6">
-            <a
-              href="https://www.facebook.com/people/Mission-Metal-Buildings/61578565648602/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"
-            >
-              <Facebook className="h-6 w-6" />
-            </a>
-            <a
-              href="https://www.instagram.com/MissionMB"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"
-            >
-              <Instagram className="h-6 w-6" />
-            </a>
-            <a
-              href="https://www.linkedin.com/company/MissionMB"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary-900 text-white p-4 rounded-full hover:bg-accent transition-colors"
-            >
-              <Linkedin className="h-6 w-6" />
-            </a>
-          </div>
-        </div>
-      </section>
+
     </>
   );
 };

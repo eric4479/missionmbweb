@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Facebook, Instagram } from "lucide-react";
+
 
 const AboutUs = () => {
   return (
@@ -23,25 +23,7 @@ const AboutUs = () => {
               With years of experience in the industry, we understand the specific challenges of Florida's climate and build quality metal structures designed to meet local building codes.
             </p>
             
-            <div className="flex items-center space-x-4">
-              <a 
-                href="https://www.facebook.com/people/Mission-Metal-Buildings/61578565648602/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-white hover:text-accent transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-6 w-6" />
-              </a>
-              <a 
-                href="https://www.instagram.com/MissionMB" 
-                className="text-white hover:text-accent transition-colors"
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-6 w-6" />
-              </a>
+            <div className="flex items-center">
               <Link href="/contact">
                 <Button className="bg-accent hover:bg-accent/90 text-white font-semibold">
                   Get in Touch

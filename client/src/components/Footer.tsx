@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import Logo from "./Logo";
-import { Facebook, Instagram, Linkedin, Clock, Phone, MessageCircle } from "lucide-react";
+import { Clock, Phone, MessageCircle } from "lucide-react";
 import { navLinks, buildingTypes } from "@/lib/constants";
 
 const Footer = () => {
@@ -16,35 +16,7 @@ const Footer = () => {
             <p className="text-black mb-4 font-medium">
               Premium metal buildings designed and built for Florida's unique climate and requirements.
             </p>
-            <div className="flex space-x-4">
-              <a 
-                href="https://www.facebook.com/people/Mission-Metal-Buildings/61578565648602/" 
-                className="text-primary-900 hover:text-accent transition-colors" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.instagram.com/MissionMB" 
-                className="text-primary-900 hover:text-accent transition-colors"
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.linkedin.com/company/MissionMB" 
-                className="text-primary-900 hover:text-accent transition-colors"
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </div>
+
           </div>
           
           {/* Column 2: Quick Links */}
