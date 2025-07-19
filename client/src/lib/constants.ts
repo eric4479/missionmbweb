@@ -111,7 +111,7 @@ export const metalBuildingImages = [
   
   // Garages (G1-G5)
   {
-    src: "/assets/images/buildings/categorized/garages/G1.webp",
+    src: "/assets/images/buildings/categorized/barns/B1.webp",
     alt: "Metal garage",
     code: "G1",
     category: "Garages"
@@ -143,7 +143,7 @@ export const metalBuildingImages = [
   
   // Barns (B1-B5)
   {
-    src: "/assets/images/buildings/categorized/barns/B1.webp",
+    src: "/assets/images/buildings/categorized/garages/G1.webp",
     alt: "Metal barn",
     code: "B1",
     category: "Barns"
