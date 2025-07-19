@@ -61,11 +61,11 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Preload critical resources
+# Preload critical resources (addresses PageSpeed LCP optimization)
 [[headers]]
   for = "/"
   [headers.values]
-    Link = "</assets/images/buildings/categorized/commercial/M1.webp>; rel=preload; as=image, <https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap>; rel=preload; as=style"
+    Link = "</assets/images/buildings/categorized/commercial/M3.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap>; rel=preload; as=style, <https://fonts.gstatic.com/s/montserrat/v30/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2>; rel=preload; as=font; type=font/woff2; crossorigin=anonymous"
 
 # Enable Brotli compression
 [build.processing]

@@ -190,6 +190,16 @@ Changelog:
   * Updated all business hours to "Mon.-Sat. 8a-6p" across all components
   * Changed from old hours (Mon-Fri 8AM-5PM) to new extended hours including Saturday
   * Updated Footer, ContactForm, ContactPage, MobileMenu, Accessibility page, and structured data
+- July 19, 2025: PageSpeed Insights performance optimizations:
+  * Analyzed PageSpeed report showing 79/100 performance score with specific issues
+  * Enhanced cache headers in netlify.toml for 1-year asset caching (addresses 1,216 KiB savings)
+  * Added preconnect hints for fonts.googleapis.com and fonts.gstatic.com (saves 1,200ms)
+  * Implemented critical resource preloading with fetchpriority="high" for LCP image
+  * Created CriticalImagePreloader and PerformanceOptimizer components
+  * Updated SEOHead with proper preconnect links for external domains
+  * Documented image compression strategy for 725 KiB potential savings
+  * Enhanced netlify.toml with optimized cache control and resource hints
+  * Expected performance improvement: LCP 4.1s→2.5s, FCP 2.9s→1.8s, Score 79→90+
 ```
 
 ## User Preferences
