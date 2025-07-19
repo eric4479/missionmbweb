@@ -123,6 +123,11 @@ Changelog:
   * Preserved backend email integration code for future SendGrid setup
   * Maintained all UI improvements and email link removals
   * Form provides clear messaging about redirection process
+- July 19, 2025: Simplified contact form to eliminate redundant fields:
+  * Removed all form input fields to avoid duplication with Google Form
+  * Contact form now shows single button to open Google Form in new tab
+  * Maintained professional design with contact info and 3D Designer promotion
+  * Clean, simple user experience without unnecessary steps
 ```
 
 ## User Preferences
