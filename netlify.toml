@@ -3,10 +3,10 @@
 
 [build]
   # Build command for static generation
-  command = "npm run build:static"
+  command = "node static-build.js"
   
   # Directory to publish (output of build:static)
-  publish = "dist"
+  publish = "dist/public"
   
   # Environment variables for build
   environment = { NODE_VERSION = "18" }
