@@ -77,22 +77,34 @@ const Navbar = () => {
           {/* Desktop navigation */}
           <nav className="hidden md:flex space-x-8">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <div
-                  className={`font-medium py-2 transition-colors cursor-pointer ${
-                    location === link.href
-                      ? "text-accent"
-                      : "text-white hover:text-accent-foreground"
-                  }`}
-                  onClick={() => {
-                    if (link.href === "/") {
-                      setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
-                    }
-                  }}
+              link.external ? (
+                <a 
+                  key={link.href} 
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium py-2 transition-colors cursor-pointer text-white hover:text-accent-foreground"
                 >
                   {link.label}
-                </div>
-              </Link>
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href}>
+                  <div
+                    className={`font-medium py-2 transition-colors cursor-pointer ${
+                      location === link.href
+                        ? "text-accent"
+                        : "text-white hover:text-accent-foreground"
+                    }`}
+                    onClick={() => {
+                      if (link.href === "/") {
+                        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+                      }
+                    }}
+                  >
+                    {link.label}
+                  </div>
+                </Link>
+              )
             ))}
 
 

@@ -209,7 +209,7 @@ export const navLinks = [
   { href: "/gallery", label: "Gallery" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" }
+  { href: "https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform", label: "Contact", external: true }
 ];
 
 // Smooth scroll navigation links for homepage sections

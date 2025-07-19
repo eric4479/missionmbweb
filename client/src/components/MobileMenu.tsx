@@ -67,23 +67,35 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 whileHover={{ x: 4 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <Link href={link.href}>
-                  <div
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 cursor-pointer ${
-                      location === link.href
-                        ? "text-accent bg-primary-darker/50 border-l-4 border-accent"
-                        : "text-white hover:text-accent-foreground hover:bg-primary-darker/30"
-                    }`}
-                    onClick={() => {
-                      onClose();
-                      if (link.href === "/") {
-                        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
-                      }
-                    }}
+                {link.external ? (
+                  <a 
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 cursor-pointer text-white hover:text-accent-foreground hover:bg-primary-darker/30"
+                    onClick={onClose}
                   >
                     {link.label}
-                  </div>
-                </Link>
+                  </a>
+                ) : (
+                  <Link href={link.href}>
+                    <div
+                      className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 cursor-pointer ${
+                        location === link.href
+                          ? "text-accent bg-primary-darker/50 border-l-4 border-accent"
+                          : "text-white hover:text-accent-foreground hover:bg-primary-darker/30"
+                      }`}
+                      onClick={() => {
+                        onClose();
+                        if (link.href === "/") {
+                          setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+                        }
+                      }}
+                    >
+                      {link.label}
+                    </div>
+                  </Link>
+                )}
               </motion.div>
             ))}
 
@@ -115,9 +127,15 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 <a href="tel:+13219775059" className="block font-medium text-accent hover:underline">
                   📞 (321) 977-5059
                 </a>
-                <Link href="/contact" className="block opacity-80 hover:opacity-100" onClick={onClose}>
+                <a 
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block opacity-80 hover:opacity-100"
+                  onClick={onClose}
+                >
                   ✉️ Contact Form
-                </Link>
+                </a>
                 <p className="text-xs opacity-70">Mon-Fri 8AM-5PM</p>
               </motion.div>
             </motion.div>
