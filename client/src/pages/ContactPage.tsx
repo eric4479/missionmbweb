@@ -119,7 +119,7 @@ const ContactPage = () => {
               >
                 Use the contact form for all inquiries
               </a>
-              <br>
+              <br />
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform"
                 target="_blank"
