@@ -118,6 +118,11 @@ Changelog:
   * Removed email address links, replaced with contact form references
   * Updated messaging to prioritize 3D Designer and contact form
   * Form submissions stored in memory database for admin access
+- July 19, 2025: Temporarily switched to Google Form integration:
+  * Contact form now redirects to Google Form for immediate functionality
+  * Preserved backend email integration code for future SendGrid setup
+  * Maintained all UI improvements and email link removals
+  * Form provides clear messaging about redirection process
 ```
 
 ## User Preferences

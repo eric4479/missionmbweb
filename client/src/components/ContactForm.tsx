@@ -28,8 +28,7 @@ import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { buildingTypes, serviceAreas } from "@/lib/constants";
 import { Clock, MapPin, CheckCircle2, Phone, Mail } from "lucide-react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+// Temporarily using Google Form redirect - backend integration saved for later
 
 interface ContactFormProps {
   initialData?: {
@@ -59,7 +58,6 @@ type FormValues = z.infer<typeof formSchema>;
 
 const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -76,50 +74,35 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     }
   });
 
-  const submitContactMutation = useMutation({
-    mutationFn: async (data: FormValues) => {
-      // Remove consent field as it's not needed in the backend
-      const { consent, ...contactData } = data;
-      return apiRequest("/api/contact", {
-        method: "POST",
-        body: JSON.stringify(contactData),
-      });
-    },
-    onSuccess: (data) => {
-      toast({
-        title: "Thank you for your inquiry!",
-        description: "Your message has been submitted successfully and we've been notified. We'll respond within 24 hours. For immediate assistance, call (321) 977-5059.",
-        variant: "default",
-      });
-      
-      // Reset form after successful submission
-      form.reset({
-        fullName: "",
-        email: "",
-        phone: "",
-        location: "",
-        buildingType: initialData?.buildingType || "",
-        estimatedInstallDate: "",
-        etaTimeframe: "",
-        message: initialData?.message || "",
-        consent: false
-      });
-      
-      // Invalidate contact requests to refresh admin data
-      queryClient.invalidateQueries({ queryKey: ["/api/contact"] });
-    },
-    onError: (error) => {
-      console.error("Contact form submission error:", error);
-      toast({
-        title: "Submission Error",
-        description: "There was an issue submitting your form. Please try again or call us directly at (321) 977-5059.",
-        variant: "destructive",
-      });
-    },
-  });
-
   function onSubmit(values: FormValues) {
-    submitContactMutation.mutate(values);
+    // Redirect to Google Form with pre-filled values
+    const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform";
+    const params = new URLSearchParams({
+      'entry.102321168': 'Yes',
+      'entry.1000057': 'I am a new customer'
+    });
+    
+    const finalUrl = `${googleFormUrl}?${params.toString()}`;
+    window.open(finalUrl, '_blank');
+    
+    toast({
+      title: "Redirecting to Contact Form",
+      description: "Opening our contact form in a new tab. We'll respond within 24 hours!",
+      variant: "default",
+    });
+    
+    // Reset form after redirect
+    form.reset({
+      fullName: "",
+      email: "",
+      phone: "",
+      location: "",
+      buildingType: initialData?.buildingType || "",
+      estimatedInstallDate: "",
+      etaTimeframe: "",
+      message: initialData?.message || "",
+      consent: false
+    });
   }
 
   return (
@@ -140,8 +123,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
             <div className="flex items-center mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <CheckCircle2 className="h-5 w-5 text-blue-600 mr-3" />
               <div>
-                <p className="text-blue-800 font-medium">Secure Contact Form</p>
-                <p className="text-blue-700 text-sm">Your information is safely stored and we'll respond within 24 hours</p>
+                <p className="text-blue-800 font-medium">Quick Contact Form</p>
+                <p className="text-blue-700 text-sm">Click submit to open our Google Form - we'll respond within 24 hours</p>
               </div>
             </div>
             
@@ -321,10 +304,9 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 
                 <Button 
                   type="submit" 
-                  disabled={submitContactMutation.isPending}
-                  className="w-full bg-accent hover:bg-accent/90 text-white font-bold shadow-lg disabled:opacity-50"
+                  className="w-full bg-accent hover:bg-accent/90 text-white font-bold shadow-lg"
                 >
-                  {submitContactMutation.isPending ? "Submitting..." : "📧 Submit Inquiry"}
+                  📧 Submit Inquiry
                 </Button>
               </form>
             </Form>
