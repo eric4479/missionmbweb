@@ -101,6 +101,18 @@ export const metalBuildingImages = [
     code: "M5",
     category: "Commercial"
   },
+  {
+    src: "/assets/images/buildings/categorized/carports/C4.webp",
+    alt: "Commercial metal building",
+    code: "M6",
+    category: "Commercial"
+  },
+  {
+    src: "/assets/images/buildings/categorized/barns/B3.webp",
+    alt: "Commercial building",
+    code: "M7",
+    category: "Commercial"
+  },
   
   // Garages (G1-G5)
   {
@@ -147,12 +159,7 @@ export const metalBuildingImages = [
     code: "B2",
     category: "Barns"
   },
-  {
-    src: "/assets/images/buildings/categorized/barns/B3.webp",
-    alt: "Metal barn",
-    code: "B3",
-    category: "Barns"
-  },
+
   {
     src: "/assets/images/buildings/categorized/barns/B4.webp",
     alt: "Metal barn",
@@ -185,12 +192,7 @@ export const metalBuildingImages = [
     code: "C3",
     category: "Carports"
   },
-  {
-    src: "/assets/images/buildings/categorized/carports/C4.webp",
-    alt: "Metal carport",
-    code: "C4",
-    category: "Carports"
-  },
+
   {
     src: "/assets/images/buildings/categorized/carports/C5.webp",
     alt: "Metal carport",
