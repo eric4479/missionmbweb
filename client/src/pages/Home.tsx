@@ -16,6 +16,9 @@ import ImagePreloader from "@/components/ImagePreloader";
 import PerformanceMonitorEnhanced from "@/components/PerformanceMonitorEnhanced";
 import { useMobileOptimizations } from "@/hooks/use-mobile-optimizations";
 import TrustSignals from "@/components/TrustSignals";
+import FAQSchema from "@/components/FAQSchema";
+import BlogPreviewSection from "@/components/BlogPreviewSection";
+import CompetitorComparison from "@/components/CompetitorComparison";
 
 const Home = () => {
   const { isMobile, connectionSpeed } = useMobileOptimizations();
@@ -111,14 +114,17 @@ const Home = () => {
       />
 
       <main>
+        <FAQSchema />
         <HeroBanner />
         <Benefits />
         <TrustSignals />
         <ProcessSteps />
         <FeaturedBuildings />
         <Gallery />
+        <CompetitorComparison />
         <Testimonials />
         <FAQ />
+        <BlogPreviewSection />
         <AboutUs />
         <SimpleGoogleFormButton />
         <CTASection />

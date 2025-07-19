@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { useEffect } from "react";
 import InternalLinkSection from "@/components/InternalLinkSection";
 import SEOOptimizedImage from "@/components/SEOOptimizedImage";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
 
 const OrlandoPage = () => {
   useEffect(() => {
@@ -33,6 +34,7 @@ const OrlandoPage = () => {
 
   return (
     <>
+      <LocalBusinessSchema location="orlando" />
       <Helmet>
         <title>Steel Buildings Orlando | Metal Garages & Carports</title>
         <meta name="description" content="Steel buildings in Orlando, FL. Custom metal garages, carports, agricultural barns, and commercial buildings. Hurricane-resistant construction with professional installation." />

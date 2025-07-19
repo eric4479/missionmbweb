@@ -36,6 +36,9 @@ import WebVitalsOptimizer from "@/components/WebVitalsOptimizer";
 import CriticalResourcePreloader from "@/components/CriticalResourcePreloader";
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
 import { initGA, useAnalytics } from "@/hooks/use-analytics";
+import AdvancedSEOOptimizer from "@/components/AdvancedSEOOptimizer";
+import SocialProofBanner from "@/components/SocialProofBanner";
+import ConversionOptimizer from "@/components/ConversionOptimizer";
 
 import "./index.css";
 
@@ -110,14 +113,17 @@ function App() {
           <WebVitalsReporter />
           <PerformanceOptimizer />
           <TooltipProvider>
+          <AdvancedSEOOptimizer />
           <div className="flex flex-col min-h-screen">
             <Navbar />
+            <SocialProofBanner />
             <main className="flex-1">
               <Router />
             </main>
               <Footer />
               <BackToTop />
               <FloatingCTA />
+              <ConversionOptimizer />
               <Toaster />
             </div>
           </TooltipProvider>
