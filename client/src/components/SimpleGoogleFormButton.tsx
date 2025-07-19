@@ -64,7 +64,7 @@ const SimpleGoogleFormButton = () => {
                 <div>
                   <p className="font-semibold text-gray-900">Phone</p>
                   <p className="text-gray-600">(321) 977-5059</p>
-                  <p className="text-sm text-gray-500">Mon-Fri: 8AM-6PM, Sat: 9AM-4PM</p>
+                  <p className="text-sm text-gray-500">Mon.-Sat. 8a-6p</p>
                 </div>
               </div>
 

@@ -89,7 +89,7 @@ const Accessibility = () => {
                 <h3 className="font-semibold text-lg mb-3">Contact Options:</h3>
                 <p className="text-gray-700 mb-2"><strong>Phone:</strong> (321) 977-5059</p>
                 <p className="text-gray-700 mb-2"><strong>Online Form:</strong> Available on our contact page</p>
-                <p className="text-gray-700 mb-2"><strong>Hours:</strong> Monday - Friday, 8:00 AM - 5:00 PM</p>
+                <p className="text-gray-700 mb-2"><strong>Hours:</strong> Mon.-Sat. 8a-6p</p>
                 <p className="text-gray-700">We're happy to provide information in alternative formats or assist with navigation.</p>
               </div>
             </section>

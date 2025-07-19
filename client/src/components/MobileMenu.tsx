@@ -136,7 +136,7 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 >
                   ✉️ Contact Form
                 </a>
-                <p className="text-xs opacity-70">Mon-Fri 8AM-5PM</p>
+                <p className="text-xs opacity-70">Mon.-Sat. 8a-6p</p>
               </motion.div>
             </motion.div>
           </motion.div>

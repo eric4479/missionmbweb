@@ -187,6 +187,9 @@ Changelog:
   * Removed all placeholder phone numbers (555) 123-4567
   * Updated SimpleGoogleFormButton, adminRoutes, and all tel: links
   * All contact information now consistent across 19+ components and pages
+  * Updated all business hours to "Mon.-Sat. 8a-6p" across all components
+  * Changed from old hours (Mon-Fri 8AM-5PM) to new extended hours including Saturday
+  * Updated Footer, ContactForm, ContactPage, MobileMenu, Accessibility page, and structured data
 ```
 
 ## User Preferences

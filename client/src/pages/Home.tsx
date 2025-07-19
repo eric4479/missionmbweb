@@ -34,7 +34,7 @@ const Home = () => {
       "latitude": "28.5383",
       "longitude": "-81.3792"
     },
-    "openingHours": "Mo-Fr 08:00-17:00",
+    "openingHours": "Mo-Sa 08:00-18:00",
     "priceRange": "$$",
     "serviceArea": {
       "@type": "GeoCircle",

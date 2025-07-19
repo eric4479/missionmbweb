@@ -111,7 +111,7 @@ const Footer = () => {
               <li className="flex items-start space-x-2">
                 <Clock className="h-5 w-5 text-accent mt-1" />
                 <div>
-                  <p className="text-black font-medium">Mon-Fri: 8AM-5PM</p>
+                  <p className="text-black font-medium">Mon.-Sat. 8a-6p</p>
                 </div>
               </li>
             </ul>

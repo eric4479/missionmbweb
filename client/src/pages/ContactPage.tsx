@@ -137,8 +137,7 @@ const ContactPage = () => {
               <h3 className="font-heading font-bold text-xl mb-2">
                 Business Hours
               </h3>
-              <p className="text-gray-700">Monday - Friday</p>
-              <p className="text-gray-700">8:00 AM - 5:00 PM</p>
+              <p className="text-gray-700">Mon.-Sat. 8a-6p</p>
             </div>
 
             <div className="text-center">

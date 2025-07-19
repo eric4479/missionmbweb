@@ -102,8 +102,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                   </div>
                   <div>
                     <p className="font-medium">Business Hours</p>
-                    <p className="text-neutral-200">Monday - Friday: 8AM - 5PM</p>
-                    <p className="text-neutral-200">Saturday & Sunday: Closed</p>
+                    <p className="text-neutral-200">Mon.-Sat. 8a-6p</p>
+                    <p className="text-neutral-200">Sunday: Closed</p>
                   </div>
                 </div>
               </div>
