@@ -33,7 +33,7 @@ const Navbar = () => {
       
       <header className="bg-primary/95 backdrop-blur-sm sticky top-0 z-50 shadow-lg" role="banner">
         <nav className="container mx-auto px-4" role="navigation" aria-label="Main navigation">
-          <div className="flex justify-between items-center py-3 md:py-4">
+          <div className="flex justify-between items-center py-2 md:py-2">
           {/* Logo area */}
           <div className="flex items-center space-x-2">
             <Link href="/">
@@ -75,7 +75,7 @@ const Navbar = () => {
           </button>
 
           {/* Desktop navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden md:flex space-x-6">
             {navLinks.map((link) => (
               link.external ? (
                 <a 
@@ -83,14 +83,14 @@ const Navbar = () => {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium py-2 transition-colors cursor-pointer text-white hover:text-accent-foreground"
+                  className="font-medium py-1 text-sm transition-colors cursor-pointer text-white hover:text-accent-foreground"
                 >
                   {link.label}
                 </a>
               ) : (
                 <Link key={link.href} href={link.href}>
                   <div
-                    className={`font-medium py-2 transition-colors cursor-pointer ${
+                    className={`font-medium py-1 text-sm transition-colors cursor-pointer ${
                       location === link.href
                         ? "text-accent"
                         : "text-white hover:text-accent-foreground"
@@ -110,22 +110,20 @@ const Navbar = () => {
 
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:block">
-            <div className="text-center">
-              <div className="hidden lg:block text-white text-sm mb-2">
-                <span>(321) 977-5059</span>
-              </div>
-              <a 
-                href="https://design.missionmb.com/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <Button variant="default" className="bg-accent hover:bg-accent/90 text-white">
-                  3D Designer
-                </Button>
-              </a>
+          {/* Desktop CTA - Compact */}
+          <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden lg:block text-white text-sm">
+              <span>(321) 977-5059</span>
             </div>
+            <a 
+              href="https://design.missionmb.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Button variant="default" size="sm" className="bg-accent hover:bg-accent/90 text-white">
+                3D Designer
+              </Button>
+            </a>
           </div>
         </div>
 

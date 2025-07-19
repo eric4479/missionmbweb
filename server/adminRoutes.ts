@@ -1,10 +1,12 @@
 import type { Express, Request, Response, NextFunction } from "express";
 
 export function registerAdminRoutes(app: Express) {
-  // Simple admin info endpoint - no longer using forms/contact collection
-  app.get("/admin/info", async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const html = `
+    // Simple admin info endpoint - no longer using forms/contact collection
+    app.get(
+        "/admin/info",
+        async (req: Request, res: Response, next: NextFunction) => {
+            try {
+                const html = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +43,7 @@ export function registerAdminRoutes(app: Express) {
             <ul>
                 <li>Commercial Buildings</li>
                 <li>Garages</li>
-                <li>Barns</li>
+                <li>Barns or RVs</li>
                 <li>Carports</li>
                 <li>Custom Designs</li>
             </ul>
@@ -50,9 +52,10 @@ export function registerAdminRoutes(app: Express) {
 </body>
 </html>`;
 
-      res.send(html);
-    } catch (error) {
-      next(error);
-    }
-  });
+                res.send(html);
+            } catch (error) {
+                next(error);
+            }
+        },
+    );
 }
