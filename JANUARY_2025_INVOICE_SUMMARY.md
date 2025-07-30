@@ -1,7 +1,7 @@
 
-# Mission Metal Buildings Website - January 2025 Invoice Summary
+# Mission Metal Buildings Website - July 2025 Invoice Summary
 
-**Invoice Period:** January 1-31, 2025  
+**Invoice Period:** July 1-31, 2025  
 **Client:** Mission Metal Buildings  
 **Project:** Website Performance & Feature Enhancement  
 
