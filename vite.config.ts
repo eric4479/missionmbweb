@@ -3,8 +3,9 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 // import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
+const isGhPages = process.env.VITE_GH_PAGES === "true";
 export default defineConfig({
-  base: "/missionmb/", // Set base for GitHub Pages
+  base: isGhPages ? "/missionmb/" : "", // Use GitHub Pages base only if env var is set
   plugins: [
     react(),
     // runtimeErrorOverlay(), // Removed Replit plugin
@@ -19,7 +20,7 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname, "client"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist"), // Output to dist for GitHub Pages
+    outDir: path.resolve(import.meta.dirname, "..", "docs"), // Output to docs for GitHub Pages
     emptyOutDir: true,
   },
 });
