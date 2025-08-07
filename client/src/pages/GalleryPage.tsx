@@ -1,10 +1,8 @@
 import { Helmet } from "react-helmet";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { metalBuildingImages } from "@/lib/constants";
-import LazyImage from "@/components/LazyImage";
-import { useAnalytics } from "@/hooks/use-analytics";
 
 // Categories for filtering
 const categories = ["All", "Commercial", "Garages", "Barns", "Carports"];
@@ -18,16 +16,6 @@ const groupedImages = categories.slice(1).reduce((acc, category) => {
 const GalleryPage = () => {
   const [filter, setFilter] = useState("All");
   
-  // Handle URL parameters for filtering and scroll to top
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    const urlParams = new URLSearchParams(window.location.search);
-    const filterParam = urlParams.get('filter');
-    if (filterParam && categories.includes(filterParam)) {
-      setFilter(filterParam);
-    }
-  }, []);
-  
   const filteredImages = filter === "All" 
     ? metalBuildingImages 
     : metalBuildingImages.filter(img => img.category === filter);
@@ -35,12 +23,11 @@ const GalleryPage = () => {
   return (
     <>
       <Helmet>
-        <title>Steel Building Gallery Florida | Project Photos</title>
+        <title>Project Gallery | Mission Metal Buildings</title>
         <meta 
           name="description" 
-          content="View completed Florida steel building projects: metal garages, barns, commercial buildings, carports. Real photos of quality construction work."
+          content="Browse our gallery of completed metal building projects throughout Florida including barns, garages, workshops, and commercial structures."
         />
-        <link rel="canonical" href="/gallery" />
       </Helmet>
       
       <div className="py-8 bg-white">
@@ -68,7 +55,7 @@ const GalleryPage = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {groupedImages[category].map((image, index) => (
                       <div key={index} className="group relative overflow-hidden rounded-lg shadow-md h-64">
-                        <LazyImage 
+                        <img 
                           src={image.src} 
                           alt={image.alt}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 

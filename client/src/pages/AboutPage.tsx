@@ -1,23 +1,17 @@
 import { Helmet } from "react-helmet";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-
-import { useEffect } from "react";
+import { Facebook, Instagram } from "lucide-react";
 
 const AboutPage = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   return (
     <>
       <Helmet>
-        <title>About Mission Metal Buildings Florida | Our Story</title>
+        <title>About Us | Mission Metal Buildings</title>
         <meta 
           name="description" 
-          content="Learn about Mission Metal Buildings - Florida's premier steel building contractor. Quality construction, expert installation, competitive pricing."
+          content="Learn about Mission Metal Buildings, a premier provider of high-quality metal structures throughout Florida."
         />
-        <link rel="canonical" href="/about" />
       </Helmet>
       
       <div className="py-8 bg-white">
@@ -113,11 +107,29 @@ const AboutPage = () => {
           
           <div className="text-center">
             <h2 className="font-heading font-bold text-3xl text-primary mb-6">
-              Ready to Get Started?
+              Connect With Us
             </h2>
             <p className="text-lg text-neutral-700 mb-8 max-w-2xl mx-auto">
-              Contact our experienced team to discuss your metal building project and get a free quote.
+              Follow us on social media to see our latest projects, special offers, and more.
             </p>
+            <div className="flex justify-center gap-6 mb-8">
+              <a 
+                href="https://www.facebook.com/profile.php?id=61573634519988" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-primary text-white hover:bg-primary/80 transition-colors p-4 rounded-full"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-6 w-6" />
+              </a>
+              <a 
+                href="#" 
+                className="bg-primary text-white hover:bg-primary/80 transition-colors p-4 rounded-full"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-6 w-6" />
+              </a>
+            </div>
             <a href="/contact#contact">
               <Button size="lg" className="bg-accent hover:bg-accent/90 text-white">
                 Contact Our Team

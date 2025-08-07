@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import Logo from "./Logo";
-import { Clock, Phone, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Clock } from "lucide-react";
 import { navLinks, buildingTypes } from "@/lib/constants";
 
 const Footer = () => {
@@ -16,7 +16,35 @@ const Footer = () => {
             <p className="text-black mb-4 font-medium">
               Premium metal buildings designed and built for Florida's unique climate and requirements.
             </p>
-
+            <div className="flex space-x-4">
+              <a 
+                href="https://www.facebook.com/MissionMB" 
+                className="text-primary-900 hover:text-accent transition-colors" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://www.instagram.com/MissionMB" 
+                className="text-primary-900 hover:text-accent transition-colors"
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://www.linkedin.com/company/MissionMB" 
+                className="text-primary-900 hover:text-accent transition-colors"
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="h-5 w-5" />
+              </a>
+            </div>
           </div>
           
           {/* Column 2: Quick Links */}
@@ -34,62 +62,17 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-
-          {/* Column 3: Building Types */}
-          <div>
-            <h3 className="font-heading font-bold text-xl mb-4">Building Types</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/commercial-buildings">
-                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
-                    Commercial Buildings
-                  </div>
-                </Link>
-              </li>
-              <li>
-                <Link href="/metal-garages">
-                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
-                    Metal Garages
-                  </div>
-                </Link>
-              </li>
-              <li>
-                <Link href="/agricultural-barns">
-                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
-                    Agricultural Barns
-                  </div>
-                </Link>
-              </li>
-              <li>
-                <Link href="/carports">
-                  <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
-                    Carports
-                  </div>
-                </Link>
-              </li>
-            </ul>
-          </div>
+          
 
           {/* Column 4: Contact */}
           <div>
             <h3 className="font-heading font-bold text-xl mb-4">Contact Us</h3>
             <ul className="space-y-2">
-              <li className="flex items-start space-x-2">
-                <Phone className="h-5 w-5 text-accent mt-1" />
-                <div>
-                  <p className="text-black">Phone: <a href="tel:+13219775059" className="text-accent hover:underline font-medium">(321) 977-5059</a></p>
-                </div>
-              </li>
-              <li className="flex items-start space-x-2">
-                <MessageCircle className="h-5 w-5 text-accent mt-1" />
-                <div>
-                  <p className="text-black">Online Quote: <br /><a href="https://docs.google.com/forms/d/e/1FAIpQLSey_S6suzMtHCU_d5SZ6RzlOzIR-dzaSilhPSK000GCu3WKDQ/viewform" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">Contact Form</a></p>
-                </div>
-              </li>
+
               <li className="flex items-start space-x-2">
                 <Clock className="h-5 w-5 text-accent mt-1" />
                 <div>
-                  <p className="text-black font-medium">Mon.-Sat. 8a-6p</p>
+                  <p className="text-black font-medium">Mon-Fri: 8AM-5PM</p>
                 </div>
               </li>
             </ul>
@@ -107,7 +90,7 @@ const Footer = () => {
                   Privacy Policy
                 </div>
               </Link>
-              <Link href="/terms-of-service">
+              <Link href="/privacy-policy">
                 <div className="text-black hover:text-accent transition-colors cursor-pointer font-medium">
                   Terms of Service
                 </div>

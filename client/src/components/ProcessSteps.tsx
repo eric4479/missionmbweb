@@ -4,7 +4,7 @@ import { processSteps } from "@/lib/constants";
 
 const ProcessSteps = () => {
   return (
-    <section id="process" className="py-16 bg-primary text-white">
+    <section className="py-16 bg-primary text-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-3xl md:text-4xl mb-4">
@@ -29,8 +29,8 @@ const ProcessSteps = () => {
         
         <div className="text-center mt-12">
           <Link href="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-white font-bold shadow-lg">
-              🚀 Start Your Project Today
+            <Button className="bg-accent hover:bg-accent/90 text-white">
+              Start Your Project Today
             </Button>
           </Link>
         </div>

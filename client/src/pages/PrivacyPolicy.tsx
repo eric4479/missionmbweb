@@ -1,118 +1,115 @@
 import { Helmet } from "react-helmet";
-import { useEffect } from "react";
 
 const PrivacyPolicy = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   return (
     <>
       <Helmet>
-        <title>Privacy Policy | Mission Metal Buildings Florida</title>
-        <meta name="description" content="Privacy policy for Mission Metal Buildings. Learn how we protect your personal information and data when using our services." />
-        <link rel="canonical" href="/privacy-policy" />
+        <title>Privacy Policy | Mission Metal Buildings</title>
+        <meta 
+          name="description" 
+          content="Privacy Policy for Mission Metal Buildings website and services, in compliance with FIPA and FDBR regulations."
+        />
       </Helmet>
-
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="font-heading font-bold text-4xl mb-8 text-primary-900">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">Last updated: January 2025</p>
-
-          <div className="prose max-w-none space-y-8">
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Introduction</h2>
-              <p className="text-gray-700 leading-relaxed">
-                Mission Metal Buildings ("we," "our," or "us") is committed to protecting your privacy. 
-                This Privacy Policy explains how we collect, use, disclose, and safeguard your information 
-                when you visit our website or use our services.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Information We Collect</h2>
-              <h3 className="font-semibold text-lg mb-2">Personal Information</h3>
-              <p className="text-gray-700 leading-relaxed mb-4">
-                We may collect personal information that you voluntarily provide to us when you:
-              </p>
-              <ul className="list-disc list-inside text-gray-700 space-y-1 mb-4">
-                <li>Contact us via phone, email, or contact forms</li>
-                <li>Request quotes or consultations</li>
-                <li>Use our 3D Designer tool</li>
-                <li>Subscribe to our newsletter or communications</li>
-              </ul>
-
-              <h3 className="font-semibold text-lg mb-2">Usage Information</h3>
-              <p className="text-gray-700 leading-relaxed">
-                We automatically collect certain information about your device and usage patterns, 
-                including IP address, browser type, pages visited, and time spent on our site.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">How We Use Your Information</h2>
-              <p className="text-gray-700 leading-relaxed mb-4">We use the information we collect to:</p>
-              <ul className="list-disc list-inside text-gray-700 space-y-1">
-                <li>Provide and maintain our services</li>
-                <li>Process and respond to your inquiries</li>
-                <li>Provide quotes and consultations</li>
-                <li>Send you relevant information about our services</li>
-                <li>Improve our website and services</li>
-                <li>Comply with legal obligations</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Information Sharing</h2>
-              <p className="text-gray-700 leading-relaxed">
-                We do not sell, trade, or rent your personal information to third parties. 
-                We may share your information only in the following circumstances:
-              </p>
-              <ul className="list-disc list-inside text-gray-700 space-y-1 mt-4">
-                <li>With service providers who assist us in operating our business</li>
-                <li>When required by law or to protect our rights</li>
-                <li>In connection with a business transfer or merger</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Data Security</h2>
-              <p className="text-gray-700 leading-relaxed">
-                We implement appropriate security measures to protect your personal information. 
-                However, no method of transmission over the internet is 100% secure, and we cannot 
-                guarantee absolute security.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Your Rights</h2>
-              <p className="text-gray-700 leading-relaxed mb-4">You have the right to:</p>
-              <ul className="list-disc list-inside text-gray-700 space-y-1">
-                <li>Access and review your personal information</li>
-                <li>Request corrections to your information</li>
-                <li>Request deletion of your information</li>
-                <li>Opt-out of marketing communications</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Cookies</h2>
-              <p className="text-gray-700 leading-relaxed">
-                Our website may use cookies to enhance your experience. You can set your browser 
-                to refuse cookies, but this may limit some functionality of our site.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-primary-900">Contact Us</h2>
-              <p className="text-gray-700 leading-relaxed">
-                If you have questions about this Privacy Policy, please contact us:
-              </p>
-              <div className="mt-4 p-4 bg-neutral-50 rounded-lg">
-                <p className="text-gray-700"><strong>Contact Form:</strong> Available on our contact page</p>
-                <p className="text-gray-700"><strong>Phone:</strong> (321) 977-5059</p>
-              </div>
-            </section>
+      
+      <div className="bg-primary-900 text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">
+            Privacy Policy
+          </h1>
+          <p className="text-lg max-w-3xl mx-auto">
+            Information about how we collect, use, and protect your personal data.
+          </p>
+        </div>
+      </div>
+      
+      <div className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto prose prose-lg">
+            <p>
+              Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            </p>
+            
+            <h2>Introduction</h2>
+            <p>
+              Mission Metal Buildings ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or communicate with us.
+            </p>
+            
+            <h2>Information We Collect</h2>
+            <p>
+              We may collect the following types of personal information:
+            </p>
+            <ul>
+              <li><strong>Contact Information:</strong> Name, email address, phone number, and mailing address.</li>
+              <li><strong>Inquiry Information:</strong> Details about the type of metal building you're interested in, location information, project specifications, and other information you provide when requesting a quote or contacting us.</li>
+              <li><strong>Technical Information:</strong> IP address, browser type, operating system, and other information collected through cookies and similar technologies.</li>
+            </ul>
+            
+            <h2>How We Use Your Information</h2>
+            <p>
+              We may use the information we collect for various purposes, including:
+            </p>
+            <ul>
+              <li>To respond to your inquiries and provide quotes</li>
+              <li>To provide, maintain, and improve our services</li>
+              <li>To communicate with you about your project, our services, and other relevant information</li>
+              <li>To comply with legal obligations</li>
+              <li>To analyze website traffic and optimize user experience</li>
+            </ul>
+            
+            <h2>Information Sharing and Disclosure</h2>
+            <p>
+              We may share your information in the following circumstances:
+            </p>
+            <ul>
+              <li><strong>Service Providers:</strong> We may share your information with third-party vendors, contractors, and service providers who perform services on our behalf, such as installation partners.</li>
+              <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities.</li>
+              <li><strong>Business Transfers:</strong> If we are involved in a merger, acquisition, or sale of all or a portion of our assets, your information may be transferred as part of that transaction.</li>
+            </ul>
+            
+            <h2>Data Security</h2>
+            <p>
+              We implement appropriate technical and organizational measures to protect the personal information we collect and process. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
+            </p>
+            
+            <h2>Your Rights</h2>
+            <p>
+              Under Florida law, specifically the Florida Information Protection Act (FIPA) and the Florida Digital Bill of Rights (FDBR), you have certain rights regarding your personal information:
+            </p>
+            <ul>
+              <li>The right to access your personal information</li>
+              <li>The right to correct inaccurate personal information</li>
+              <li>The right to delete your personal information</li>
+              <li>The right to opt-out of the sale of your personal information</li>
+              <li>The right to opt-out of targeted advertising</li>
+              <li>The right to opt-out of profiling</li>
+            </ul>
+            
+            <h2>Cookies and Similar Technologies</h2>
+            <p>
+              Our website may use cookies and similar tracking technologies to enhance your experience. You can set your browser to refuse all or some browser cookies, but this may limit your ability to use certain features of our website.
+            </p>
+            
+            <h2>Children's Privacy</h2>
+            <p>
+              Our website is not intended for children under 13 years of age, and we do not knowingly collect personal information from children under 13.
+            </p>
+            
+            <h2>Changes to This Privacy Policy</h2>
+            <p>
+              We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.
+            </p>
+            
+            <h2>Contact Us</h2>
+            <p>
+              If you have any questions about this Privacy Policy, please contact us at:
+            </p>
+            <div className="mt-4">
+              <a href="/contact#contact">
+                <button className="bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                  Contact Us
+                </button>
+              </a>
+            </div>
           </div>
         </div>
       </div>

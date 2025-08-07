@@ -7,11 +7,9 @@ channel = "stable-24_05"
 packages = ["unzip"]
 
 [deployment]
-run = ["sh", "-c", "node static-build.js"]
-deploymentTarget = "static"
-publicDir = "dist/public"
-build = ["node", "static-build.js"]
-ignorePorts = false
+deploymentTarget = "autoscale"
+build = ["sh", "-c", "npm run build"]
+run = ["sh", "-c", "NODE_ENV=production node dist/index.js"]
 
 [[ports]]
 localPort = 5000

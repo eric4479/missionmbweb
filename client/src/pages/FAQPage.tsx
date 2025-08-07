@@ -8,22 +8,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { faqItems } from "@/lib/constants";
-import { useEffect } from "react";
 
 const FAQPage = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   return (
     <>
       <Helmet>
-        <title>Metal Buildings FAQ Florida | Common Questions</title>
+        <title>Frequently Asked Questions | Mission Metal Buildings</title>
         <meta 
           name="description" 
-          content="Get answers about Florida metal buildings: installation, pricing, permits, customization options. Common questions about steel structures answered."
+          content="Find answers to common questions about our metal buildings, installation process, pricing, and specifications for Florida metal structures."
         />
-        <link rel="canonical" href="/faq" />
       </Helmet>
       
       <div className="py-8 bg-white">
@@ -60,8 +54,8 @@ const FAQPage = () => {
                   </Button>
                 </a>
                 <a href="/contact#contact">
-                  <Button variant="outline" className="border-primary-900 bg-white text-primary-900 hover:bg-primary-900 hover:text-white w-full sm:w-auto font-bold shadow-lg">
-                    📞 Contact Us
+                  <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 w-full sm:w-auto">
+                    Contact Us
                   </Button>
                 </a>
               </div>
